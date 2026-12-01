@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-11-30T22:28:59+00:00",
+    "generated_at": "2026-12-01T16:00:10+00:00",
     "title": "Global Central Bank Stance Matrix",
     "source": "BIS — Central bank policy rates (WS_CBPOL), daily, end of period",
     "fast_sources": [
@@ -35,7 +35,7 @@
     "market_sources": [
       "ASX futures",
       "Bank of England OIS curve",
-      "CME futures (chartbook)",
+      "CME futures",
       "Kalshi"
     ],
     "source_url": "https://data.bis.org/topics/CBPOL",
@@ -43,7 +43,7 @@
     "note": "Cycle phase is a transparent heuristic derived from the size and recency of each bank's last policy-rate change, not an official central-bank characterization. “Next move” is either the editor's dated desk view or an automatic lean from the phase; hand entries and desk views are set by the editor, and BIS publishes no forward path."
   },
   "summary": {
-    "as_of": "2026-11-30",
+    "as_of": "2026-12-01",
     "as_of_min": "2026-11-19",
     "total": 12,
     "cutting": 0,
@@ -60,7 +60,7 @@
       "instrument": "Federal Funds Rate (target range)",
       "rate": 3.875,
       "rate_display": "3.75–4.00%",
-      "as_of": "2026-11-30",
+      "as_of": "2026-12-01",
       "as_of_source": "Federal Reserve Board — federal funds target range (openmarket.htm)",
       "fast": true,
       "manual": false,
@@ -89,12 +89,12 @@
         "label": "Federal Reserve monetary policy press releases (RSS)",
         "note": null,
         "items_seen": 15,
-        "fetched_at": "2026-11-30T22:27:53+00:00",
+        "fetched_at": "2026-12-01T15:58:44+00:00",
         "error": null
       },
       "next_meeting": {
         "date": "2026-12-09",
-        "days_until": 9,
+        "days_until": 8,
         "source": "calendar",
         "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
         "calendar_through": "2027-12-08",
@@ -106,35 +106,35 @@
         "sources": [
           {
             "source": "Kalshi",
-            "asof": "2026-11-30T22:27:40.373Z",
+            "asof": "2026-12-01T15:58:28.470Z",
             "decision_date": "2026-12-09",
-            "p_cut": 0.0192,
-            "p_hold": 0.0385,
-            "p_hike": 0.9423,
+            "p_cut": 0.0198,
+            "p_hold": 0.0099,
+            "p_hike": 0.9703,
             "outcomes": [
               {
                 "label": "Cut >25 bp",
-                "prob": 0.0096,
+                "prob": 0.0099,
                 "moves": -2
               },
               {
                 "label": "Cut 25 bp",
-                "prob": 0.0096,
+                "prob": 0.0099,
                 "moves": -1
               },
               {
                 "label": "Hold",
-                "prob": 0.0385,
+                "prob": 0.0099,
                 "moves": 0
               },
               {
                 "label": "Hike 25 bp",
-                "prob": 0.9038,
+                "prob": 0.9307,
                 "moves": 1
               },
               {
                 "label": "Hike >25 bp",
-                "prob": 0.0385,
+                "prob": 0.0396,
                 "moves": 2
               }
             ],
@@ -144,18 +144,14 @@
             "ticker": "KXFEDDECISION-26DEC"
           },
           {
-            "source": "CME futures (chartbook)",
-            "asof": "2026-11-30T22:27:40Z",
+            "source": "CME futures",
+            "asof": "2026-12-01T15:58:28Z",
             "decision_date": null,
             "p_cut": null,
             "p_hold": null,
             "p_hike": null,
             "outcomes": [],
             "implied_path": [
-              {
-                "date": "2026-11",
-                "rate": 3.875
-              },
               {
                 "date": "2026-12",
                 "rate": 4.125
@@ -224,7 +220,7 @@
           "value": 3.875
         },
         {
-          "date": "2026-11-30",
+          "date": "2026-12-01",
           "value": 3.875
         }
       ]
@@ -237,7 +233,7 @@
       "instrument": "Deposit Facility Rate",
       "rate": 2.5,
       "rate_display": "2.50%",
-      "as_of": "2026-11-30",
+      "as_of": "2026-12-01",
       "as_of_source": "ECB Data Portal — deposit facility rate",
       "fast": true,
       "manual": false,
@@ -266,12 +262,12 @@
         "label": "European Central Bank press releases (RSS) + Governing Council decisions listing",
         "note": "the feed's 15 items held no decision; read the bank's listing page instead",
         "items_seen": 30,
-        "fetched_at": "2026-11-30T22:27:55+00:00",
+        "fetched_at": "2026-12-01T15:58:46+00:00",
         "error": null
       },
       "next_meeting": {
         "date": "2026-12-17",
-        "days_until": 17,
+        "days_until": 16,
         "source": "calendar",
         "source_url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
         "calendar_through": "2027-12-16",
@@ -283,11 +279,11 @@
         "sources": [
           {
             "source": "Kalshi",
-            "asof": "2026-11-30T22:27:41Z",
+            "asof": "2026-12-01T15:58:29Z",
             "decision_date": "2026-12-17",
             "p_cut": 0.01,
-            "p_hold": 0.035,
-            "p_hike": 0.975,
+            "p_hold": 0.04,
+            "p_hike": 0.97,
             "outcomes": [
               {
                 "label": "Cut >25 bp",
@@ -301,12 +297,12 @@
               },
               {
                 "label": "Hold",
-                "prob": 0.035,
+                "prob": 0.04,
                 "moves": 0
               },
               {
                 "label": "Hike 25 bp",
-                "prob": 0.97,
+                "prob": 0.965,
                 "moves": 1
               },
               {
@@ -320,7 +316,7 @@
             "url": "https://kalshi.com/markets/kxcbdecisioneu",
             "ticker": "KXCBDECISIONEU-26DEC17",
             "event_title": "European Central Bank rate decision in December",
-            "volume_contracts": 20355,
+            "volume_contracts": 20416,
             "prob_sum": 1.02
           }
         ],
@@ -400,7 +396,7 @@
           "value": 2.5
         },
         {
-          "date": "2026-11-30",
+          "date": "2026-12-01",
           "value": 2.5
         }
       ]
@@ -436,18 +432,18 @@
       "decision": {
         "announced": "2026-10-30",
         "title": "Statement on Monetary Policy",
-        "url": "http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261030a.pdf",
+        "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261030a.pdf",
         "excerpt": "October 30, 2026\nBank of Japan\nStatement on Monetary Policy\n1. Guideline for money market operations (an 8-1 majority vote)\n[Note]\nAt the Monetary Policy Meeting (MPM) held today, the Policy Board of the Bank of Japan\ndecided to set the following guideline for money market operations for the intermeeting period:\nThe Bank will encourage the uncollateralized overnight call rate to remain at around 1.25\npercent.\n2. Change in the pace of sales of exchange-traded funds (ETFs) (a unanimous vote)\nAt the MPM held in September 2025, the Bank, drawing on its experience of the smooth\nconduct of sales of the \"stocks purchased from financial institutions\" through July 2025,\ndecided to sell its ETF holdings for the time being at a scale generally equivalent to that of the\nsales of the \"stocks purchased from financial institutions\" (the sales amount accounted for\nabout 0.05 percent of the trading value in the market at the time), and set the pace of sales at\nabout 330 billion yen per year (on a book value basis).\nThe Bank started its sales of ETFs in January 2026, and has been conducting these sales\nsmoothly while avoiding a major impact on the market. Meanwhile, the trading value in the\nstock market has been expanding. Given these developments, at the MPM held today, the Bank\ndecided to sell its ETF holdings at a scale of about 0.1 percent of the trading value in the market,\nand set the pace of sales at about 860 billion yen per year (on a book value basis).\n1,2,3,4\n1\nThe pace of sales is ",
-        "source_url": "https://www.boj.or.jp/en/rss/whatsnew.xml",
+        "source_url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/index.htm",
         "label": "Bank of Japan What's New (RSS) + Monetary Policy Releases listing",
-        "note": null,
-        "items_seen": 50,
-        "fetched_at": "2026-11-30T22:28:00+00:00",
+        "note": "the feed's 43 items held no decision; read the bank's listing page instead",
+        "items_seen": 84,
+        "fetched_at": "2026-12-01T15:58:51+00:00",
         "error": null
       },
       "next_meeting": {
         "date": "2026-12-18",
-        "days_until": 18,
+        "days_until": 17,
         "source": "calendar",
         "source_url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
         "calendar_through": "2027-12-17",
@@ -459,11 +455,11 @@
         "sources": [
           {
             "source": "Kalshi",
-            "asof": "2026-11-30T22:27:42Z",
+            "asof": "2026-12-01T15:58:30Z",
             "decision_date": "2026-12-18",
             "p_cut": 0.01,
-            "p_hold": 0.035,
-            "p_hike": 0.965,
+            "p_hold": 0.025,
+            "p_hike": 0.98,
             "outcomes": [
               {
                 "label": "Cut >25 bp",
@@ -477,12 +473,12 @@
               },
               {
                 "label": "Hold",
-                "prob": 0.035,
+                "prob": 0.025,
                 "moves": 0
               },
               {
                 "label": "Hike 25 bp",
-                "prob": 0.96,
+                "prob": 0.975,
                 "moves": 1
               },
               {
@@ -496,8 +492,8 @@
             "url": "https://kalshi.com/markets/kxcbdecisionjapan",
             "ticker": "KXCBDECISIONJAPAN-26DEC17",
             "event_title": "Bank of Japan rate decision in December",
-            "volume_contracts": 73195,
-            "prob_sum": 1.01
+            "volume_contracts": 77778,
+            "prob_sum": 1.015
           }
         ],
         "errors": {
@@ -549,7 +545,7 @@
       "instrument": "Bank Rate",
       "rate": 4.0,
       "rate_display": "4.00%",
-      "as_of": "2026-11-27",
+      "as_of": "2026-11-30",
       "as_of_source": "Bank of England — Bank Rate (IUDBEDR)",
       "fast": true,
       "manual": false,
@@ -578,12 +574,12 @@
         "label": "Bank of England news (RSS)",
         "note": null,
         "items_seen": 50,
-        "fetched_at": "2026-11-30T22:27:56+00:00",
+        "fetched_at": "2026-12-01T15:58:47+00:00",
         "error": null
       },
       "next_meeting": {
         "date": "2026-12-17",
-        "days_until": 17,
+        "days_until": 16,
         "source": "calendar",
         "source_url": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates",
         "calendar_through": "2027-12-16",
@@ -595,11 +591,11 @@
         "sources": [
           {
             "source": "Kalshi",
-            "asof": "2026-11-30T22:27:41Z",
+            "asof": "2026-12-01T15:58:29Z",
             "decision_date": "2026-12-17",
             "p_cut": 0.01,
-            "p_hold": 0.195,
-            "p_hike": 0.805,
+            "p_hold": 0.2,
+            "p_hike": 0.81,
             "outcomes": [
               {
                 "label": "Cut >25 bp",
@@ -613,12 +609,12 @@
               },
               {
                 "label": "Hold",
-                "prob": 0.195,
+                "prob": 0.2,
                 "moves": 0
               },
               {
                 "label": "Hike 25 bp",
-                "prob": 0.8,
+                "prob": 0.805,
                 "moves": 1
               },
               {
@@ -632,12 +628,12 @@
             "url": "https://kalshi.com/markets/kxcbdecisionengland",
             "ticker": "KXCBDECISIONENGLAND-26DEC17",
             "event_title": "Bank of England rate decision in December",
-            "volume_contracts": 60495,
-            "prob_sum": 1.01
+            "volume_contracts": 60845,
+            "prob_sum": 1.02
           },
           {
             "source": "Bank of England OIS curve",
-            "asof": "2026-11-27",
+            "asof": "2026-11-30",
             "decision_date": null,
             "p_cut": null,
             "p_hold": null,
@@ -647,27 +643,27 @@
               {
                 "date": "2027-02",
                 "months": 3,
-                "rate": 4.367
+                "rate": 4.369
               },
               {
                 "date": "2027-05",
                 "months": 6,
-                "rate": 4.645
+                "rate": 4.647
               },
               {
                 "date": "2027-11",
                 "months": 12,
-                "rate": 4.856
+                "rate": 4.849
               },
               {
                 "date": "2028-11",
                 "months": 24,
-                "rate": 4.675
+                "rate": 4.7
               }
             ],
             "thin": false,
             "url": "https://www.bankofengland.co.uk/-/media/boe/files/statistics/yield-curves/latest-yield-curve-data.zip",
-            "curve_date": "2026-11-27",
+            "curve_date": "2026-11-30",
             "note": "instantaneous OIS forward rate (sheet '1. fwds, short end'); the curve date is the latest in the Bank's current-month file"
           }
         ],
@@ -731,7 +727,7 @@
           "value": 4.0
         },
         {
-          "date": "2026-11-27",
+          "date": "2026-11-30",
           "value": 4.0
         }
       ]
@@ -744,7 +740,7 @@
       "instrument": "Overnight Rate",
       "rate": 2.5,
       "rate_display": "2.50%",
-      "as_of": "2026-11-27",
+      "as_of": "2026-11-30",
       "as_of_source": "Bank of Canada — target for the overnight rate",
       "fast": true,
       "manual": false,
@@ -773,12 +769,12 @@
         "label": "Bank of Canada press releases (RSS)",
         "note": null,
         "items_seen": 10,
-        "fetched_at": "2026-11-30T22:27:56+00:00",
+        "fetched_at": "2026-12-01T15:58:47+00:00",
         "error": null
       },
       "next_meeting": {
         "date": "2026-12-09",
-        "days_until": 9,
+        "days_until": 8,
         "source": "calendar",
         "source_url": "https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/schedule/",
         "calendar_through": "2027-12-08",
@@ -790,11 +786,11 @@
         "sources": [
           {
             "source": "Kalshi",
-            "asof": "2026-11-30T22:27:42Z",
+            "asof": "2026-12-01T15:58:31Z",
             "decision_date": "2026-12-09",
             "p_cut": 0.01,
-            "p_hold": 0.115,
-            "p_hike": 0.895,
+            "p_hold": 0.125,
+            "p_hike": 0.89,
             "outcomes": [
               {
                 "label": "Cut >25 bp",
@@ -808,12 +804,12 @@
               },
               {
                 "label": "Hold",
-                "prob": 0.115,
+                "prob": 0.125,
                 "moves": 0
               },
               {
                 "label": "Hike 25 bp",
-                "prob": 0.89,
+                "prob": 0.885,
                 "moves": 1
               },
               {
@@ -827,8 +823,8 @@
             "url": "https://kalshi.com/markets/kxcbdecisioncanada",
             "ticker": "KXCBDECISIONCANADA-26DEC",
             "event_title": "Bank of Canada decision in Dec 2026?",
-            "volume_contracts": 324671,
-            "prob_sum": 1.02
+            "volume_contracts": 328811,
+            "prob_sum": 1.025
           }
         ],
         "errors": {
@@ -895,7 +891,7 @@
           "value": 2.5
         },
         {
-          "date": "2026-11-27",
+          "date": "2026-11-30",
           "value": 2.5
         }
       ]
@@ -937,12 +933,12 @@
         "label": "Reserve Bank of Australia media releases (RSS) + media-releases listing",
         "note": "the feed's 1 items held no decision; read the bank's listing page instead",
         "items_seen": 13,
-        "fetched_at": "2026-11-30T22:27:58+00:00",
+        "fetched_at": "2026-12-01T15:58:49+00:00",
         "error": null
       },
       "next_meeting": {
         "date": "2026-12-08",
-        "days_until": 8,
+        "days_until": 7,
         "source": "calendar",
         "source_url": "https://www.rba.gov.au/schedules-events/board-meeting-schedules.html",
         "calendar_through": "2027-12-14",
@@ -954,7 +950,7 @@
         "sources": [
           {
             "source": "ASX futures",
-            "asof": "2026-11-30",
+            "asof": "2026-12-01",
             "decision_date": null,
             "p_cut": 0.03,
             "p_hold": 0.97,
@@ -979,7 +975,7 @@
           },
           {
             "source": "Kalshi",
-            "asof": "2026-11-30T22:27:44Z",
+            "asof": "2026-12-01T15:58:32Z",
             "decision_date": "2026-12-08",
             "p_cut": 0.01,
             "p_hold": 0.98,
@@ -1126,12 +1122,12 @@
         "label": "Swiss National Bank monetary policy releases (RSS)",
         "note": null,
         "items_seen": 15,
-        "fetched_at": "2026-11-30T22:28:05+00:00",
+        "fetched_at": "2026-12-01T15:58:57+00:00",
         "error": null
       },
       "next_meeting": {
         "date": "2026-12-10",
-        "days_until": 10,
+        "days_until": 9,
         "source": "calendar",
         "source_url": "https://www.snb.ch/en/services-events/digital-services/event-schedule",
         "calendar_through": "2027-12-16",
@@ -1143,11 +1139,11 @@
         "sources": [
           {
             "source": "Kalshi",
-            "asof": "2026-11-30T22:27:44Z",
+            "asof": "2026-12-01T15:58:32Z",
             "decision_date": "2026-12-10",
             "p_cut": 0.01,
-            "p_hold": 0.735,
-            "p_hike": 0.27,
+            "p_hold": 0.755,
+            "p_hike": 0.25,
             "outcomes": [
               {
                 "label": "Cut >25 bp",
@@ -1161,12 +1157,12 @@
               },
               {
                 "label": "Hold",
-                "prob": 0.735,
+                "prob": 0.755,
                 "moves": 0
               },
               {
                 "label": "Hike 25 bp",
-                "prob": 0.265,
+                "prob": 0.245,
                 "moves": 1
               },
               {
@@ -1180,7 +1176,7 @@
             "url": "https://kalshi.com/markets/kxcbdswiss",
             "ticker": "KXCBDSWISS-26DEC10",
             "event_title": "Swiss National Bank rate decision in December",
-            "volume_contracts": 45483,
+            "volume_contracts": 45843,
             "prob_sum": 1.015
           }
         ],
@@ -1270,12 +1266,12 @@
         "label": "Sveriges Riksbank press releases (RSS)",
         "note": null,
         "items_seen": 10,
-        "fetched_at": "2026-11-30T22:27:59+00:00",
+        "fetched_at": "2026-12-01T15:58:49+00:00",
         "error": null
       },
       "next_meeting": {
         "date": "2026-12-16",
-        "days_until": 16,
+        "days_until": 15,
         "source": "calendar",
         "source_url": "https://www.riksbank.se/en-gb/press-and-published/calendar/calendar-2027/",
         "calendar_through": "2027-06-22",
@@ -1287,7 +1283,7 @@
         "sources": [
           {
             "source": "Kalshi",
-            "asof": "2026-11-30T22:27:44Z",
+            "asof": "2026-12-01T15:58:32Z",
             "decision_date": "2026-12-16",
             "p_cut": null,
             "p_hold": null,
@@ -1305,7 +1301,7 @@
               },
               {
                 "label": "Hold",
-                "prob": 0.875,
+                "prob": 0.91,
                 "moves": 0
               },
               {
@@ -1324,10 +1320,10 @@
             "url": "https://kalshi.com/markets/kxcbdsweden",
             "ticker": "KXCBDSWEDEN-26DEC16",
             "event_title": "Sweden rate decision in December",
-            "volume_contracts": 10696,
-            "prob_sum": 1.155,
+            "volume_contracts": 10745,
+            "prob_sum": 1.19,
             "incomplete": true,
-            "note": "bracket prices sum to 1.155, not 1"
+            "note": "bracket prices sum to 1.190, not 1"
           }
         ],
         "errors": {},
@@ -1434,12 +1430,12 @@
         "label": "Norges Bank press releases (RSS)",
         "note": null,
         "items_seen": 5,
-        "fetched_at": "2026-11-30T22:28:05+00:00",
+        "fetched_at": "2026-12-01T15:58:57+00:00",
         "error": null
       },
       "next_meeting": {
         "date": "2026-12-17",
-        "days_until": 17,
+        "days_until": 16,
         "source": "calendar",
         "source_url": "https://www.norges-bank.no/en/news-events/calendar/policy-rate-decisions/",
         "calendar_through": "2027-12-16",
@@ -1451,11 +1447,11 @@
         "sources": [
           {
             "source": "Kalshi",
-            "asof": "2026-11-30T22:27:44Z",
+            "asof": "2026-12-01T15:58:32Z",
             "decision_date": "2026-12-17",
-            "p_cut": 0.065,
-            "p_hold": 0.82,
-            "p_hike": 0.16,
+            "p_cut": 0.015,
+            "p_hold": 0.815,
+            "p_hike": 0.12,
             "outcomes": [
               {
                 "label": "Cut >25 bp",
@@ -1464,17 +1460,17 @@
               },
               {
                 "label": "Cut 25 bp",
-                "prob": 0.05,
+                "prob": 0.0,
                 "moves": -1
               },
               {
                 "label": "Hold",
-                "prob": 0.82,
+                "prob": 0.815,
                 "moves": 0
               },
               {
                 "label": "Hike 25 bp",
-                "prob": 0.145,
+                "prob": 0.105,
                 "moves": 1
               },
               {
@@ -1488,8 +1484,9 @@
             "url": "https://kalshi.com/markets/kxcbdnorway",
             "ticker": "KXCBDNORWAY-26DEC17",
             "event_title": "Norway rate decision in December",
-            "volume_contracts": 1355,
-            "prob_sum": 1.045
+            "volume_contracts": 1565,
+            "prob_sum": 0.95,
+            "note": "bracket prices sum to 0.950, not 1"
           }
         ],
         "errors": {},
@@ -1584,12 +1581,12 @@
         "label": "Reserve Bank of New Zealand news (RSS)",
         "note": "statement page not read (HTTPError: HTTP Error 403: Forbidden); excerpt is the feed's summary",
         "items_seen": 200,
-        "fetched_at": "2026-11-30T22:27:59+00:00",
+        "fetched_at": "2026-12-01T15:58:50+00:00",
         "error": null
       },
       "next_meeting": {
         "date": "2026-12-09",
-        "days_until": 9,
+        "days_until": 8,
         "source": "calendar",
         "source_url": "https://www.rbnz.govt.nz/news-and-events/how-we-release-information/ocr-decision-dates-and-financial-stability-report-dates-to-feb-2028",
         "calendar_through": "2028-02-09",
@@ -1601,11 +1598,11 @@
         "sources": [
           {
             "source": "Kalshi",
-            "asof": "2026-11-30T22:27:44Z",
+            "asof": "2026-12-01T15:58:32Z",
             "decision_date": "2026-12-09",
             "p_cut": 0.01,
             "p_hold": 0.095,
-            "p_hike": 0.915,
+            "p_hike": 0.905,
             "outcomes": [
               {
                 "label": "Cut >25 bp",
@@ -1624,7 +1621,7 @@
               },
               {
                 "label": "Hike 25 bp",
-                "prob": 0.9,
+                "prob": 0.89,
                 "moves": 1
               },
               {
@@ -1638,8 +1635,8 @@
             "url": "https://kalshi.com/markets/kxcbdecisionnz",
             "ticker": "KXCBDECISIONNZ-26DEC08",
             "event_title": "New Zealand rate decision in December",
-            "volume_contracts": 11889,
-            "prob_sum": 1.02
+            "volume_contracts": 11902,
+            "prob_sum": 1.01
           }
         ],
         "errors": {
@@ -1752,12 +1749,12 @@
         "label": "People's Bank of China — Loan Prime Rate announcements (listing page, no feed)",
         "note": null,
         "items_seen": 10,
-        "fetched_at": "2026-11-30T22:28:08+00:00",
+        "fetched_at": "2026-12-01T15:59:02+00:00",
         "error": null
       },
       "next_meeting": {
         "date": "2026-12-21",
-        "days_until": 21,
+        "days_until": 20,
         "source": "rule",
         "source_url": "https://www.pbc.gov.cn/en/3688229/3688335/3730276/3883798/index.html",
         "calendar_through": null,
@@ -1810,7 +1807,7 @@
       "instrument": "Policy Repo Rate",
       "rate": 5.5,
       "rate_display": "5.50%",
-      "as_of": "2026-11-30",
+      "as_of": "2026-12-01",
       "as_of_source": "Reserve Bank of India — Policy Repo Rate (rbi.org.in home page + MPC resolutions)",
       "fast": true,
       "manual": false,
@@ -1839,12 +1836,12 @@
         "label": "Reserve Bank of India press releases (RSS) + Monetary Policy Statements listing",
         "note": "the feed's 10 items held no decision; read the bank's listing page instead",
         "items_seen": 14,
-        "fetched_at": "2026-11-30T22:28:03+00:00",
+        "fetched_at": "2026-12-01T15:58:55+00:00",
         "error": null
       },
       "next_meeting": {
         "date": "2026-12-04",
-        "days_until": 4,
+        "days_until": 3,
         "source": "calendar",
         "source_url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62422",
         "calendar_through": "2027-02-05",
@@ -1856,11 +1853,11 @@
         "sources": [
           {
             "source": "Kalshi",
-            "asof": "2026-11-30T22:27:42Z",
+            "asof": "2026-12-01T15:58:30Z",
             "decision_date": "2026-12-04",
             "p_cut": 0.01,
             "p_hold": 0.015,
-            "p_hike": 1.0,
+            "p_hike": 0.99,
             "outcomes": [
               {
                 "label": "Cut >25 bp",
@@ -1879,7 +1876,7 @@
               },
               {
                 "label": "Hike 25 bp",
-                "prob": 0.775,
+                "prob": 0.765,
                 "moves": 1
               },
               {
@@ -1893,8 +1890,8 @@
             "url": "https://kalshi.com/markets/kxcbdecisionindia",
             "ticker": "KXCBDECISIONINDIA-26DEC04",
             "event_title": "Reserve Bank of India rate decision in December",
-            "volume_contracts": 27113,
-            "prob_sum": 1.025
+            "volume_contracts": 27470,
+            "prob_sum": 1.015
           }
         ],
         "errors": {
@@ -1933,7 +1930,7 @@
           "value": 5.5
         },
         {
-          "date": "2026-11-30",
+          "date": "2026-12-01",
           "value": 5.5
         }
       ]
@@ -1946,7 +1943,7 @@
       "n_banks": 37,
       "n_series": 41,
       "window_months": 3,
-      "generated_at": "2026-11-30T22:27:44+00:00",
+      "generated_at": "2026-12-01T15:58:32+00:00",
       "fetch_mode": "wildcard",
       "dropped": [],
       "not_counted_latest": [
@@ -1976,7 +1973,7 @@
         }
       ],
       "error": null,
-      "note": "Each bank's stance at a month-end is read from its own BIS policy-rate history: hiking (cutting) if its most recent rate change was an increase (decrease) in that month or the 2 before it, else hold. The index is (hiking − cutting) ÷ banks with data, in percent; a bank counts in a month only if BIS has an observation for it within the same 3-month window, so a series BIS has stopped relaying leaves the denominator. The euro area enters once, as the ECB (XM): BIS ends each member's national series at euro adoption and this builder enforces that cut. The current month is scored on the data published so far. Fetched in one SDMX wildcard call."
+      "note": "Each bank's stance at a month-end is read from its own BIS policy-rate history: hiking (cutting) if its most recent rate change was an increase (decrease) in that month or the 2 before it, else hold. The index is (hiking − cutting) ÷ banks with data, in percent; a bank counts in a month only if BIS has an observation for it within the same 3-month window, so a series BIS has stopped relaying leaves the denominator. The euro area enters once, as the ECB (XM): BIS ends each member's national series at euro adoption and the index applies that cut. The current month is scored on the data published so far. Fetched in one SDMX wildcard call."
     },
     "months": [
       "2000-01",
@@ -2301,7 +2298,8 @@
       "2026-08",
       "2026-09",
       "2026-10",
-      "2026-11"
+      "2026-11",
+      "2026-12"
     ],
     "index": [
       27.3,
@@ -2626,7 +2624,8 @@
       18.4,
       26.3,
       31.6,
-      43.2
+      43.2,
+      24.3
     ],
     "hiking": [
       17,
@@ -2951,7 +2950,8 @@
       11,
       14,
       16,
-      20
+      20,
+      11
     ],
     "cutting": [
       8,
@@ -3276,7 +3276,8 @@
       4,
       4,
       4,
-      4
+      4,
+      2
     ],
     "hold": [
       8,
@@ -3601,7 +3602,8 @@
       23,
       20,
       18,
-      13
+      13,
+      24
     ],
     "n": [
       33,
@@ -3926,10 +3928,11 @@
       38,
       38,
       38,
+      37,
       37
     ],
     "latest": {
-      "month": "2026-11",
+      "month": "2026-12",
       "hiking": [
         {
           "code": "PH",
@@ -3948,10 +3951,6 @@
           "name": "Bank of England"
         },
         {
-          "code": "JP",
-          "name": "Bank of Japan"
-        },
-        {
           "code": "CO",
           "name": "Central Bank of Colombia"
         },
@@ -3964,24 +3963,8 @@
           "name": "Czech National Bank"
         },
         {
-          "code": "DK",
-          "name": "Danmarks Nationalbank"
-        },
-        {
-          "code": "XM",
-          "name": "European Central Bank"
-        },
-        {
-          "code": "HK",
-          "name": "Hong Kong Monetary Authority"
-        },
-        {
           "code": "RS",
           "name": "National Bank of Serbia"
-        },
-        {
-          "code": "NO",
-          "name": "Norges Bank"
         },
         {
           "code": "AU",
@@ -3992,38 +3975,14 @@
           "name": "Reserve Bank of India"
         },
         {
-          "code": "NZ",
-          "name": "Reserve Bank of New Zealand"
-        },
-        {
-          "code": "SA",
-          "name": "Saudi Arabian Monetary Authority"
-        },
-        {
-          "code": "ZA",
-          "name": "South African Reserve Bank"
-        },
-        {
           "code": "SE",
           "name": "Sveriges Riksbank"
-        },
-        {
-          "code": "US",
-          "name": "US Federal Reserve System"
         }
       ],
       "cutting": [
         {
-          "code": "IL",
-          "name": "Bank of Israel"
-        },
-        {
           "code": "MX",
           "name": "Bank of Mexico"
-        },
-        {
-          "code": "BR",
-          "name": "Central Bank of Brazil"
         },
         {
           "code": "TR",
@@ -4034,6 +3993,14 @@
         {
           "code": "MY",
           "name": "Bank Negara Malaysia"
+        },
+        {
+          "code": "IL",
+          "name": "Bank of Israel"
+        },
+        {
+          "code": "JP",
+          "name": "Bank of Japan"
         },
         {
           "code": "KR",
@@ -4048,6 +4015,10 @@
           "name": "Bank of Thailand"
         },
         {
+          "code": "BR",
+          "name": "Central Bank of Brazil"
+        },
+        {
           "code": "CL",
           "name": "Central Bank of Chile"
         },
@@ -4058,6 +4029,18 @@
         {
           "code": "KW",
           "name": "Central Bank of Kuwait"
+        },
+        {
+          "code": "DK",
+          "name": "Danmarks Nationalbank"
+        },
+        {
+          "code": "XM",
+          "name": "European Central Bank"
+        },
+        {
+          "code": "HK",
+          "name": "Hong Kong Monetary Authority"
         },
         {
           "code": "HU",
@@ -4076,12 +4059,32 @@
           "name": "National Bank of the Republic of Macedonia"
         },
         {
+          "code": "NO",
+          "name": "Norges Bank"
+        },
+        {
           "code": "CN",
           "name": "People's Bank of China"
         },
         {
+          "code": "NZ",
+          "name": "Reserve Bank of New Zealand"
+        },
+        {
+          "code": "SA",
+          "name": "Saudi Arabian Monetary Authority"
+        },
+        {
+          "code": "ZA",
+          "name": "South African Reserve Bank"
+        },
+        {
           "code": "CH",
           "name": "Swiss National Bank"
+        },
+        {
+          "code": "US",
+          "name": "US Federal Reserve System"
         }
       ]
     }
