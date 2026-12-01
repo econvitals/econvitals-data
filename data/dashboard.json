@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generated_at": "2026-11-30T23:10:54+00:00",
+    "generated_at": "2026-12-01T00:01:44+00:00",
     "run_date": "2026-11-30",
-    "builder_commit": "f88fb2c84",
+    "builder_commit": "a6084345f",
     "schema_version": "2.0",
     "source": "The statistical agencies (BEA, BLS, Census, Treasury) and FRED, with Atlanta Fed GDPNow, the New York Fed Staff Nowcast and CME ZQ futures",
     "gdp_quarter": {
@@ -13,7 +13,7 @@
       "in_progress_label": "Q4 2026",
       "in_progress_advance_date": null,
       "source": "store",
-      "as_of": "2026-11-30T18:12:05-05:00"
+      "as_of": "2026-11-30T19:03:44-05:00"
     }
   },
   "sections": {
@@ -117,11 +117,11 @@
         },
         {
           "label": "Brent",
-          "value": 88.029999,
+          "value": 88.0,
           "display": "$88",
           "period": "2026-11-30",
-          "change": 44.7,
-          "change_display": "+44.7% YTD",
+          "change": 44.6,
+          "change_display": "+44.6% YTD",
           "provenance": "hard"
         },
         {
@@ -710,6 +710,35 @@
           "real-residential-investment": "real-residential-investment-tracker",
           "real-government": "real-government-tracker",
           "gdp-contrib-net-exports": "gdp-contrib-net-exports-tracker"
+        }
+      },
+      "productivity_tracker": {
+        "quarter": "Q3 2026",
+        "label": "Q3 2026 revised",
+        "actual_through": "Q3 2026",
+        "show_until": "2026-12-08T08:30:00-05:00",
+        "note": "Q3 2026 is Econvitals' tracking of BLS's revised estimate on Dec 8; BLS's preliminary estimate was 3.6%. Output is BEA's latest figure for the nonfarm business sector; hours are BLS's own.",
+        "table": {
+          "rows": [
+            {
+              "label": "Productivity",
+              "latest_q": 4.8,
+              "q4q4": 2.3667
+            },
+            {
+              "label": "Output",
+              "indent": 1,
+              "latest_q": 4.93
+            },
+            {
+              "label": "Hours worked",
+              "indent": 1,
+              "latest_q": 0.1096
+            }
+          ]
+        },
+        "charts": {
+          "productivity-growth": "productivity-growth-tracker"
         }
       }
     },
@@ -7327,7 +7356,7 @@
             "rows": [
               {
                 "label": "Dollar (DXY)",
-                "value": 104.43,
+                "value": 104.42,
                 "as_of": "2026-11-30",
                 "chg_1d": 0.4,
                 "chg_1w": 0.1,
@@ -7338,7 +7367,7 @@
               },
               {
                 "label": "EUR/USD",
-                "value": 1.0885,
+                "value": 1.0883,
                 "as_of": "2026-11-30",
                 "chg_1d": -0.4,
                 "chg_1w": -0.2,
@@ -7349,9 +7378,9 @@
               },
               {
                 "label": "GBP/USD",
-                "value": 1.3043,
+                "value": 1.304,
                 "as_of": "2026-11-30",
-                "chg_1d": -0.3,
+                "chg_1d": -0.4,
                 "chg_1w": 0.1,
                 "chg_ytd": -3.1,
                 "is_yield": false,
@@ -7371,10 +7400,10 @@
               },
               {
                 "label": "USD/CHF",
-                "value": 0.8412,
+                "value": 0.8416,
                 "as_of": "2026-11-30",
                 "chg_1d": 0.5,
-                "chg_1w": -0.0,
+                "chg_1w": 0.0,
                 "chg_ytd": 6.1,
                 "is_yield": false,
                 "provenance": "hard",
@@ -7382,10 +7411,10 @@
               },
               {
                 "label": "USD/CAD",
-                "value": 1.4278,
+                "value": 1.4282,
                 "as_of": "2026-11-30",
                 "chg_1d": 0.2,
-                "chg_1w": -0.6,
+                "chg_1w": -0.5,
                 "chg_ytd": 4.1,
                 "is_yield": false,
                 "provenance": "hard",
@@ -7409,11 +7438,11 @@
             "rows": [
               {
                 "label": "WTI ($/bbl, front-month)",
-                "value": 82.6,
+                "value": 82.4,
                 "as_of": "2026-11-30",
-                "chg_1d": -0.6,
-                "chg_1w": 3.0,
-                "chg_ytd": 43.8,
+                "chg_1d": -0.9,
+                "chg_1w": 2.7,
+                "chg_ytd": 43.4,
                 "pct_change": true,
                 "is_yield": false,
                 "provenance": "hard"
@@ -7424,51 +7453,51 @@
                 "as_of": "2026-11-30",
                 "chg_1d": -7.8,
                 "chg_1w": -1.5,
-                "chg_ytd": 44.7,
+                "chg_ytd": 44.6,
                 "pct_change": true,
                 "is_yield": false,
                 "provenance": "hard"
               },
               {
                 "label": "Natural gas ($/MMBtu, front-month)",
-                "value": 3.4,
+                "value": 3.41,
                 "as_of": "2026-11-30",
-                "chg_1d": -2.5,
-                "chg_1w": 6.9,
-                "chg_ytd": -7.7,
+                "chg_1d": -2.4,
+                "chg_1w": 7.0,
+                "chg_ytd": -7.6,
                 "pct_change": true,
                 "is_yield": false,
                 "provenance": "hard"
               },
               {
                 "label": "Gold ($/oz, front-month)",
-                "value": 3654.0,
+                "value": 3650.0,
                 "as_of": "2026-11-30",
-                "chg_1d": 0.4,
-                "chg_1w": 0.1,
-                "chg_ytd": -15.8,
+                "chg_1d": 0.3,
+                "chg_1w": -0.0,
+                "chg_ytd": -15.9,
                 "pct_change": true,
                 "is_yield": false,
                 "provenance": "hard"
               },
               {
                 "label": "Silver ($/oz, front-month)",
-                "value": 43.24,
+                "value": 43.18,
                 "as_of": "2026-11-30",
-                "chg_1d": 0.2,
-                "chg_1w": 0.2,
-                "chg_ytd": -38.3,
+                "chg_1d": 0.0,
+                "chg_1w": 0.1,
+                "chg_ytd": -38.4,
                 "pct_change": true,
                 "is_yield": false,
                 "provenance": "hard"
               },
               {
                 "label": "Copper ($/lb, front-month)",
-                "value": 5.55,
+                "value": 5.57,
                 "as_of": "2026-11-30",
-                "chg_1d": 0.7,
-                "chg_1w": -1.3,
-                "chg_ytd": -1.4,
+                "chg_1d": 0.9,
+                "chg_1w": -1.1,
+                "chg_ytd": -1.2,
                 "pct_change": true,
                 "is_yield": false,
                 "provenance": "hard"
@@ -9965,7 +9994,7 @@
             "unemp": 4.6,
             "cpi": 3.6,
             "core": 2.8,
-            "ten": 5.24,
+            "ten": 5.34,
             "pol": 4.0,
             "asof": "Oct 2026",
             "dates": {
@@ -9974,7 +10003,7 @@
               "unemp": "2026-08-01",
               "cpi": "2026-10-01",
               "core": "2026-10-01",
-              "ten": "2026-09-01",
+              "ten": "2026-10-01",
               "pol": "2026-11-27"
             }
           },
