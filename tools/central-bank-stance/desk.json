@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-11-30T23:30:17+00:00",
+  "generated_at": "2026-12-01T10:16:19+00:00",
   "source": "Desk research received by the macro@ mailbox (named houses), read daily by macro-briefing reader.py; statements summarized from each bank's own release",
   "call_window_days": 45,
   "quote_window_days": 21,
@@ -321,7 +321,7 @@
     "measure": "CPI excluding food and energy (BLS); October 2025 base (never collected: the shutdown) = the Sep/Nov 2025 geometric average",
     "source": "bls:CUSR0000SA0L1E|yoy",
     "is_core": true,
-    "fetched_at": "2026-11-30T23:30:05+00:00",
+    "fetched_at": "2026-12-01T10:16:16+00:00",
     "stale": false,
     "error": null
    }
@@ -500,12 +500,12 @@
     "model": "claude-sonnet-5-5"
    },
    "core_inflation": {
-    "value": 2.6,
-    "period": "2026-10",
+    "value": 2.4,
+    "period": "2026-11",
     "measure": "HICP excluding energy, food, alcohol and tobacco (Eurostat)",
     "source": "CORE_CPI/EA",
     "is_core": true,
-    "fetched_at": "2026-11-30T23:30:05+00:00",
+    "fetched_at": "2026-12-01T10:16:16+00:00",
     "stale": false,
     "error": null
    }
@@ -659,7 +659,7 @@
     "measure": "CPI excluding energy, food, alcohol and tobacco (ONS)",
     "source": "CORE_CPI/GBR",
     "is_core": true,
-    "fetched_at": "2026-11-30T23:30:05+00:00",
+    "fetched_at": "2026-12-01T10:16:16+00:00",
     "stale": false,
     "error": null
    }
@@ -766,7 +766,7 @@
     "measure": "CPI excluding food and energy (Statistics Canada)",
     "source": "CORE_CPI/CAN",
     "is_core": true,
-    "fetched_at": "2026-11-30T23:30:05+00:00",
+    "fetched_at": "2026-12-01T10:16:16+00:00",
     "stale": false,
     "error": null
    }
@@ -860,7 +860,7 @@
     "measure": "Trimmed mean CPI, monthly (ABS; the RBA's measure)",
     "source": "CORE_CPI/AUS",
     "is_core": true,
-    "fetched_at": "2026-11-30T23:30:05+00:00",
+    "fetched_at": "2026-12-01T10:16:16+00:00",
     "stale": false,
     "error": null
    }
@@ -868,7 +868,7 @@
   "CH": {
    "code": "CH",
    "name": "Swiss National Bank",
-   "window_from": "2026-10-16",
+   "window_from": "2026-10-17",
    "latest_decision": "2026-09-24",
    "lean": {
     "hold": 1,
@@ -907,7 +907,7 @@
     "measure": "Core inflation 1: CPI ex fresh and seasonal products, energy and fuel (FSO)",
     "source": "CORE_CPI/CHE",
     "is_core": true,
-    "fetched_at": "2026-11-30T23:30:05+00:00",
+    "fetched_at": "2026-12-01T10:16:16+00:00",
     "stale": false,
     "error": null
    }
@@ -984,7 +984,7 @@
     "measure": "CPIF excluding energy (Statistics Sweden; the Riksbank's measure)",
     "source": "CORE_CPI/SWE",
     "is_core": true,
-    "fetched_at": "2026-11-30T23:30:05+00:00",
+    "fetched_at": "2026-12-01T10:16:16+00:00",
     "stale": false,
     "error": null
    }
@@ -1051,7 +1051,7 @@
     "measure": "CPI-ATE: ex energy, adjusted for taxes (Statistics Norway; Norges Bank's measure)",
     "source": "CORE_CPI/NOR",
     "is_core": true,
-    "fetched_at": "2026-11-30T23:30:05+00:00",
+    "fetched_at": "2026-12-01T10:16:16+00:00",
     "stale": false,
     "error": null
    }
@@ -1109,7 +1109,7 @@
     "measure": "CPI ex food, household energy and vehicle fuels, quarterly (Stats NZ)",
     "source": "CORE_CPI/NZL",
     "is_core": true,
-    "fetched_at": "2026-11-30T23:30:05+00:00",
+    "fetched_at": "2026-12-01T10:16:16+00:00",
     "stale": false,
     "error": null
    }
@@ -1121,22 +1121,12 @@
    "latest_decision": "2026-10-30",
    "lean": {
     "hold": 2,
-    "hike": 5,
+    "hike": 4,
     "cut": 0
    },
-   "n_desks": 7,
+   "n_desks": 6,
    "consensus": "Hike",
    "calls": [
-    {
-     "institution": "BOFA",
-     "person": "Wu",
-     "call": "hike",
-     "size_bp": null,
-     "meeting": "2026-11-26",
-     "path": null,
-     "note": "Placeholder removed",
-     "as_of": "2026-11-23"
-    },
     {
      "institution": "UIA",
      "person": null,
@@ -1225,7 +1215,7 @@
     "measure": "CPI excluding fresh food (Statistics Bureau; the BoJ's 'core')",
     "source": "CORE_CPI/JPN",
     "is_core": true,
-    "fetched_at": "2026-11-30T23:30:05+00:00",
+    "fetched_at": "2026-12-01T10:16:16+00:00",
     "stale": false,
     "error": null
    }
@@ -1236,11 +1226,11 @@
    "window_from": "2026-11-20",
    "latest_decision": "2026-11-20",
    "lean": {
-    "hold": 3,
+    "hold": 2,
     "hike": 0,
     "cut": 0
    },
-   "n_desks": 3,
+   "n_desks": 2,
    "consensus": "Hold",
    "calls": [
     {
@@ -1262,28 +1252,9 @@
      "path": null,
      "note": "Not applicable",
      "as_of": "2026-11-29"
-    },
-    {
-     "institution": "GS",
-     "person": "Goohoon Kwon",
-     "call": "hold",
-     "size_bp": 0,
-     "meeting": "2026-11-26",
-     "path": null,
-     "note": "hawkish hold, close call; weak consumption, soft labor, subdued non-tech sectors",
-     "as_of": "2026-11-20"
     }
    ],
-   "market_quotes": [
-    {
-     "institution": "GS",
-     "quote": "The Bloomberg consensus currently expects a 25bp hike at this meeting.",
-     "meeting": "2026-11-26",
-     "p_hike": null,
-     "p_cut": null,
-     "as_of": "2026-11-20"
-    }
-   ],
+   "market_quotes": [],
    "statement": {
     "announced": "2026-11-20",
     "title": "Announcement on Loan Prime Rate (November 20, 2026)",
@@ -1301,7 +1272,7 @@
     "measure": "CPI excluding food and energy (National Bureau of Statistics)",
     "source": "CORE_CPI/CHN",
     "is_core": true,
-    "fetched_at": "2026-11-30T23:30:05+00:00",
+    "fetched_at": "2026-12-01T10:16:16+00:00",
     "stale": false,
     "error": null
    }
@@ -1309,7 +1280,7 @@
   "IN": {
    "code": "IN",
    "name": "Reserve Bank of India",
-   "window_from": "2026-10-16",
+   "window_from": "2026-10-17",
    "latest_decision": "2026-10-07",
    "lean": {
     "hold": 0,
@@ -1377,7 +1348,7 @@
     "measure": "HEADLINE CPI — India publishes no official core measure (MoSPI)",
     "source": "CPI/IND",
     "is_core": false,
-    "fetched_at": "2026-11-30T23:30:05+00:00",
+    "fetched_at": "2026-12-01T10:16:16+00:00",
     "stale": false,
     "error": null
    }
