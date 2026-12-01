@@ -90,7 +90,7 @@ class Kalshi(unittest.TestCase):
 class FedFundsPath(unittest.TestCase):
     def test_implied_path_from_this_month_on(self):
         s = mk.parse_fed_funds_path(BODIES[mk.FED_FUNDS_PATH_URL], TODAY)
-        self.assertEqual(s["source"], "CME futures (chartbook)")
+        self.assertEqual(s["source"], "CME futures")
         self.assertEqual(s["implied_path"], [{"date": "2026-10", "rate": 3.875},
                                              {"date": "2026-11", "rate": 3.875},
                                              {"date": "2026-12", "rate": 4.125}])
@@ -347,7 +347,7 @@ class MarketFor(unittest.TestCase):
         r = mk.market_for("US", fetch=fake_fetch, today=TODAY)
         self.assertTrue(r["available"])
         names = [s["source"] for s in r["sources"]]
-        self.assertEqual(names, ["Kalshi", "CME futures (chartbook)", "Polymarket"])
+        self.assertEqual(names, ["Kalshi", "CME futures", "Polymarket"])
         self.assertEqual(r["errors"], {})
         k, p = by_name(r)["Kalshi"], by_name(r)["Polymarket"]
         self.assertEqual(k["decision_date"], p["decision_date"])        # both say 2026-10-28
@@ -402,7 +402,7 @@ class MarketFor(unittest.TestCase):
         r = mk.market_for("US", fetch=only(mk.FED_FUNDS_PATH_URL, mk.GAMMA_URL.format(tag="fomc")),
                           today=TODAY)
         self.assertTrue(r["available"])
-        self.assertEqual([s["source"] for s in r["sources"]], ["CME futures (chartbook)", "Polymarket"])
+        self.assertEqual([s["source"] for s in r["sources"]], ["CME futures", "Polymarket"])
         self.assertIn("Kalshi", r["errors"])
         self.assertIsNone(r["error"])
 
@@ -420,7 +420,7 @@ class MarketFor(unittest.TestCase):
     def test_garbage_bodies_are_unavailable_not_an_exception(self):
         r = mk.market_for("US", fetch=lambda url: b"<html>503</html>", today=TODAY)
         self.assertFalse(r["available"])
-        self.assertEqual(set(r["errors"]), {"Kalshi", "CME futures (chartbook)", "Polymarket"})
+        self.assertEqual(set(r["errors"]), {"Kalshi", "CME futures", "Polymarket"})
         r = mk.market_for("GB", fetch=lambda url: b"{}", today=TODAY)
         self.assertFalse(r["available"])
 

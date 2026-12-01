@@ -240,7 +240,7 @@ def parse_fed_funds_path(body: bytes, today: date) -> dict:
     if not path:
         raise ValueError("fed-funds-path.json: no implied_now values from this month on")
     actual = [(r["date"][:7], float(r["actual"])) for r in rows if r.get("actual") is not None]
-    return _source("CME futures (chartbook)", FED_FUNDS_PATH_URL, implied_path=path,
+    return _source("CME futures", FED_FUNDS_PATH_URL, implied_path=path,
                    actual_now=actual[-1][1] if actual else None,
                    actual_through=actual[-1][0] if actual else None,
                    note=str(d.get("source") or ""))
@@ -526,7 +526,7 @@ def market_for(code: str, fetch=None, today: date | None = None) -> dict:
     plan = []
     if code == "US":
         plan.append(("Kalshi", lambda: parse_kalshi(fetch(KALSHI_URL))))
-        plan.append(("CME futures (chartbook)",
+        plan.append(("CME futures",
                      lambda: parse_fed_funds_path(fetch(FED_FUNDS_PATH_URL), today)))
     if code == "AU":
         plan.append(("ASX futures", lambda: parse_asx_rba(fetch(ASX_RBA_URL), today)))

@@ -333,7 +333,7 @@ def build_diffusion(fetch=None, today: date | None = None) -> dict:
         f"data, in percent; a bank counts in a month only if BIS has an observation for it within "
         f"the same {WINDOW_MONTHS}-month window, so a series BIS has stopped relaying leaves the "
         f"denominator. The euro area enters once, as the ECB (XM): BIS ends each member's national "
-        f"series at euro adoption and this builder enforces that cut. The current month is scored "
+        f"series at euro adoption and the index applies that cut. The current month is scored "
         f"on the data published so far. "
         + ("Fetched in one SDMX wildcard call." if info["mode"] == "wildcard" else
            "The wildcard call failed this run; each bank was fetched on its own.")
