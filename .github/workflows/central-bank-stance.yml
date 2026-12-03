@@ -17,6 +17,10 @@ name: Central Bank Stance refresh
 on:
   schedule:
     - cron: "10 */3 * * *"   # every 3 hours — catches a rate change the day it lands
+    # A second, off-peak tick (2026-12-03): GitHub drops most scheduled ticks, and the gaps
+    # between the ones it keeps had widened to 17-19h (11-30, 12-01, 12-02), past the fleet's
+    # 18h freshness alarm. Two schedules at different minutes make a long silence much rarer.
+    - cron: "47 1-23/3 * * *"
   workflow_dispatch: {}
 
 permissions:
