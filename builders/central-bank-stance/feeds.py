@@ -34,7 +34,7 @@ approved reading the banks' own feeds).
   CN  PBoC                NO FEED. The English LPR announcements listing page; the monthly
                           "Announcement on Loan Prime Rate (October 20, 2026)" is the decision.
 
-Rules of the module: standard library only; the plain "jfmacro-lab/1.0" user agent; a failing
+Rules of the module: standard library only; the plain "econvitals-stance/1.0" user agent (the Bank of Canada refuses "jfmacro-lab/1.0"); a failing
 source never raises out of `latest_decision` or `all_decisions` — it comes back as a result with
 `error` set. `fetch` is injectable (callable(url) -> str, or bytes for a PDF) so the tests run on
 saved copies under fixtures/feeds/. Dates are the publisher's own date as written in the feed —
@@ -53,7 +53,8 @@ from datetime import date, datetime
 
 from fast_sources import RBI_LISTING
 
-UA = {"User-Agent": "jfmacro-lab/1.0"}
+# The Bank of Canada refuses "jfmacro-lab/1.0" with a 403 (since 2026-12-03); this one every feed accepts.
+UA = {"User-Agent": "econvitals-stance/1.0 (+https://econvitals.org)"}
 TIMEOUT = 45
 EXCERPT_CHARS = 1500
 TEXT_CHARS = 12000
