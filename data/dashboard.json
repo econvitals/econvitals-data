@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generated_at": "2026-12-04T23:09:43+00:00",
+    "generated_at": "2026-12-05T01:02:31+00:00",
     "run_date": "2026-12-04",
-    "builder_commit": "05a3f133c",
+    "builder_commit": "1289ee640",
     "schema_version": "2.0",
     "source": "The statistical agencies (BEA, BLS, Census, Treasury) and FRED, with Atlanta Fed GDPNow, the New York Fed Staff Nowcast and CME ZQ futures",
     "gdp_quarter": {
@@ -13,7 +13,7 @@
       "in_progress_label": "Q4 2026",
       "in_progress_advance_date": null,
       "source": "store",
-      "as_of": "2026-12-04T18:10:31-05:00"
+      "as_of": "2026-12-04T20:03:08-05:00"
     }
   },
   "sections": {
@@ -143,7 +143,7 @@
         "items": [
           {
             "source": "Econvitals Composite",
-            "value": 2.6,
+            "value": 2.5,
             "quarter": "Q4 2026",
             "as_of": "2026-12-04",
             "provenance": "hard",
@@ -169,14 +169,14 @@
             "source": "NY Fed Staff Nowcast",
             "value": 3.0,
             "quarter": "Q4 2026",
-            "as_of": "2026-11-27",
+            "as_of": "2026-12-04",
             "provenance": "hard"
           }
         ],
         "composite": {
           "quarter": "Q4 2026",
-          "value": 2.6037,
-          "shown": 2.6,
+          "value": 2.5393,
+          "shown": 2.5,
           "band": 1.4,
           "days_to_release": null,
           "advance_release": null,
@@ -204,10 +204,10 @@
             {
               "key": "nyfed",
               "source": "NY Fed Staff Nowcast",
-              "value": 3.1844,
-              "raw": 2.99,
-              "adjustment": 0.1944,
-              "as_of": "2026-11-27",
+              "value": 2.97,
+              "raw": 2.97,
+              "adjustment": 0.0,
+              "as_of": "2026-12-04",
               "weight": 0.3
             },
             {
@@ -244,7 +244,7 @@
             "stage": "employment",
             "withheld": false
           },
-          "moved": "GDPNow +1.2 to 3.1 on 2026-12-01, mostly consumer spending after ISM Manufact., Construction spending; NY Fed +0.1 to 3.0 on 2026-11-27.",
+          "moved": "GDPNow +1.2 to 3.1 on 2026-12-01, mostly consumer spending after ISM Manufact., Construction spending; NY Fed unchanged at 3.0 on 2026-12-04.",
           "target": "BEA advance estimate",
           "method": "Fixed weights by days to the advance estimate: Econvitals' own estimate 10%; of the rest, equal beyond 45 days, then GDPNow 0.5 at 15-45 days and 0.6 inside 15 days, the NY Fed model and the Street median sharing the remainder. Until a tracker updates after a release, it is moved by half of Econvitals' own estimate's change since its last update. Band = GDPNow's average miss at this horizon.",
           "as_of": "2026-12-04"
@@ -629,114 +629,6 @@
           "Latest quarter (ar.)",
           "4-quarter"
         ]
-      },
-      "tracker": {
-        "quarter": "Q4 2026",
-        "actual_through": "Q3 2026",
-        "show_until": null,
-        "note": "Q4 2026 is Econvitals' tracking estimate: GDP is the Econvitals Composite of all the trackers above; the components blend the two that publish a breakdown, GDPNow and Econvitals' estimate, at their composite weights.",
-        "table": {
-          "groups": [
-            {
-              "name": "Expenditure",
-              "rows": [
-                {
-                  "label": "GDP",
-                  "indent": 0,
-                  "latest_q": 2.6,
-                  "q4q4": 2.896232
-                },
-                {
-                  "label": "Consumption",
-                  "indent": 0,
-                  "latest_q": 2.9,
-                  "q4q4": 2.866411,
-                  "contrib_q": 1.9,
-                  "contrib_y": 1.926833
-                },
-                {
-                  "label": "Investment",
-                  "indent": 0
-                },
-                {
-                  "label": "Business fixed investment",
-                  "indent": 1,
-                  "latest_q": 15.3,
-                  "q4q4": 12.523617,
-                  "contrib_q": 2.2,
-                  "contrib_y": 1.756106
-                },
-                {
-                  "label": "Equipment",
-                  "indent": 2,
-                  "latest_q": 26.8,
-                  "q4q4": 19.279279
-                },
-                {
-                  "label": "Non-residential structures",
-                  "indent": 2,
-                  "latest_q": 6.5,
-                  "q4q4": 1.4095
-                },
-                {
-                  "label": "Intellectual property products",
-                  "indent": 2,
-                  "latest_q": 8.3,
-                  "q4q4": 11.621424
-                },
-                {
-                  "label": "Residential",
-                  "indent": 1,
-                  "latest_q": -2.5,
-                  "q4q4": -2.739879,
-                  "contrib_q": -0.1,
-                  "contrib_y": -0.102535
-                },
-                {
-                  "label": "Change in inventories",
-                  "indent": 1,
-                  "contrib_q": 0.5,
-                  "contrib_y": 0.439418
-                },
-                {
-                  "label": "Government",
-                  "indent": 0,
-                  "latest_q": 1.3,
-                  "q4q4": 2.86534,
-                  "contrib_q": 0.2,
-                  "contrib_y": 0.495516
-                },
-                {
-                  "label": "Net exports",
-                  "indent": 0,
-                  "contrib_q": -2.1,
-                  "contrib_y": -1.613484
-                }
-              ]
-            },
-            {
-              "name": "Other measures",
-              "rows": [
-                {
-                  "label": "Real final sales to private domestic purchasers",
-                  "indent": 0,
-                  "latest_q": 4.7,
-                  "q4q4": 4.21878
-                }
-              ]
-            }
-          ]
-        },
-        "charts": {
-          "real-gdp": "real-gdp-tracker",
-          "gdp-contributions-summary": "gdp-contributions-summary-tracker",
-          "real-final-sales-pdp": "real-final-sales-pdp-tracker",
-          "real-pce": "real-pce-tracker",
-          "real-nonres-fixed-investment": "real-nonres-fixed-investment-tracker",
-          "real-residential-investment": "real-residential-investment-tracker",
-          "real-government": "real-government-tracker",
-          "gdp-contrib-net-exports": "gdp-contrib-net-exports-tracker"
-        }
       },
       "productivity_tracker": {
         "quarter": "Q3 2026",
@@ -7266,6 +7158,18 @@
             "name": "Rates",
             "rows": [
               {
+                "label": "3-month",
+                "value": 4.34,
+                "as_of": "2026-12-04",
+                "chg_1d": 0.0,
+                "chg_1w": -0.01,
+                "chg_ytd": 0.67,
+                "is_yield": true,
+                "provenance": "hard",
+                "basis": "official close",
+                "source": "U.S. Department of the Treasury"
+              },
+              {
                 "label": "2-year",
                 "value": 4.79,
                 "as_of": "2026-12-04",
@@ -7476,10 +7380,10 @@
               },
               {
                 "label": "USD/CAD",
-                "value": 1.4232,
+                "value": 1.4234,
                 "as_of": "2026-12-04",
-                "chg_1d": -0.3,
-                "chg_1w": -0.1,
+                "chg_1d": -0.2,
+                "chg_1w": -0.0,
                 "chg_ytd": 3.7,
                 "is_yield": false,
                 "provenance": "hard",
@@ -10080,7 +9984,7 @@
             "unemp": 4.6,
             "cpi": 3.6,
             "core": 2.8,
-            "ten": 5.34,
+            "ten": 5.24,
             "pol": 4.0,
             "asof": "Oct 2026",
             "dates": {
@@ -10089,7 +9993,7 @@
               "unemp": "2026-08-01",
               "cpi": "2026-10-01",
               "core": "2026-10-01",
-              "ten": "2026-10-01",
+              "ten": "2026-09-01",
               "pol": "2026-12-03"
             }
           },
@@ -10166,7 +10070,7 @@
             "dates": {
               "gdp_qq": "2026-07-01",
               "gdp": "2026-07-01",
-              "unemp": "2026-10-01",
+              "unemp": "2026-09-01",
               "cpi": "2026-10-01",
               "core": "2026-10-01",
               "ten": "2026-11-01",
