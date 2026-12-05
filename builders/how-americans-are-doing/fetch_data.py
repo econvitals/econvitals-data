@@ -4,8 +4,9 @@ Build data.json for the "How Americans Are Doing" Lab dashboard.
 
 Two data sources are merged:
   * LIVE  — standard public series (BEA per-capita, Census income & Gini,
-            World Bank cross-country) pulled fresh from FRED. These are the
-            series that actually move between monthly updates.
+            World Bank cross-country) pulled fresh from FRED, plus the OECD's own
+            annual hours worked by country (keyless SDMX, since 2026-12-05). These
+            are the series that actually move between monthly updates.
   * CURATED — series NOT available live (IPUMS/AHS housing quality, CDC cause-
             of-death, EPA/FBI/NHTSA, Columbia SPM, ITU tech), transcribed from
             Jason's frozen Empirical Briefing artifacts. Read from curated.json;
@@ -120,6 +121,41 @@ def deflate_to_2025(nominal, ref_year=2025):
         if y in pce:
             out.append([y, round(v * ref / pce[y], 1)])
     return out
+
+
+# OECD's own annual hours series (agency direct, keyless SDMX; added 2026-12-05 for the
+# America-vs-Europe hours chart, which until then was a single 2023 bar from the Penn World
+# Table). All workers (WORKER_STATUS _T), actual hours, per person employed. Germany before
+# 1991 is West Germany, as the OECD publishes it.
+OECD_HOURS = ("https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_HW@DF_AVG_ANN_HRS_WKD,1.0/"
+              "USA+DEU+FRA+GBR+ITA............?startPeriod=1950&format=csvfile")
+
+
+def oecd_hours(country):
+    """[[year, annual hours actually worked per worker]] for one ISO3 country, from OECD."""
+    ck = ("oecd_hours",)
+    if ck not in _CACHE:
+        import csv, io  # noqa: E401
+        for attempt in range(4):
+            try:
+                req = urllib.request.Request(OECD_HOURS, headers={"User-Agent": "econvitals/1.0"})
+                with urllib.request.urlopen(req, timeout=60) as r:
+                    rows = list(csv.DictReader(io.StringIO(r.read().decode("utf-8"))))
+                break
+            except Exception:  # noqa
+                if attempt == 3:
+                    raise
+                time.sleep(2 * (attempt + 1))
+        by = defaultdict(dict)
+        for row in rows:
+            if (row.get("WORKER_STATUS") == "_T" and row.get("HOURS_TYPE") == "ACTUAL"
+                    and row.get("OBS_VALUE") not in (None, "")):
+                by[row["REF_AREA"]][int(row["TIME_PERIOD"])] = round(float(row["OBS_VALUE"]), 1)
+        _CACHE[ck] = by
+    data = [[y, v] for y, v in sorted(_CACHE[ck].get(country, {}).items())]
+    if not data:
+        raise RuntimeError(f"OECD hours: no series for {country}")
+    return data
 
 
 def real_ahe():
@@ -372,6 +408,17 @@ SECTIONS = [
                  {"name": "France", "live": "SPDYNLE00INFRA", "how": "annual", "start": "1960-01-01"},
                  {"name": "United Kingdom", "live": "SPDYNLE00INGBR", "how": "annual", "start": "1960-01-01"},
                  {"name": "Italy", "live": "SPDYNLE00INITA", "how": "annual", "start": "1960-01-01"}]},
+            {"id": "hours-compare", "title": "Annual hours worked per worker, US vs. Europe",
+             "units": "hours per year", "direction": "down",
+             "source": "OECD, average annual hours actually worked per worker (West Germany before 1991)",
+             # {gap} and {year} are filled from the data at build time (hours_note below).
+             "note": "Hours fell everywhere from 1970 but much faster in Europe: in {year} a German worker put in about {gap} fewer hours than an American.",
+             "series": [
+                 {"name": "United States", "oecd_hours": "USA"},
+                 {"name": "Germany", "oecd_hours": "DEU"},
+                 {"name": "France", "oecd_hours": "FRA"},
+                 {"name": "United Kingdom", "oecd_hours": "GBR"},
+                 {"name": "Italy", "oecd_hours": "ITA"}]},
         ],
     },
 ]
@@ -379,6 +426,8 @@ SECTIONS = [
 
 # ----------------------------------------------------------------------------- build
 def resolve_series(spec, curated):
+    if "oecd_hours" in spec:
+        return oecd_hours(spec["oecd_hours"])
     if "special" in spec:
         if spec["special"] == "real_ahe":
             return real_ahe()
@@ -391,6 +440,35 @@ def resolve_series(spec, curated):
     if how == "annual":
         return live(spec["live"], start=start, how="mean")  # already annual FRED series
     return live(spec["live"], start=start, how=how)
+
+
+def _latest_common(series_a, series_b):
+    a, b = dict(map(tuple, series_a)), dict(map(tuple, series_b))
+    common = sorted(set(a) & set(b))
+    if not common:
+        raise RuntimeError("OECD hours: the US and Germany share no year")
+    y = common[-1]
+    return y, a[y], b[y]
+
+
+def hours_note(template, out_series):
+    """The hours chart's note, with the US-minus-Germany gap in its latest common year,
+    rounded to the nearest 10 hours."""
+    by = {s["name"]: s["data"] for s in out_series}
+    y, us, de = _latest_common(by["United States"], by["Germany"])
+    return template.format(year=y, gap=int(round((us - de) / 10.0)) * 10)
+
+
+def europe_compare(curated):
+    """The Summary's US-vs-Europe strip. Its hours row is the OECD's latest year (live since
+    2026-12-05), not the frozen Penn World Table 2023 figure the strip launched with."""
+    ec = json.loads(json.dumps(curated["europe_compare"]))
+    y, us, de = _latest_common(oecd_hours("USA"), oecd_hours("DEU"))
+    for row in ec["rows"]:
+        if row["label"].startswith("Annual hours worked"):
+            row.update({"label": f"Annual hours worked ({y})", "us": round(us), "eu": round(de),
+                        "eu_label": "Germany", "unit": "hrs", "source": "OECD"})
+    return ec
 
 
 def build():
@@ -411,10 +489,13 @@ def build():
                     asof = a or asof
                 else:
                     asof = str(last_year) if asof is None else max(asof, str(last_year))
+            note = ch["note"]
+            if ch["id"] == "hours-compare":
+                note = hours_note(note, out_series)
             charts.append({
                 "id": ch["id"], "title": ch["title"], "units": ch["units"],
                 "direction": ch["direction"], "source": ch["source"],
-                "note": ch["note"], "asof": asof, "series": out_series})
+                "note": note, "asof": asof, "series": out_series})
             print(f"  [{sec['id']}] {ch['id']}: "
                   f"{sum(len(s['data']) for s in out_series)} points across "
                   f"{len(out_series)} series")
@@ -434,7 +515,7 @@ def build():
         },
         "summary": curated["summary"],
         "sections": sections,
-        "europe_compare": curated["europe_compare"],
+        "europe_compare": europe_compare(curated),
     }
     (OUT_DIR / "data.json").write_text(json.dumps(out, separators=(",", ":")) + "\n")
     print(f"\nWrote data.json — {len(sections)} sections, "
