@@ -289,6 +289,25 @@ SECTIONS = [
              "source": "IPUMS Census/ACS (from EB)",
              "note": "Overcrowding fell from ~11% in 1960 to ~3.5%.",
              "series": [{"name": "Overcrowded homes", "curated": "housing_overcrowd"}]},
+            # The tenure and income cuts the housing EB built (2026-12-05, the RUN_NOTE's
+            # open idea). IPUMS has no income quintiles in that EB — its income cut is the
+            # household's income relative to the poverty line, which reaches back to 1960.
+            {"id": "crowding-tenure", "title": "Overcrowding, owners vs. renters",
+             "units": "percent of homes (>1 person per room)", "direction": "down",
+             "source": "IPUMS Census/ACS (from EB)",
+             "note": "Crowding fell for both, but renters remain about three times as likely as owners to live in an overcrowded home.",
+             "series": [
+                 {"name": "Renters", "curated": "housing_overcrowd_renter"},
+                 {"name": "Owners", "curated": "housing_overcrowd_owner"}]},
+            {"id": "crowding-income", "title": "Overcrowding by household income",
+             "units": "percent of homes (>1 person per room)", "direction": "down",
+             "source": "IPUMS Census/ACS (from EB); income relative to the official poverty line",
+             "note": "Crowding fell for lower-income households, from 21% to 6% below the poverty line and from 17% to 6% just above it since 1960, and hardly changed for households at twice the line or more.",
+             "series": [
+                 {"name": "Below the poverty line", "curated": "housing_overcrowd_pov_below"},
+                 {"name": "1–2× the poverty line", "curated": "housing_overcrowd_pov_100_199"},
+                 {"name": "2–4× the poverty line", "curated": "housing_overcrowd_pov_200_399"},
+                 {"name": "4× the poverty line or more", "curated": "housing_overcrowd_pov_400"}]},
             {"id": "space", "title": "Space per person",
              "units": "count per person", "direction": "up",
              "source": "IPUMS Census/ACS (from EB)",
