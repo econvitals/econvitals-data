@@ -2,7 +2,9 @@
 """markets.py's guards, on the real responses saved under fixtures/markets/ on 2026-10-25
 (Fed relay, futures path, Polymarket's interest-rates and fomc listings, BoE OIS) and
 2026-10-26 (Polymarket's Global-Rates listing, trimmed to the decision events; ten Kalshi
-series read direct; the ASX RBA Rate Tracker): each parser on its fixture, bracket
+series read direct; the ASX RBA Rate Tracker) and 2026-12-05 (the four implied-path
+sources: ASX cash rate futures, Montréal Exchange CORRA futures, JPX TONA futures, the
+Riksbank's forward-pricing path): each parser on its fixture, bracket
 probabilities summing to about 1, the nearest UPCOMING event chosen (today pinned), a dead
 source reported as unavailable rather than raised, "no event listed" kept apart from "could
 not be read", and the one no-free-source bank (China).
@@ -22,6 +24,8 @@ import markets as mk  # noqa: E402
 
 TODAY = date(2026, 10, 25)
 FIX = Path(__file__).resolve().parent / "fixtures" / "markets"
+JPX_CSV_URL = ("https://www.jpx.co.jp/english/markets/derivatives/settlement-price/"
+               "tvdivq00000014l6-att/rb_e20261204.csv")
 BODIES = {
     mk.KALSHI_URL: (FIX / "kalshi_2026-10-25.json").read_bytes(),
     mk.FED_FUNDS_PATH_URL: (FIX / "fed-funds-path_2026-10-25.json").read_bytes(),
@@ -30,6 +34,14 @@ BODIES = {
     mk.BOE_OIS_ZIP_URL: (FIX / "boe_latest-yield-curve-data_2026-10-25.zip").read_bytes(),
     mk.GAMMA_URL.format(tag="Global-Rates"): (FIX / "polymarket_global-rates_2026-10-26.json").read_bytes(),
     mk.ASX_RBA_URL: (FIX / "asx_rba_2026-10-26.json").read_bytes(),
+    # The implied-path sources, saved 2026-12-05 (trimmed: the CORRA page to its chart
+    # elements, the JPX file to its header and the TONA rows, the Riksbank series to its two
+    # newest rounds).
+    mk.ASX_FUTURES_URL: (FIX / "asx_futures_2026-12-05.json").read_bytes(),
+    mk.MX_CORRA_URL: (FIX / "mx_corra_2026-12-05.html").read_bytes(),
+    mk.JPX_SETTLEMENT_PAGE: (FIX / "jpx_settlement_page_2026-12-05.html").read_bytes(),
+    JPX_CSV_URL: (FIX / "jpx_rb_e20261204.csv").read_bytes(),
+    mk.RIKSBANK_PATH_URL: (FIX / "riksbank_SEDMENAYNA_2026-12-05.json").read_bytes(),
 }
 for _code, _series in mk.KALSHI_SERIES.items():
     BODIES[mk.KALSHI_API_URL.format(series=_series)] = (FIX / f"kalshi_{_series}_2026-10-26.json").read_bytes()
@@ -296,8 +308,8 @@ class Kalshi(unittest.TestCase):
             mk.kalshi_source(b'{"events": []}', "SE", TODAY)
 
     def test_no_event_listed_is_not_an_error(self):
-        empty = mk.KALSHI_API_URL.format(series=mk.KALSHI_SERIES["SE"])
-        r = mk.market_for("SE", fetch=lambda url: b'{"events": []}' if url == empty else fake_fetch(url),
+        empty = mk.KALSHI_API_URL.format(series=mk.KALSHI_SERIES["NO"])
+        r = mk.market_for("NO", fetch=lambda url: b'{"events": []}' if url == empty else fake_fetch(url),
                           today=TODAY)
         self.assertFalse(r["available"])
         self.assertEqual(r["errors"], {})
@@ -342,6 +354,56 @@ class ASX(unittest.TestCase):
         self.assertEqual((s["p_cut"], s["p_hike"]), (0.7, 0))
 
 
+class ImpliedPaths(unittest.TestCase):
+    """The four path sources added 2026-12-05, on their saved responses (today pinned to the
+    day they were saved): 3, 6, 12 and 24 months out, each from the nearest contract."""
+    DAY = date(2026, 12, 5)
+
+    def path(self, src):
+        return [(p["date"], p["rate"]) for p in src["implied_path"]]
+
+    def test_asx_cash_rate_futures(self):
+        s = mk.parse_asx_futures(BODIES[mk.ASX_FUTURES_URL], self.DAY)
+        self.assertEqual(s["asof"], "2026-12-04")
+        # 100 − settlement: IBH2027 95.155, IBM2027 95.255, IBZ2027; no contract near 24 months
+        self.assertEqual(self.path(s)[:2], [("2027-03", 4.845), ("2027-06", 4.745)])
+        self.assertEqual([p["months"] for p in s["implied_path"]], [3, 6, 12])
+
+    def test_asx_stale_settlement_is_an_error(self):
+        with self.assertRaises(ValueError):
+            mk.parse_asx_futures(BODIES[mk.ASX_FUTURES_URL], date(2027, 1, 30))
+
+    def test_corra_futures(self):
+        s = mk.parse_mx_corra(BODIES[mk.MX_CORRA_URL], self.DAY)
+        # the page's own `compounded` column: CRAH27 3.095, CRAM27 3.25, CRAZ27 3.415, CRAZ28 3.44
+        self.assertEqual(self.path(s), [("2027-03", 3.095), ("2027-06", 3.25),
+                                        ("2027-12", 3.415), ("2028-12", 3.44)])
+
+    def test_corra_page_without_the_chart_is_an_error(self):
+        with self.assertRaises(ValueError):
+            mk.parse_mx_corra(b"<html>maintenance</html>", self.DAY)
+
+    def test_jpx_link_and_tona_futures(self):
+        url = mk.jpx_settlement_url(BODIES[mk.JPX_SETTLEMENT_PAGE])
+        self.assertEqual(url, JPX_CSV_URL)
+        s = mk.parse_jpx_tona(BODIES[url], self.DAY, url)
+        self.assertEqual(s["asof"], "2026-12-04")
+        self.assertEqual(self.path(s), [("2027-03", 1.655), ("2027-06", 1.8),
+                                        ("2027-12", 1.895), ("2028-12", 2.1)])
+
+    def test_riksbank_latest_round(self):
+        s = mk.parse_riksbank_path(BODIES[mk.RIKSBANK_PATH_URL], self.DAY)
+        self.assertEqual((s["policy_round"], s["asof"]), ("2026:3", "2026-09-24"))
+        self.assertEqual(self.path(s)[0], ("2027-03", 2.29))
+
+    def test_horizons_take_the_nearest_contract_once_and_skip_far_ones(self):
+        pts = [("2027-01", 1.0), ("2027-04", 2.0), ("2027-07", 3.0)]
+        got = mk._path_at_horizons(pts, date(2026, 12, 5))
+        self.assertEqual([(p["date"], p["months"]) for p in got], [("2027-04", 3), ("2027-07", 6)])
+        with self.assertRaises(ValueError):
+            mk._path_at_horizons([("2026-01", 1.0)], date(2026, 12, 5))
+
+
 class MarketFor(unittest.TestCase):
     def test_us_has_kalshi_futures_and_polymarket(self):
         r = mk.market_for("US", fetch=fake_fetch, today=TODAY)
@@ -366,17 +428,20 @@ class MarketFor(unittest.TestCase):
         for code in ("XM", "IN", "JP", "CA", "NZ", "CH"):
             r = mk.market_for(code, fetch=fake_fetch, today=TODAY)
             self.assertTrue(r["available"], code)
-            self.assertEqual([s["source"] for s in r["sources"]], ["Polymarket", "Kalshi"], code)
+            path = {"JP": ["JPX futures"], "CA": ["Montréal Exchange futures"]}.get(code, [])
+            self.assertEqual([s["source"] for s in r["sources"]], ["Polymarket", "Kalshi"] + path, code)
             self.assertEqual(r["errors"], {}, code)
 
     def test_australia_leads_with_the_asx_futures(self):
         r = mk.market_for("AU", fetch=fake_fetch, today=TODAY)
-        self.assertEqual([s["source"] for s in r["sources"]], ["ASX futures", "Polymarket", "Kalshi"])
+        self.assertEqual([s["source"] for s in r["sources"]],
+                         ["ASX futures", "Polymarket", "Kalshi", "ASX futures curve"])
 
-    def test_sweden_and_norway_are_kalshi_only(self):
-        for code in ("SE", "NO"):
-            r = mk.market_for(code, fetch=fake_fetch, today=TODAY)
-            self.assertEqual([s["source"] for s in r["sources"]], ["Kalshi"], code)
+    def test_sweden_and_norway_are_kalshi_only_for_the_next_decision(self):
+        r = mk.market_for("NO", fetch=fake_fetch, today=TODAY)
+        self.assertEqual([s["source"] for s in r["sources"]], ["Kalshi"])
+        r = mk.market_for("SE", fetch=fake_fetch, today=TODAY)
+        self.assertEqual([s["source"] for s in r["sources"]], ["Kalshi", "Riksbank forward pricing"])
 
     def test_no_free_source_banks(self):
         self.assertEqual(mk.NO_FREE_SOURCE, ("CN",))

@@ -21,6 +21,22 @@ event is reported as unavailable with the reason, and the other sources still se
   JP CA AU NZ CH           Polymarket, the "Global-Rates" listing (added 2026-10-26)
   AU  ASX                  the exchange's own RBA Rate Tracker (30-day interbank cash rate
                            futures): probability of no change vs a move at the next meeting
+  Implied paths (added 2026-12-05, Jason's chooser; each tested live that day): beside the
+  Fed's CME path and the BoE's OIS curve, the market-implied policy rate 3, 6, 12 and 24
+  months out (the nearest contract within two months of each; `PATH_HORIZONS_MONTHS`) for
+  AU  ASX futures curve        the 30-day interbank cash rate futures (18 monthly contracts,
+                               rate = 100 − settlement price), from ASX's own market-data API
+  CA  Montréal Exchange        the three-month CORRA futures (CRA) on the exchange's
+                               "Canadian interest rate expectations" page — its
+                               `data-chart-data` JSON, `compounded` = 100 − price
+  JP  JPX futures              three-month TONA futures (FUT_TOA3M_*) in the day's settlement
+                               price file (rb_e<YYYYMMDD>.csv, Shift-JIS), linked from JPX's
+                               settlement-price page; rate = 100 − settlement price
+  SE  Riksbank forward pricing the Riksbank's own quarterly reading of forward pricing
+                               (series SEDMENAYNA) from its latest Monetary Policy Report —
+                               updated only at a report, so it can be months old; `asof` says when
+  A quarterly contract is labeled by the month its three-month reference period starts.
+  No ECB path source has been found (Eurex €STR futures untested); the RBNZ site refuses scripts.
   XM GB IN JP CA AU CH     Kalshi's public trade API, read direct (no key — reads are open;
   SE NO NZ                 only trading is signed). The ONLY source for Sweden and Norway.
   CN                       no free source (Kalshi's China series has had no event since March
@@ -111,6 +127,20 @@ ASX_RBA_PAGE = ("https://www.asx.com.au/markets/trade-our-derivatives-market/fut
                 "rba-rate-tracker")
 ASX_MAX_AGE_DAYS = 10    # older than this, the tracker is stale (it updates every trading day)
 
+# The implied-path sources (2026-12-05). PATH_HORIZONS_MONTHS matches the BoE curve's.
+PATH_HORIZONS_MONTHS = (3, 6, 12, 24)
+PATH_TOLERANCE_MONTHS = 2      # a contract more than this far from a horizon does not stand in for it
+PATH_MAX_AGE_DAYS = 10         # a futures settlement older than this is stale
+ASX_FUTURES_URL = ("https://asx.api.markitdigital.com/asx-research/1.0/derivatives/interest-rate/"
+                   "ib/futures?days=1&height=179&width=179")   # 400 without the three params
+ASX_FUTURES_PAGE = ("https://www.asx.com.au/markets/trade-our-derivatives-market/futures-market/"
+                    "rba-rate-tracker")
+MX_CORRA_URL = "https://www.m-x.ca/en/trading/tools/canadian-interest-rate-expectations"
+JPX_SETTLEMENT_PAGE = "https://www.jpx.co.jp/english/markets/derivatives/settlement-price/index.html"
+RIKSBANK_PATH_URL = "https://api.riksbank.se/monetary_policy_data/v1/forecasts?series=SEDMENAYNA"
+RIKSBANK_PATH_PAGE = "https://www.riksbank.se/en-gb/monetary-policy/monetary-policy-report/"
+_FUT_MONTH = {c: i for i, c in enumerate("FGHJKMNQUVXZ", start=1)}   # futures month codes
+
 # A Polymarket event below either line is `thin`: a few thousand dollars of depth is one
 # trader's position, not a market view.
 THIN_LIQUIDITY_USD = 10_000
@@ -156,8 +186,16 @@ _DATE_IN_TEXT = re.compile(
 
 
 def _get(url: str) -> bytes:
-    return urllib.request.urlopen(
-        urllib.request.Request(url, headers=UA), timeout=TIMEOUT).read()
+    """GET with gzip accepted. Polymarket's Gamma API answers 406 "gzip_required" to an
+    /events page with limit above 50 unless the request accepts gzip (every Polymarket row on
+    the page went dark that way until 2026-12-05); a gzipped body is unpacked here."""
+    import gzip  # noqa: PLC0415
+    with urllib.request.urlopen(urllib.request.Request(
+            url, headers={**UA, "Accept-Encoding": "gzip"}), timeout=TIMEOUT) as r:
+        body = r.read()
+        if (r.headers.get("Content-Encoding") or "").lower() == "gzip" or body[:2] == b"\x1f\x8b":
+            body = gzip.decompress(body)
+    return body
 
 
 def _now_iso() -> str:
@@ -450,6 +488,143 @@ def _add_months(d: date, n: int) -> str:
     return f"{d.year + y:04d}-{m + 1:02d}"
 
 
+# ------------------------------------------------- implied paths: AU, CA, JP, SE (2026-12-05)
+def _month_index(ym: str) -> int:
+    y, m = ym.split("-")[:2]
+    return int(y) * 12 + int(m) - 1
+
+
+def _path_at_horizons(points: list[tuple[str, float]], today: date,
+                      horizons=PATH_HORIZONS_MONTHS) -> list[dict]:
+    """[(YYYY-MM, rate)] -> the path the page prints: for each horizon, the point whose month
+    is nearest today + horizon (the earlier one on a tie), if it is within
+    PATH_TOLERANCE_MONTHS; a point is used once. Raises when no horizon can be met."""
+    now = today.year * 12 + today.month - 1
+    pts = sorted((_month_index(ym), ym, r) for ym, r in points if _month_index(ym) >= now)
+    path, used = [], set()
+    for h in horizons:
+        best = min(((abs(i - (now + h)), i, ym, r) for i, ym, r in pts if i not in used),
+                   default=None)
+        if best is None or best[0] > PATH_TOLERANCE_MONTHS:
+            continue
+        used.add(best[1])
+        path.append({"date": best[2], "months": h, "rate": round(best[3], 3)})
+    if not path:
+        raise ValueError("no contract near any path horizon")
+    return path
+
+
+def _fresh(asof: date, today: date, what: str) -> None:
+    if (today - asof).days > PATH_MAX_AGE_DAYS:
+        raise ValueError(f"{what} stale: newest settlement {asof}")
+
+
+def parse_asx_futures(body: bytes, today: date) -> dict:
+    """ASX's 30-day interbank cash rate futures (symbols IB<month code><year>) -> the implied
+    cash rate by month, 100 − the previous settlement price (the last trade can be days old)."""
+    items = ((json.loads(body).get("data") or {}).get("items")) or []
+    pts, asof = [], None
+    for it in items:
+        m = re.fullmatch(r"IB([FGHJKMNQUVXZ])(\d{4})", str(it.get("symbol") or ""))
+        px = _num(it.get("pricePreviousSettlement"), None)
+        if not m or not px:
+            continue
+        pts.append((f"{m.group(2)}-{_FUT_MONTH[m.group(1)]:02d}", 100 - px))
+        d = str(it.get("datePreviousSettlement") or "")[:10]
+        if d and (asof is None or d > asof):
+            asof = d
+    if not pts or not asof:
+        raise ValueError("ASX futures: no settled interbank cash rate contracts")
+    _fresh(date.fromisoformat(asof), today, "ASX futures")
+    return _source("ASX futures curve", ASX_FUTURES_PAGE, asof=asof,
+                   implied_path=_path_at_horizons(pts, today),
+                   note="30-day interbank cash rate futures: 100 minus the settlement price")
+
+
+def parse_mx_corra(body: bytes, today: date) -> dict:
+    """The Montréal Exchange's 'Canadian interest rate expectations' page -> the three-month
+    CORRA futures (CRA) curve from the chart's `data-chart-data` JSON: `compounded` is the
+    daily compounded CORRA the price implies over the quarter starting in the contract month.
+    The page prints no date; its prices are the latest settlement."""
+    import html as _html  # noqa: PLC0415
+    text = body.decode("utf-8", "replace")
+    for raw in re.findall(r'data-chart-data="([^"]*)"', text):
+        try:
+            d = json.loads(_html.unescape(raw))
+        except ValueError:
+            continue
+        syms = d.get("symbol") or []
+        if not syms or not all(str(x).startswith("CRA") for x in syms):
+            continue
+        pts = []
+        for sym, rate in zip(syms, d.get("compounded") or []):
+            m = re.fullmatch(r"CRA([FGHJKMNQUVXZ])(\d{2})", str(sym))
+            r = _num(rate, None)
+            if m and r is not None:
+                pts.append((f"20{m.group(2)}-{_FUT_MONTH[m.group(1)]:02d}", r))
+        if pts:
+            return _source("Montréal Exchange futures", MX_CORRA_URL, asof=today.isoformat(),
+                           implied_path=_path_at_horizons(pts, today),
+                           note="three-month CORRA futures (CRA): the compounded CORRA each price "
+                                "implies, for the quarter starting in the month shown")
+    raise ValueError("Montréal Exchange page: no CRA chart data")
+
+
+def jpx_settlement_url(page: bytes) -> str:
+    """The newest rb_e<YYYYMMDD>.csv linked from JPX's settlement-price page."""
+    links = re.findall(r'href="([^"]*rb_e(\d{8})\.csv)"', page.decode("utf-8", "replace"))
+    if not links:
+        raise ValueError("JPX settlement page links no rb_e<date>.csv")
+    href = max(links, key=lambda x: x[1])[0]
+    return href if href.startswith("http") else "https://www.jpx.co.jp" + href
+
+
+def parse_jpx_tona(csv_bytes: bytes, today: date, url: str = "") -> dict:
+    """JPX's day settlement file -> the three-month TONA futures curve (FUT_TOA3M_* rows:
+    contract month YYYYMM = the reference quarter's first month; rate = 100 − settlement)."""
+    import csv  # noqa: PLC0415
+    text = csv_bytes.decode("shift_jis", "replace")
+    pts = []
+    for row in csv.reader(io.StringIO(text)):
+        if len(row) > 5 and row[1].startswith("FUT_TOA3M_") and re.fullmatch(r"\d{6}", row[3].strip()):
+            px = _num(row[5], None)
+            if px:
+                pts.append((f"{row[3][:4]}-{row[3][4:6]}", 100 - px))
+    if not pts:
+        raise ValueError("JPX file has no three-month TONA futures")
+    m = re.search(r"rb_e(\d{4})(\d{2})(\d{2})\.csv", url)
+    asof = date(int(m.group(1)), int(m.group(2)), int(m.group(3))) if m else today
+    _fresh(asof, today, "JPX settlement file")
+    return _source("JPX futures", JPX_SETTLEMENT_PAGE, asof=asof.isoformat(),
+                   implied_path=_path_at_horizons(pts, today),
+                   note="three-month TONA futures: 100 minus the settlement price, for the "
+                        "quarter starting in the month shown")
+
+
+def parse_riksbank_path(body: bytes, today: date) -> dict:
+    """The Riksbank's SEDMENAYNA series -> its latest policy round's reading of forward
+    pricing, by quarter (dated the quarter's last day; labeled by that month). The Bank
+    updates it only with a Monetary Policy Report, so `asof` is the round's date."""
+    data = json.loads(body).get("data") or []
+    vints = [v for s in data if s.get("external_id") == "SEDMENAYNA" for v in s.get("vintages") or []]
+    if not vints:
+        raise ValueError("Riksbank API: no SEDMENAYNA vintages")
+    v = max(vints, key=lambda x: str((x.get("metadata") or {}).get("policy_round_end_dtm") or ""))
+    md = v.get("metadata") or {}
+    cutoff = str(md.get("forecast_cutoff_date") or "")
+    pts = [(str(o["dt"])[:7], float(o["value"])) for o in v.get("observations") or []
+           if o.get("value") is not None and str(o.get("dt")) > cutoff]
+    if not pts:
+        raise ValueError(f"Riksbank round {md.get('policy_round')}: no forecast quarters")
+    asof = str(md.get("policy_round_end_dtm") or "")[:10] or None
+    return _source("Riksbank forward pricing", RIKSBANK_PATH_PAGE, asof=asof,
+                   implied_path=_path_at_horizons(pts, today),
+                   policy_round=md.get("policy_round"),
+                   note=("the Riksbank's own reading of forward pricing, quarterly averages, "
+                         f"from policy round {md.get('policy_round')}; it changes only with a "
+                         "Monetary Policy Report"))
+
+
 def parse_boe_ois(zip_bytes: bytes, horizons=BOE_OIS_HORIZONS_MONTHS) -> dict:
     """The Bank's yield-curve zip -> the instantaneous OIS forward rate `horizons` months
     ahead on the latest curve date (sheet "1. fwds, short end" of the OIS workbook: one row
@@ -553,6 +728,18 @@ def market_for(code: str, fetch=None, today: date | None = None) -> dict:
             fetch(KALSHI_API_URL.format(series=KALSHI_SERIES[code])), code, today)))
     if code == "GB":
         plan.append(("Bank of England OIS curve", lambda: parse_boe_ois(fetch(BOE_OIS_ZIP_URL))))
+    if code == "AU":
+        plan.append(("ASX futures curve", lambda: parse_asx_futures(fetch(ASX_FUTURES_URL), today)))
+    if code == "CA":
+        plan.append(("Montréal Exchange futures", lambda: parse_mx_corra(fetch(MX_CORRA_URL), today)))
+    if code == "JP":
+        def jpx():
+            url = jpx_settlement_url(fetch(JPX_SETTLEMENT_PAGE))
+            return parse_jpx_tona(fetch(url), today, url)
+        plan.append(("JPX futures", jpx))
+    if code == "SE":
+        plan.append(("Riksbank forward pricing",
+                     lambda: parse_riksbank_path(fetch(RIKSBANK_PATH_URL), today)))
     for name, fn in plan:
         src = _try(name, fn, errors)
         if src is not None:
