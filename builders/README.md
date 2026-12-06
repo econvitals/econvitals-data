@@ -1,7 +1,7 @@
 # builders/ — the scheduled data builders for this repo
 
 These are the niche lab/tools fetchers relocated from `econvitals/site` (2026-08-10,
-chart-system rebuild Stage B — see `chartbook-edit/REBUILD.md` §4), plus one new one
+chart-system rebuild Stage B — see `chartbook/REBUILD.md` §4), plus one new one
 (ai-monitor, which previously had no scheduled refresh anywhere). Each runs on a GitHub
 Actions cron (`.github/workflows/<slug>.yml`), writes its output into the mirrored
 `lab/<slug>/` or `tools/<slug>/` directory of THIS repo, and commits only on change.
@@ -58,7 +58,7 @@ Hiring Lab’s own GitHub release (`hiring-lab/job_postings_tracker`, CC BY 4.0)
 `IHLIDXUSTPSOFTDEVE` — the same index to two decimals.
 
 **Not here:** maclow (private sell-side content — its builder, Action and data stay in
-`econvitals/site`), and built-vs-trend (its `lab/built-vs-trend/` data was copied once and
-has no writer). The Risk Monitor’s builder, its nightly Action and its data file left this repo on
+`econvitals/site`), and built-vs-trend (its data was copied once and never had a writer; retired 2026-12-01, now in
+`archive/lab/built-vs-trend/`). The Risk Monitor’s builder, its nightly Action and its data file left this repo on
 2026-11-17: the page was rebuilt from scratch and now builds on the fleet host from
-`econvitals-site/lab/risk-monitor/build.py`, which writes its data file beside the page in the site repo.
+`econvitals-site/tools/risk-monitor/build.py`, which writes its data file beside the page in the site repo.
