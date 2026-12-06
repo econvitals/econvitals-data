@@ -1,0 +1,55 @@
+name: Economy vs. Trend industries refresh
+
+# Rebuilds tools/trend-gaps/industries.json — monthly jobs in the 546 most detailed private
+# industries BLS publishes, behind the Industries tab of econvitals.org/tools/trend-gaps — from
+# BLS's CES flat files (download.bls.gov; never api.bls.gov), committing only on change.
+# BLS republishes those files with each monthly jobs report (8:30am ET, usually the first Friday),
+# so this runs twice a day and the builder stops at BLS's file listing unless something there is
+# newer than what the published data were built from: only a new release costs the download.
+# The builder asserts the numbers of the Occasional Post the tab was built for on every run and
+# fails rather than publish a bad or backward step (builders/trend-gaps-industries/build.py).
+# No secrets: the flat files are public and keyless.
+
+on:
+  schedule:
+    - cron: "50 13,18 * * *"   # 13:50 and 18:50 UTC — after the 8:30am ET release, with a second look the same day
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Download and rebuild even if BLS's files look unchanged"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trend-gaps-industries
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r builders/trend-gaps-industries/requirements.txt
+      - name: Build the industries data
+        run: python builders/trend-gaps-industries/build.py ${{ inputs.force && '--force' || '' }}
+      - name: Commit refreshed data
+        run: |
+          git config user.name "trend-gaps-industries-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add tools/trend-gaps/industries.json
+          git diff --cached --quiet && { echo "no changes"; exit 0; }
+          git commit -m "trend-gaps: refresh the industries data"
+          for i in 1 2 3 4 5; do
+            if git push; then exit 0; fi
+            echo "push rejected (attempt $i) — rebasing on latest main and retrying"
+            git pull --rebase --autostash origin main
+          done
+          echo "trend-gaps-industries: push still failing after 5 attempts" >&2
+          exit 1

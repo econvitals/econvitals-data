@@ -15,6 +15,7 @@ housing-monitor describe how it worked.
 |:---:|:---:|:---:|:---:|
 | central-bank-stance | tools/central-bank-stance/data.json | every 3 hours (:10) | FRED_API_KEY (fallback only: the Fed's target range is read off the Board's own page) |
 | fed-dot-plot | tools/fed-dot-plot/data.json | Wed/Thu/Sun 20:30 UTC | FRED_API_KEY (fallback only: the realized rate is read from the Board's own pages) |
+| trend-gaps-industries | tools/trend-gaps/industries.json | twice a day (13:50, 18:50 UTC); rebuilds only when BLS's files are new | none (BLS's flat files are public) |
 | ai-monitor | lab/ai-monitor/data.json | daily 23:00 UTC | FRED_API_KEY |
 | how-americans-are-doing | lab/how-americans-are-doing/data.json | monthly, 1st 12:00 UTC | FRED_API_KEY |
 | poverty-safety-net | lab/poverty-safety-net/data.json | monthly, 3rd 08:30 UTC | CENSUS_API_KEY |
@@ -22,6 +23,19 @@ housing-monitor describe how it worked.
 Repo secrets needed (Settings → Secrets → Actions): **FRED_API_KEY**, **CENSUS_API_KEY**.
 This is a PUBLIC repo — keys come only from those secrets (each script also falls back to
 `~/.config/macro-dashboard/.env` for local runs); never commit a key.
+
+**trend-gaps-industries (2026-12-06)** is the data behind the Industries tab of Economy vs. Trend:
+monthly jobs, not seasonally adjusted, in the 546 most detailed private industries of BLS's payroll
+survey, with two AI-exposure scores and the groups of Jason's Occasional Post on job dispersion. It
+reads BLS's CES flat files (download.bls.gov, about 80 MB a release; never api.bls.gov), and BLS
+republishes them with each monthly jobs report, so most runs stop at BLS's file listing
+(`meta.bls_files` in the output is the stamp the published data were built from). It commits only
+on change, about once a month, the day of the jobs report. Its two inputs sit beside the script:
+`exposure.csv` (the scores; to rebuild them see the site repo's `tools/trend-gaps/README.md`) and
+`ces-nsa-through-2026-09.csv.gz`, the post's vintage of the data, FROZEN — the builder asserts the
+post's numbers on it on every run, and the site's own test (`scripts/test-trend-industries.mjs`)
+holds the page's arithmetic to the same file. If BLS changes its list of detailed industries the
+run fails until `exposure.csv` is rebuilt for the new list; the published file stays as it was.
 
 **Builder inputs.** Editorial/config inputs that only the builder reads live next to the
 script in `builders/<slug>/` (`housing_config.yaml`, `cb_matrix_config.yaml`). Data inputs that were seeded into this repo’s
