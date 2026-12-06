@@ -239,7 +239,9 @@ def make_groups(exp: pd.DataFrame) -> list[dict]:
          "The 10 percent of industries most exposed to AI on the GPT measure.", g55),
         ("gpt5", "Extremely AI exposed",
          "The five industries most exposed to AI on the GPT measure.",
-         exp.gpt_beta.sort_values(ascending=False).index[:5].tolist()),
+         # a stable sort: four of the five share one score, and an unstable sort orders them differently
+         # from one pandas version to the next (the same five either way, but a different file)
+         exp.gpt_beta.sort_values(ascending=False, kind="mergesort").index[:5].tolist()),
         ("fel10", "Heavily AI exposed, Felten measure",
          "The 10 percent of industries most exposed on the Felten, Raj and Seamans measure; ties at the cutoff make it 58.",
          exp.index[exp.lm_aiie >= exp.lm_aiie.quantile(0.9)].tolist()),
