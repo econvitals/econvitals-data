@@ -182,11 +182,13 @@ def panel_from_flat(d: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
 
 
 def leaf_codes(ind: pd.DataFrame) -> list[str]:
-    """The LEAF rule: an industry with a clean NAICS code that no other published industry refines."""
-    tok = ind.naics_code.map(_tok)
-    toks = [t for t in tok.dropna()]
-    leaf = tok.map(lambda x: x is not None and not any(o != x and o.startswith(x) for o in toks))
-    return ind[leaf & ~ind.supersector.isin(["90", "00", "05", "06", "07", "08"])].industry_code.tolist()
+    """The LEAF rule: an industry with a clean NAICS code that no other published industry refines.
+    Plain lists on purpose: what pandas hands a function for a missing value differs by version."""
+    toks = [_tok(c) for c in ind.naics_code.tolist()]
+    known = [t for t in toks if t]
+    aggregate = ("90", "00", "05", "06", "07", "08")
+    return [code for code, t, ss in zip(ind.industry_code.tolist(), toks, ind.supersector.tolist())
+            if t and ss not in aggregate and not any(o != t and o.startswith(t) for o in known)]
 
 
 # ── the method (code/gaps.py) ───────────────────────────────────────────────────────────────────
