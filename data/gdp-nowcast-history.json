@@ -5,6 +5,11 @@
    "date": "2026-11-15",
    "snapshots": "Q4 2026, 2026-10-29 to 2026-11-05",
    "what": "Rebuilt with the New York Fed Staff Nowcast leg, which these snapshots had left out although the New York Fed's workbook carried its fourth-quarter readings (2.81 percent as of October 23, 2.9 as of October 30) in its Forecasts By Horizon sheet; its Forecasts By Quarter sheet gained a 2026Q4 column only on November 6. Each snapshot uses the latest reading dated on or before its day, the same weights and pass-through as the live rule, and the other legs exactly as recorded."
+  },
+  {
+   "date": "2026-12-07",
+   "snapshots": "Q4 2026, 2026-12-06",
+   "what": "Corrected. The December 6 snapshot used an Econvitals estimate of 1.86 percent dated December 5 that came from a back-test run, not from the published estimate (1.16 percent as of December 4, after the November jobs report); with it, the composite read 2.9 instead of 2.5. No data were released over the weekend, so the snapshot now carries the December 5 legs and composite unchanged."
   }
  ],
  "snapshots": [
@@ -1371,28 +1376,28 @@
   {
    "date": "2026-12-06",
    "quarter": "Q4 2026",
-   "composite": 2.9265,
-   "shown": 2.9,
+   "composite": 2.5393,
+   "shown": 2.5,
    "band": 1.4,
    "days_to_release": null,
    "legs": {
     "gdpnow": {
-     "value": 3.4602,
+     "value": 3.1082,
      "as_of": "2026-12-01",
      "weight": 0.3
     },
     "house": {
-     "value": 1.8628,
-     "as_of": "2026-12-05",
+     "value": 1.1588,
+     "as_of": "2026-12-04",
      "weight": 0.1
     },
     "nyfed": {
-     "value": 3.322,
+     "value": 2.97,
      "as_of": "2026-12-04",
      "weight": 0.3
     },
     "street": {
-     "value": 2.352,
+     "value": 2.0,
      "as_of": "2026-12-04",
      "weight": 0.3,
      "n": 3
