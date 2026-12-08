@@ -453,5 +453,23 @@ class FeedErrorDates(unittest.TestCase):
                                                  [{"code": "AU", "since": "2026-10-01T00:00:00+00:00"}], now)[0]["since"], now)
 
 
+class FeedHiccupKeepsPriorRow(unittest.TestCase):
+    """2026-12-08: the RBI page answered 418 and India fell back to BIS's 5.50 of Oct 19."""
+    bis = [("2026-10-01", 5.5), ("2026-10-19", 5.5)]
+    prior = {"IN": {"code": "IN", "rate": 6.0, "as_of": "2026-12-07", "fast": True}}
+
+    def test_feed_down_keeps_the_newer_prior_feed_row(self):
+        self.assertEqual(build.prior_fast_row("IN", None, self.bis, self.prior)["rate"], 6.0)
+
+    def test_feed_answered_uses_this_run(self):
+        self.assertIsNone(build.prior_fast_row("IN", {"label": "x"}, self.bis, self.prior))
+
+    def test_prior_row_served_by_bis_or_older_is_not_kept(self):
+        bis_row = {"IN": {**self.prior["IN"], "fast": False}}
+        self.assertIsNone(build.prior_fast_row("IN", None, self.bis, bis_row))
+        old = {"IN": {**self.prior["IN"], "as_of": "2026-10-19"}}
+        self.assertIsNone(build.prior_fast_row("IN", None, self.bis, old))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

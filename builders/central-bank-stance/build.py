@@ -168,6 +168,22 @@ def apply_fast(code: str, series: list[tuple[str, float]]):
     return series + newer, {"label": label, "through": newer[-1][0], "gained_days": gained}
 
 
+def prior_fast_row(code: str, fast, series: list[tuple[str, float]], prior: dict):
+    """The prior run's row for a bank whose own feed served it last time but did not answer
+    this run, when that row is newer than anything BIS holds — else None.
+
+    Without this a feed hiccup hands the row back to an older BIS reading: on 2026-12-08 the
+    RBI's page answered HTTP 418 at the 00:04Z run and India went back to 5.50 (BIS, Oct 19)
+    four days after the 6.00 hike, and the home page was built from that copy. The failure
+    is still named in meta.feed_errors, so a feed that stays down is reported as before."""
+    if fast is not None or code not in fast_sources.FAST:
+        return None
+    p = prior.get(code) or {}
+    if p.get("fast") and p.get("rate") is not None and str(p.get("as_of") or "") > series[-1][0]:
+        return p
+    return None
+
+
 # ---------------------------------------------------------------------- hand entry
 def apply_manual(code: str, spec: dict, series: list[tuple[str, float]]):
     """Splice a hand-entered rate onto the BIS history for one bank.
@@ -574,6 +590,13 @@ def main() -> None:
             continue
 
         series, fast = apply_fast(code, series)
+        kept = prior_fast_row(code, fast, series, prior)
+        if kept:
+            print(f"[{code}] fast source did not answer; keeping the prior row "
+                  f"({kept.get('rate')} as of {kept.get('as_of')}) over BIS's {series[-1][0]}",
+                  file=sys.stderr)
+            banks_out.append(kept)
+            continue
         series, manual = apply_manual(code, spec, series)
         if manual:
             manual_entries.append({"code": code, "name": spec["name"], "date": manual["date"],
