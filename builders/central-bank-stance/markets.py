@@ -273,11 +273,17 @@ def parse_fed_funds_path(body: bytes, today: date) -> dict:
     if "implied_now" not in cols:
         raise ValueError("fed-funds-path.json has no implied_now series")
     this_month = today.strftime("%Y-%m")
-    path = [{"date": r["date"][:7], "rate": float(r["implied_now"])}
-            for r in rows if r.get("implied_now") is not None and r.get("date", "")[:7] >= this_month]
-    if not path:
-        raise ValueError("fed-funds-path.json: no implied_now values from this month on")
     actual = [(r["date"][:7], float(r["actual"])) for r in rows if r.get("actual") is not None]
+    # The chart starts its implied line AT the last realized month, with the realized rate:
+    # that point is the anchor, not a futures reading. Read as one it said "Dec 3.88" for a
+    # December whose meeting the futures priced at 4.14 (patrol, 2026-12-08), and since the
+    # chart ends with its calendar year, every December the anchor is the only point left.
+    anchor = actual[-1][0] if actual else ""
+    path = [{"date": r["date"][:7], "rate": float(r["implied_now"])}
+            for r in rows if r.get("implied_now") is not None
+            and r.get("date", "")[:7] >= this_month and r.get("date", "")[:7] > anchor]
+    if not path:
+        raise ValueError("fed-funds-path.json: no futures-implied month after the last realized one")
     return _source("CME futures", FED_FUNDS_PATH_URL, implied_path=path,
                    actual_now=actual[-1][1] if actual else None,
                    actual_through=actual[-1][0] if actual else None,

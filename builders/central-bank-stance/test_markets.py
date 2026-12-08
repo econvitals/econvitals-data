@@ -103,8 +103,7 @@ class FedFundsPath(unittest.TestCase):
     def test_implied_path_from_this_month_on(self):
         s = mk.parse_fed_funds_path(BODIES[mk.FED_FUNDS_PATH_URL], TODAY)
         self.assertEqual(s["source"], "CME futures")
-        self.assertEqual(s["implied_path"], [{"date": "2026-10", "rate": 3.875},
-                                             {"date": "2026-11", "rate": 3.875},
+        self.assertEqual(s["implied_path"], [{"date": "2026-11", "rate": 3.875},
                                              {"date": "2026-12", "rate": 4.125}])
         self.assertEqual((s["actual_now"], s["actual_through"]), (3.875, "2026-10"))
         self.assertIsNone(s["decision_date"])
@@ -116,6 +115,14 @@ class FedFundsPath(unittest.TestCase):
             mk.parse_fed_funds_path(BODIES[mk.FED_FUNDS_PATH_URL], date(2027, 3, 1))
         with self.assertRaises(ValueError):
             mk.parse_fed_funds_path(b'{"columns": ["actual"], "data": []}', TODAY)
+
+    def test_the_realized_anchor_is_not_a_futures_reading(self):
+        # December 2026: the chart's only implied point was the anchor, the current 3.875.
+        body = (b'{"columns": ["actual", "implied_now"], "data": ['
+                b'{"date": "2026-11-01", "actual": 3.875, "implied_now": null},'
+                b'{"date": "2026-12-01", "actual": 3.875, "implied_now": 3.875}]}')
+        with self.assertRaises(ValueError):
+            mk.parse_fed_funds_path(body, date(2026, 12, 8))
 
 
 class PolymarketParses(unittest.TestCase):
