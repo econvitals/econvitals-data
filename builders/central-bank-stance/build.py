@@ -390,7 +390,8 @@ def load_meetings(path: Path = MEETINGS) -> dict:
     for code, b in (raw.get("banks") or {}).items():
         dates = sorted(str(d) for d in (b.get("dates") or []))
         out[str(code)] = {"dates": dates, "rule": b.get("rule"), "source_url": b.get("source_url"),
-                          "note": b.get("note"), "fetched": str(raw.get("fetched") or "")}
+                          "note": b.get("note"), "fetched": str(raw.get("fetched") or ""),
+                          "next_schedule_due": str(b.get("next_schedule_due") or "")}
     return out
 
 
@@ -430,10 +431,18 @@ def next_meeting_for(code: str, meetings: dict, today: date) -> dict | None:
 
 def calendar_running_out(meetings: dict, today: date, runway_days: int = CALENDAR_RUNWAY_DAYS) -> list[dict]:
     """Banks whose listed dates end within `runway_days` of today (or hold no future date at
-    all), excluding rule-based banks. {code, through, days_left}."""
+    all), excluding rule-based banks. {code, through, days_left}.
+
+    A bank whose listed dates run to the END of the schedule it has published is not flagged
+    before its `next_schedule_due` (meetings.yaml): there is nothing to copy yet. The RBI
+    publishes a fiscal year's MPC dates in late March, so from early December the 60-day runway
+    asked daily for dates that did not exist (2026-12-08). Past that date the flag returns."""
     out = []
     for code, m in meetings.items():
         if m.get("rule"):
+            continue
+        due = m.get("next_schedule_due") or ""
+        if due and today.isoformat() < due:
             continue
         through = m["dates"][-1] if m["dates"] else None
         days_left = (date.fromisoformat(through) - today).days if through else -1

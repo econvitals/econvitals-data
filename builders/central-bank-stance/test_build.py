@@ -471,5 +471,21 @@ class FeedHiccupKeepsPriorRow(unittest.TestCase):
         self.assertIsNone(build.prior_fast_row("IN", None, self.bis, old))
 
 
+class CalendarRunwayWaitsForTheNextSchedule(unittest.TestCase):
+    """2026-12-08: the RBI's published dates end 2027-02-05 and its next schedule is not out until March."""
+    m = {"IN": {"dates": ["2026-12-04", "2027-02-05"], "next_schedule_due": "2027-03-31"},
+         "GB": {"dates": ["2026-12-17", "2027-02-04"]}}
+
+    def test_not_flagged_before_the_schedule_is_due(self):
+        self.assertEqual([e["code"] for e in build.calendar_running_out(self.m, date(2026, 12, 8))], ["GB"])
+
+    def test_flagged_again_once_the_due_date_passes(self):
+        codes = [e["code"] for e in build.calendar_running_out(self.m, date(2027, 3, 31))]
+        self.assertIn("IN", codes)
+
+    def test_the_real_file_loads_the_field(self):
+        self.assertEqual(build.load_meetings()["IN"]["next_schedule_due"], "2027-03-31")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)
