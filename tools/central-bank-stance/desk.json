@@ -1,10 +1,10 @@
 {
  "meta": {
-  "generated_at": "2026-12-07T23:30:13+00:00",
+  "generated_at": "2026-12-08T11:40:14+00:00",
   "source": "Desk research received by the macro@ mailbox (named houses), read daily by macro-briefing reader.py; statements summarized from each bank's own release",
   "call_window_days": 45,
   "quote_window_days": 21,
-  "reader_updated": "2026-12-07",
+  "reader_updated": "2026-12-08",
   "banks_with_calls": 12,
   "banks_with_statement": 12,
   "banks_with_core": 12,
@@ -25,6 +25,16 @@
    "n_desks": 25,
    "consensus": "Hike",
    "calls": [
+    {
+     "institution": "Bank of America",
+     "person": null,
+     "call": "hike",
+     "size_bp": 25,
+     "meeting": "2026-12-09",
+     "path": "median 2027 dot showing two more hikes",
+     "note": null,
+     "as_of": "2026-12-08"
+    },
     {
      "institution": "PNC Economics",
      "person": "Brian LeBlanc",
@@ -66,6 +76,16 @@
      "as_of": "2026-12-07"
     },
     {
+     "institution": "Goldman Sachs",
+     "person": null,
+     "call": "hike",
+     "size_bp": 25,
+     "meeting": "2026-12-09",
+     "path": "Hike in March 2027 to 4.375% (final); every-other-meeting pace; cuts begin November 2027",
+     "note": null,
+     "as_of": "2026-12-07"
+    },
+    {
      "institution": "Evercore ISI",
      "person": null,
      "call": "hike",
@@ -86,16 +106,6 @@
      "as_of": "2026-12-07"
     },
     {
-     "institution": "Bank of America",
-     "person": null,
-     "call": "hike",
-     "size_bp": 25,
-     "meeting": "2026-12-09",
-     "path": "compelling case for another hike in January",
-     "note": null,
-     "as_of": "2026-12-07"
-    },
-    {
      "institution": "Robin Brooks",
      "person": "Robin Brooks",
      "call": "hike",
@@ -103,16 +113,6 @@
      "meeting": null,
      "path": "median dot to show one more hike in 2027",
      "note": "Hawkish statement and press conference expected",
-     "as_of": "2026-12-06"
-    },
-    {
-     "institution": "Goldman Sachs",
-     "person": null,
-     "call": "hike",
-     "size_bp": 25,
-     "meeting": "2026-12-09",
-     "path": "third and final hike in March; every-other-meeting pace",
-     "note": null,
      "as_of": "2026-12-06"
     },
     {
@@ -278,20 +278,20 @@
    ],
    "market_quotes": [
     {
+     "institution": "Robin Brooks",
+     "quote": "Federal funds futures price three 25 basis point hikes through end-2027 - including the one tomorrow",
+     "meeting": "2026-12-09",
+     "p_hike": null,
+     "p_cut": null,
+     "as_of": "2026-12-08"
+    },
+    {
      "institution": "Bloomberg",
      "quote": "Traders see it as virtually assured that the Fed will raise its rate by a quarter point on Wednesday; futures price three hikes over the next several months",
      "meeting": "2026-12-09",
      "p_hike": 1.0,
      "p_cut": null,
      "as_of": "2026-12-07"
-    },
-    {
-     "institution": "Robin Brooks",
-     "quote": "It's true markets price two further hikes in 2027, but a good chunk of that will be a risk premium.",
-     "meeting": null,
-     "p_hike": null,
-     "p_cut": null,
-     "as_of": "2026-12-06"
     }
    ],
    "statement": {
@@ -311,7 +311,7 @@
     "measure": "CPI excluding food and energy (BLS); October 2025 base (never collected: the shutdown) = the Sep/Nov 2025 geometric average",
     "source": "bls:CUSR0000SA0L1E|yoy",
     "is_core": true,
-    "fetched_at": "2026-12-07T23:30:05+00:00",
+    "fetched_at": "2026-12-08T11:40:01+00:00",
     "stale": false,
     "error": null
    }
@@ -468,7 +468,7 @@
     "measure": "HICP excluding energy, food, alcohol and tobacco (Eurostat)",
     "source": "CORE_CPI/EA",
     "is_core": true,
-    "fetched_at": "2026-12-07T23:30:05+00:00",
+    "fetched_at": "2026-12-08T11:40:01+00:00",
     "stale": false,
     "error": null
    }
@@ -595,7 +595,7 @@
     "measure": "CPI excluding energy, food, alcohol and tobacco (ONS)",
     "source": "CORE_CPI/GBR",
     "is_core": true,
-    "fetched_at": "2026-12-07T23:30:05+00:00",
+    "fetched_at": "2026-12-08T11:40:01+00:00",
     "stale": false,
     "error": null
    }
@@ -722,7 +722,7 @@
     "measure": "CPI excluding food and energy (Statistics Canada)",
     "source": "CORE_CPI/CAN",
     "is_core": true,
-    "fetched_at": "2026-12-07T23:30:05+00:00",
+    "fetched_at": "2026-12-08T11:40:01+00:00",
     "stale": false,
     "error": null
    }
@@ -730,77 +730,37 @@
   "AU": {
    "code": "AU",
    "name": "Reserve Bank of Australia",
-   "window_from": "2026-11-03",
-   "latest_decision": "2026-11-03",
+   "window_from": "2026-12-08",
+   "latest_decision": "2026-12-08",
    "lean": {
-    "hold": 4,
-    "hike": 1,
+    "hold": 1,
+    "hike": 0,
     "cut": 0
    },
-   "n_desks": 5,
+   "n_desks": 1,
    "consensus": "Hold",
    "calls": [
-    {
-     "institution": "Bank of America",
-     "person": null,
-     "call": "hold",
-     "size_bp": 0,
-     "meeting": null,
-     "path": null,
-     "note": null,
-     "as_of": "2026-12-07"
-    },
     {
      "institution": "Goldman Sachs",
      "person": null,
      "call": "hold",
      "size_bp": 0,
      "meeting": null,
-     "path": null,
+     "path": "easing cycle to start August 2027, pulled forward from November",
      "note": null,
-     "as_of": "2026-12-06"
-    },
-    {
-     "institution": "J.P. Morgan",
-     "person": null,
-     "call": "hold",
-     "size_bp": 0,
-     "meeting": null,
-     "path": "extended hold",
-     "note": null,
-     "as_of": "2026-12-05"
-    },
-    {
-     "institution": "Moody's Analytics",
-     "person": null,
-     "call": "hold",
-     "size_bp": 0,
-     "meeting": null,
-     "path": null,
-     "note": null,
-     "as_of": "2026-12-04"
-    },
-    {
-     "institution": "Citi",
-     "person": null,
-     "call": "hike",
-     "size_bp": 25,
-     "meeting": "2026-11-03",
-     "path": null,
-     "note": null,
-     "as_of": "2026-11-03"
+     "as_of": "2026-12-08"
     }
    ],
    "market_quotes": [],
    "statement": {
-    "announced": "2026-11-03",
+    "announced": "2026-12-08",
     "title": "Statement by the Monetary Policy Board: Monetary Policy Decision",
-    "url": "https://www.rba.gov.au/media-releases/2026/mr-26-30.html",
-    "summary": "The RBA raised the cash rate target 25 basis points to 4.85 percent, citing broad-based inflation and a higher forecast path. It will stay data-dependent and do what is necessary to return inflation sustainably to target.",
-    "quote": "The Board will continue to do what it considers necessary to bring inflation sustainably back to target.",
-    "vote": "6-3; three members voted to leave the cash rate target unchanged at 4.60 percent",
+    "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
+    "summary": "The Board held the cash rate target at 4.85 percent. Inflation is elevated and broad-based, so financial conditions should stay restrictive for a time. Future decisions will depend on incoming data and the evolving outlook and risks.",
+    "quote": "Given the inflation outlook, the Board judged that it was appropriate for financial conditions to remain restrictive for a time to support the return of inflation to target.",
+    "vote": "Unanimous",
     "tilt": "hawkish",
-    "summarized_at": "2026-11-03T23:30:29+00:00",
+    "summarized_at": "2026-12-08T11:40:14+00:00",
     "model": "claude-sonnet-5-5"
    },
    "core_inflation": {
@@ -809,7 +769,7 @@
     "measure": "Trimmed mean CPI, monthly (ABS; the RBA's measure)",
     "source": "CORE_CPI/AUS",
     "is_core": true,
-    "fetched_at": "2026-12-07T23:30:05+00:00",
+    "fetched_at": "2026-12-08T11:40:01+00:00",
     "stale": false,
     "error": null
    }
@@ -817,7 +777,7 @@
   "CH": {
    "code": "CH",
    "name": "Swiss National Bank",
-   "window_from": "2026-10-23",
+   "window_from": "2026-10-24",
    "latest_decision": "2026-09-24",
    "lean": {
     "hold": 1,
@@ -856,7 +816,7 @@
     "measure": "Core inflation 1: CPI ex fresh and seasonal products, energy and fuel (FSO)",
     "source": "CORE_CPI/CHE",
     "is_core": true,
-    "fetched_at": "2026-12-07T23:30:05+00:00",
+    "fetched_at": "2026-12-08T11:40:01+00:00",
     "stale": false,
     "error": null
    }
@@ -933,7 +893,7 @@
     "measure": "CPIF excluding energy (Statistics Sweden; the Riksbank's measure)",
     "source": "CORE_CPI/SWE",
     "is_core": true,
-    "fetched_at": "2026-12-07T23:30:05+00:00",
+    "fetched_at": "2026-12-08T11:40:01+00:00",
     "stale": false,
     "error": null
    }
@@ -1010,7 +970,7 @@
     "measure": "CPI-ATE: ex energy, adjusted for taxes (Statistics Norway; Norges Bank's measure)",
     "source": "CORE_CPI/NOR",
     "is_core": true,
-    "fetched_at": "2026-12-07T23:30:05+00:00",
+    "fetched_at": "2026-12-08T11:40:01+00:00",
     "stale": false,
     "error": null
    }
@@ -1098,7 +1058,7 @@
     "measure": "CPI ex food, household energy and vehicle fuels, quarterly (Stats NZ)",
     "source": "CORE_CPI/NZL",
     "is_core": true,
-    "fetched_at": "2026-12-07T23:30:05+00:00",
+    "fetched_at": "2026-12-08T11:40:01+00:00",
     "stale": false,
     "error": null
    }
@@ -1185,7 +1145,7 @@
     "measure": "CPI excluding fresh food (Statistics Bureau; the BoJ's 'core')",
     "source": "CORE_CPI/JPN",
     "is_core": true,
-    "fetched_at": "2026-12-07T23:30:05+00:00",
+    "fetched_at": "2026-12-08T11:40:01+00:00",
     "stale": false,
     "error": null
    }
@@ -1252,7 +1212,7 @@
     "measure": "CPI excluding food and energy (National Bureau of Statistics)",
     "source": "CORE_CPI/CHN",
     "is_core": true,
-    "fetched_at": "2026-12-07T23:30:05+00:00",
+    "fetched_at": "2026-12-08T11:40:01+00:00",
     "stale": false,
     "error": null
    }
@@ -1309,7 +1269,7 @@
     "measure": "HEADLINE CPI — India publishes no official core measure (MoSPI)",
     "source": "CPI/IND",
     "is_core": false,
-    "fetched_at": "2026-12-07T23:30:05+00:00",
+    "fetched_at": "2026-12-08T11:40:01+00:00",
     "stale": false,
     "error": null
    }
