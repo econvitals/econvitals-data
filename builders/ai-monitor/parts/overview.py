@@ -20,12 +20,13 @@ Where each row comes from
     investment     BEA NIPA Table 5.3.5 over Table 1.1.5 (BEA API; needs BEA_API_KEY)
     data centers   chart file office-data-center-construction (Census C30) over BEA GDP
     imports        chart file data-center-imports-monthly (Census/BEA) over BEA GDP
-    stocks         chart file us-stock-market-value-gdp (Federal Reserve Z.1 over BEA GDP)
+    stocks         the Federal Reserve's current Z.1 release (its zip of CSVs, table F51_1_s) over BEA GDP
     seven firms    lab/ai-monitor/markets.json `seven.share`, if the Markets part has built it (left out if not)
     electricity    BLS CPI flat files (download.bls.gov; never api.bls.gov)
     productivity   BLS productivity flat file (download.bls.gov)
     unemployment   chart files unemployment-rate-10yr-ma (history) + unemployment-rate (latest)
-    jobs vs trend  tools/trend-gaps/industries.json (this repo; the Industries data file)
+    jobs vs trend  tools/trend-gaps/industries.json (this repo; the Industries data file), by the
+                   arithmetic of the site's tools/trend-gaps/industries-engine.js — checked on every build
     survey rows    lab/ai-monitor/jobs.json `charts.recent_grad_gap` and `charts.share_losing`, if the Jobs part has built it
 
 A source that fails tonight: the row is carried forward from the file already published and
@@ -34,12 +35,15 @@ A source that fails tonight: the row is carried forward from the file already pu
 from __future__ import annotations
 
 import argparse
+import csv
 import datetime as dt
 import io
 import json
 import math
 import os
 import re
+import shutil
+import subprocess
 import sys
 import time
 import urllib.parse
@@ -69,6 +73,7 @@ RULE_REF = ("Compared with November 2022, the shading is the share of all change
 BTOS_URL = "https://www.census.gov/hfp/btos/downloads/National.xlsx"
 BLS = "https://download.bls.gov/pub/time.series/"
 BEA_API = "https://apps.bea.gov/api/data/"
+Z1_ZIP = "https://www.federalreserve.gov/releases/z1/current/z1_csv_files.zip"   # the same file the Markets part reads
 
 
 # ── fetching ─────────────────────────────────────────────────────────────────────────────────
@@ -238,8 +243,10 @@ def row_use() -> dict:
     dates = {}
     for r in xlsx_sheet(http_get(BTOS_URL, ua=BROWSER_UA), "Collection and Reference Dates")[1:]:
         smp = r.get("D")
-        if smp and re.fullmatch(r"\d{6}(\.0)?", str(smp)) and r.get("H"):
-            dates[str(int(float(smp)))] = excel_date(r["H"]).isoformat()      # end of the reference period
+        # column F, “Col End”: the last day of collection — the date the Census Bureau's own AI files
+        # give each reading, and the one the Productivity and use tab prints
+        if smp and re.fullmatch(r"\d{6}(\.0)?", str(smp)) and r.get("F"):
+            dates[str(int(float(smp)))] = excel_date(r["F"]).isoformat()
     yes = [r for r in rows[1:] if str(r.get("A")).split(".")[0] == "7" and r.get("D") == "Yes"]
     if len(yes) != 1 or "in any of its business functions" not in yes[0].get("B", ""):
         raise RuntimeError("BTOS: the AI-use question (7, Yes) was not found where expected")
@@ -251,13 +258,17 @@ def row_use() -> dict:
             x = float(m.group(1))
             pts.append((dates[per], x if "%" in v else x * 100))
     pts.sort()
+    # the question as the Census Bureau's file words it tonight (its first sentence), quoted not paraphrased
+    asked = re.split(r"(?<=\?)\s", yes[0]["B"].strip())[0].replace('"', "")
     return dict(
         id="use", label="Firms using AI", what="Share of U.S. firms that used AI in the past two weeks",
         units="Percent of firms", unit="%", decimals=1, freq="biweekly", tab="prod", tab_label="Productivity and use",
         source="Census Bureau, Business Trends and Outlook Survey", source_url="https://www.census.gov/hfp/btos",
-        note=("The survey has asked this question — AI used in any business function — since November 2025, "
+        note=("Each reading covers two weeks and is dated by the last day the Census Bureau collected answers. "
+              "The survey has asked this question — AI used in any business function — since November 2025, "
               "so the record is short and the change shown is from the first reading. An earlier, narrower "
-              "question (AI used to produce goods or services) is not comparable and is left out."),
+              "question (AI used to produce goods or services) is not comparable and is left out. "
+              f"The question as the Census Bureau’s file words it: “{asked}”"),
         points=pts)
 
 
@@ -298,7 +309,7 @@ def row_imports(gdp: dict[str, float]) -> dict:
         stale = stale or s
         pts.append((d, 100 * v * 12 * 1000 / g))
     return dict(
-        id="imports", label="Data-center imports", what="Imports of data-center goods (computers, computer accessories and semiconductors)",
+        id="imports", label="Data-center imports", what="Imports of data-center goods (computers, computer accessories, semiconductors and telecommunications equipment)",
         units="Percent of GDP", unit="%", decimals=2, freq="monthly", tab="inv", tab_label="Investment and trade",
         source="Census Bureau and Bureau of Economic Analysis, U.S. International Trade in Goods and Services",
         source_url="https://www.census.gov/foreign-trade/Press-Release/current_press_release/index.html",
@@ -307,14 +318,55 @@ def row_imports(gdp: dict[str, float]) -> dict:
         points=pts)
 
 
-def row_stocks() -> dict:
-    pts = col_points(chart_file("us-stock-market-value-gdp"), "all_stock")
+def z1_stock_value() -> tuple[dict[str, float], str]:
+    """({first month of the quarter: $ millions}, the release's date) — the market value of all U.S.
+    corporate stock, from table F51_1_s of the Federal Reserve's zip of CSVs for its CURRENT Z.1
+    release: equities issued by nonfinancial corporations (LM103164105) plus those issued by
+    domestic financial sectors (LM793164105), less closed-end funds (LM554090005) and
+    exchange-traded funds (LM564090005), whose shares are claims on other stock. Privately held
+    companies are in it. (Checked 2026-12-08 against every quarter since 1952 of the chartbook's
+    frozen chart file us-stock-market-value-gdp, which this row used to read: the largest
+    difference is 0.05 point of GDP, which is that file's rounding.)"""
+    z = zipfile.ZipFile(io.BytesIO(http_get(Z1_ZIP, timeout=240)))
+    name = "csv/F51_1_s.csv"
+    rows = [r for r in csv.reader(io.StringIO(z.read(name).decode("utf-8", "replace"))) if r]
+    head = [h.strip().strip('"') for h in rows[0]]
+    plus, minus = ["LM103164105.Q", "LM793164105.Q"], ["LM554090005.Q", "LM564090005.Q"]
+    missing = [c for c in plus + minus if c not in head]
+    if missing:
+        raise RuntimeError(f"Z.1 zip, table F51_1_s: series not found: {missing}")
+    jp, jm = [head.index(c) for c in plus], [head.index(c) for c in minus]
+    out = {}
+    for r in rows[1:]:
+        m = re.fullmatch(r"(\d{4}):Q([1-4])", r[0].strip())
+        if not m:
+            continue
+        try:
+            v = sum(float(r[k]) for k in jp) - sum(float(r[k]) for k in jm)
+        except (ValueError, IndexError):
+            continue
+        out[f"{m.group(1)}-{3 * int(m.group(2)) - 2:02d}-01"] = v
+    if len(out) < 200:
+        raise RuntimeError(f"Z.1: only {len(out)} quarters of corporate equities")
+    stamp = z.getinfo(name).date_time
+    return out, f"{stamp[0]}-{stamp[1]:02d}-{stamp[2]:02d}"
+
+
+def row_stocks(gdp: dict[str, float]) -> dict:
+    val, released = z1_stock_value()
+    pts = [(q, 100 * val[q] / gdp[q]) for q in sorted(val) if q in gdp]
+    if not pts:
+        raise RuntimeError("stocks: no quarter with both a market value and GDP")
+    rel = dt.date.fromisoformat(released)
     return dict(
         id="stocks", label="Stock-market value", what="Market value of all U.S. corporate stock",
         units="Percent of GDP", unit="%", decimals=0, freq="quarterly", tab="mkt", tab_label="Markets",
         source="Federal Reserve Board, Financial Accounts of the United States; Bureau of Economic Analysis",
         source_url="https://www.federalreserve.gov/releases/z1/",
-        note="End-of-quarter market value of all U.S. corporate equities, divided by GDP. Published about ten weeks after each quarter ends.",
+        note=("End-of-quarter market value of the stock of all U.S. corporations, privately held companies included and "
+              "shares of closed-end and exchange-traded funds left out, divided by GDP. The Federal Reserve publishes "
+              "each quarter about ten weeks after it ends; this reading is from its release of "
+              f"{rel.strftime('%B')} {rel.day}, {rel.year}."),
         points=pts)
 
 
@@ -352,22 +404,40 @@ def row_seven() -> dict | None:
 
 
 def survey_rows() -> list[dict]:
-    """Two survey measures from the Jobs part's jobs.json (`charts.recent_grad_gap`, `charts.share_losing`)."""
+    """Two survey measures from the Jobs part's jobs.json (`charts.recent_grad_gap`, `charts.share_losing`).
+    The second carries its comparison group — the least exposed fifth of occupations — as `beside`, so
+    the board never shows the exposed occupations' figure alone: many occupations lose jobs in any
+    year, and the question is whether the exposed ones do so more than the rest."""
     j = _part_file("jobs.json")
     out = []
-    spec = [("recent_grad_gap", "gap", "jobs-grad-gap", "Recent-graduate unemployment gap",
+    spec = [("recent_grad_gap", "gap", None, "jobs-grad-gap", "Recent-graduate unemployment gap",
              "Unemployment rate of recent college graduates minus the rate for all workers", "Percentage points, 12-month average", "pp", 1),
-            ("share_losing", "top", "jobs-share-losing", "Exposed occupations losing jobs",
-             "Share of heavily exposed occupations losing jobs", "Percent of occupations", "%", 1)]
-    for key, col, rid, label, what, units, unit, dec in spec:
+            ("share_losing", "top", "bottom", "jobs-share-losing", "Exposed occupations losing jobs",
+             "Share of heavily exposed occupations losing jobs, with the least exposed occupations beside it", "Percent of occupations", "%", 1)]
+    for key, col, other, rid, label, what, units, unit, dec in spec:
         try:
             c = j["charts"][key]
             pts = col_points(c, col)
             if len(pts) < 24 or not c.get("sourceUrl"):
                 continue
-            out.append(dict(id=rid, label=label, what=what, units=units, unit=unit, decimals=dec, freq="monthly",
-                            tab="jobs", tab_label="Jobs", source=c["source"].replace("; Econvitals calculations.", "").rstrip("."),
-                            source_url=c["sourceUrl"], note=c.get("note", ""), points=pts))
+            row = dict(id=rid, label=label, what=what, units=units, unit=unit, decimals=dec, freq="monthly",
+                       tab="jobs", tab_label="Jobs", source=c["source"].replace("; Econvitals calculations.", "").rstrip("."),
+                       source_url=c["sourceUrl"], note=c.get("note", ""), points=pts)
+            if other:
+                opts = dict(col_points(c, other))
+                if pts[-1][0] not in opts:
+                    continue                         # never the exposed figure without its comparison
+                row["beside"] = dict(label="Least exposed occupations", short="least exposed", points=opts)
+                # the chart file's own note says “Above 50, losing jobs is the norm among exposed occupations
+                # rather than the exception”, which is as true of unexposed ones; the board says which is higher
+                top, bot = pts[-1][1], opts[pts[-1][0]]
+                rel = "higher" if bot > top else "lower" if bot < top else "the same"
+                row["note"] = (f"In the latest reading the share is {top:.1f} percent among the most exposed fifth of occupations and "
+                               f"{bot:.1f} percent among the least exposed fifth: {'the same' if rel == 'the same' else rel + ' among the least exposed'}. "
+                               "Occupations lose jobs in any year for many reasons, so the comparison with the least exposed fifth "
+                               "says more than the level. "
+                               + re.sub(r"\s*Above 50, losing jobs is the norm[^.]*\.", "", c.get("note", "")))
+            out.append(row)
         except Exception:                            # noqa: BLE001
             continue
     return out
@@ -392,6 +462,36 @@ def row_electricity() -> dict:
         points=pts)
 
 
+def _start_caveat(pts: list[tuple[str, float]], end: str) -> str:
+    """One sentence for a row whose comparison date sits close to an extreme of its own record, so
+    the change since then says as much about the starting point as about what came after. Computed:
+    the reading for November 2022 (its quarter), its rank in the record since 1990, and the record
+    low (or high) with its date. Empty unless that reading is in the lowest (highest) tenth."""
+    rec = [(d, v) for d, v in pts if d >= RECORD_START]
+    ref = [(d, v) for d, v in rec if d[:7] in (REF[:7], quarter_of(REF)[:7])]
+    if not ref or len(rec) < 40:
+        return ""
+    d0, v0 = ref[-1]
+    vals = [v for _, v in rec]
+    share = share_at_or_below(vals, v0)
+    if end == "low" and share <= 10:
+        dx, vx = min(rec, key=lambda p: p[1])
+        word = "lowest"
+    elif end == "high" and share >= 90:
+        dx, vx = max(rec, key=lambda p: p[1])
+        word = "highest"
+    else:
+        return ""
+    def when(d):
+        y, m = int(d[:4]), int(d[5:7])
+        if len({p[0][5:7] for p in rec}) <= 4:
+            return f"the {['first', 'second', 'third', 'fourth'][(m - 1) // 3]} quarter of {y}"
+        return f"{dt.date(y, m, 1).strftime('%B')} {y}"
+    return (f" The comparison starts from an unusual point: the reading for {when(d0)}, {v0:.1f} percent, was in the "
+            f"{word} tenth of this row’s readings since 1990 (the {word}, {vx:.1f} percent, was in {when(dx)}), so part of the "
+            f"change since then is a return from that {'low' if end == 'low' else 'high'}.")
+
+
 def row_productivity() -> dict:
     idx = bls_series("pr/pr.data.1.AllData", {"PRS85006093"})["PRS85006093"]
     q = {(y, int(p[2])): v for (y, p), v in idx.items() if re.fullmatch(r"Q0[1-4]", p)}
@@ -405,7 +505,7 @@ def row_productivity() -> dict:
         id="productivity", label="Productivity growth", what="Output per hour in the nonfarm business sector, change over four quarters",
         units="Percent change from a year earlier", unit="%", decimals=1, freq="quarterly", tab="prod", tab_label="Productivity and use",
         source="Bureau of Labor Statistics, Productivity and Costs", source_url="https://www.bls.gov/productivity/",
-        note=("Growth over four quarters." + (f" For comparison, productivity grew {pace:.1f} percent a year from the fourth quarter of 2007 to the fourth quarter of 2019." if pace is not None else "")),
+        note=("Growth over four quarters." + (f" For comparison, productivity grew {pace:.1f} percent a year from the fourth quarter of 2007 to the fourth quarter of 2019." if pace is not None else "") + _start_caveat(pts, "low")),
         points=pts)
 
 
@@ -416,7 +516,7 @@ def row_unemployment() -> dict:
         id="unemployment", label="Unemployment rate", what="Unemployment rate, all workers 16 and older",
         units="Percent", unit="%", decimals=1, freq="monthly", tab="jobs", tab_label="Jobs",
         source="Bureau of Labor Statistics, Current Population Survey", source_url="https://www.bls.gov/cps/",
-        note="Seasonally adjusted.", points=sorted(series.items()))
+        note="Seasonally adjusted." + _start_caveat(sorted(series.items()), "low"), points=sorted(series.items()))
 
 
 def _solve(A: list[list[float]], B: list[list[float]]) -> list[list[float]]:
@@ -435,12 +535,78 @@ def _solve(A: list[list[float]], B: list[list[float]]) -> list[list[float]]:
     return [row[n:] for row in M]
 
 
+TREND_ENGINE = "tools/trend-gaps/industries-engine.js"     # in the site repository
+_ENGINE_JS = r"""
+import { readFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+const [enginePath, dataPath, refMonth] = process.argv.slice(-3);
+const E = await import(pathToFileURL(enginePath).href);
+const D = JSON.parse(readFileSync(dataPath, 'utf8'));
+const P = E.makePanel(D), s = P.idx(D.post.fit[0]), e = P.idx(D.post.fit[1]);
+const table = E.gapTable(P, E.fitWindow(P, s, e), true), w = E.weights(P, P.T - 1), out = {};
+for (const g of D.groups) {
+  const path = E.groupPath(table, g.members.map(c => P.col.get(c)), w, P.T);
+  out[g.id] = { latest: E.pct(path[P.T - 1]), ref: E.pct(path[P.idx(refMonth)]) };
+}
+console.log(JSON.stringify(out));
+"""
+
+
+def _site_checkout() -> Path | None:
+    """A checkout of the site repository beside this one, for the engine check: $ECONVITALS_SITE,
+    or a sibling folder named site / econvitals-site. None when there is none (the daily Action)."""
+    cands = [os.environ.get("ECONVITALS_SITE", "")] + [str(REPO.parent / n) for n in ("site", "econvitals-site")]
+    for c in cands:
+        if c and (Path(c) / TREND_ENGINE).exists():
+            return Path(c)
+    return None
+
+
+def trend_engine_check(d: dict, mine: dict[str, dict[str, float]]) -> str:
+    """Raise unless the two rows equal what the Industries view shows. Two checks:
+    1. Always: recomputed with weights as of the Industries file's own `post.asof` month, the group
+       gaps at that month and at November 2022 must equal `post.groups` in the file (the numbers the
+       Industries builder printed with the same method) to the rounding printed there.
+    2. When a site checkout and node are at hand: the site's own engine is run on the same file and
+       the latest and November 2022 values must agree to a millionth of a point.
+    Returns a sentence saying which checks ran, for meta.checks."""
+    said = []
+    post = d["post"]
+    for gid, got in mine["_post"].items():
+        want = post["groups"][gid][:2]
+        if any(abs(round(g, 1) - w) > 0.051 for g, w in zip(got, want)):
+            raise RuntimeError(f"jobs against trend, {gid}: {got} at {post['asof']} and {post['ref']} against the "
+                               f"Industries file's own {want}")
+    said.append(f"equal to the Industries file’s own figures for {post['asof']} and {post['ref']}")
+    site, node = _site_checkout(), shutil.which("node")
+    if site and node:
+        r = subprocess.run([node, "--input-type=module", "-e", _ENGINE_JS, str(site / TREND_ENGINE),
+                            str(REPO / "tools" / "trend-gaps" / "industries.json"), REF[:7]],
+                           capture_output=True, text=True, timeout=120)
+        if r.returncode != 0:
+            raise RuntimeError(f"jobs against trend: the site's engine did not run ({r.stderr.strip()[:200]})")
+        eng = json.loads(r.stdout)
+        for gid in ("tech", "gpt10"):
+            for k in ("latest", "ref"):
+                if abs(eng[gid][k] - mine[gid][k]) > 1e-6:
+                    raise RuntimeError(f"jobs against trend, {gid} {k}: {mine[gid][k]:.6f} here against "
+                                       f"{eng[gid][k]:.6f} from the site's engine")
+        said.append("equal to the site’s industries engine at the latest month and November 2022")
+    return "Jobs against trend: " + "; ".join(said) + "."
+
+
+TREND_CHECK: list[str] = []
+
+
 def trend_gap_rows() -> list[dict]:
-    """Jobs against trend for two groups of the Industries data file, by the method of that tab's
-    builder (builders/trend-gaps-industries/build.py, Panel.gap3 + post_numbers): each industry's
-    log employment less a line with calendar-month effects fitted to March 2015–February 2020,
-    averaged over three months, less the same gap for total private jobs, then averaged across the
-    group's industries weighted by their employment over the latest twelve months."""
+    """Jobs against trend for two groups of the Industries data file, by exactly the arithmetic of
+    the Industries view (site: tools/trend-gaps/industries-engine.js — fitWindow, gapTable with
+    rel = true, weights, groupPath): each industry's log employment less a line with calendar-month
+    effects fitted to March 2015–February 2020, averaged over three months, less the same gap for
+    total private jobs, then averaged across the group's industries with ONE set of weights at
+    every date — each industry's average jobs over the twelve months ending at the latest month.
+    So the board's numbers are the view's numbers at every date (and, like the view's, the whole
+    path is revised a little each month as the weights move)."""
     d = json.loads((REPO / "tools" / "trend-gaps" / "industries.json").read_text())
     y0, m0 = int(d["first"][:4]), int(d["first"][5:7])
     T = d["months"]
@@ -450,7 +616,7 @@ def trend_gap_rows() -> list[dict]:
 
     def design(i: int) -> list[float]:
         moy = int(months[i][5:7])
-        return [1.0, float(i)] + [1.0 if moy == k else 0.0 for k in range(2, 13)]
+        return [1.0, float(i - s)] + [1.0 if moy == k else 0.0 for k in range(2, 13)]
 
     X = [design(i) for i in range(s, e + 1)]
     k = len(X[0])
@@ -458,55 +624,90 @@ def trend_gap_rows() -> list[dict]:
     P = _solve(XtX, [[r[a] for r in X] for a in range(k)])        # (X'X)^-1 X'   (k x n)
     D = [design(i) for i in range(T)]
 
-    def resid(v: list[float]) -> list[float | None]:
+    def gap3(v: list[float]) -> list[float | None]:
+        """The 3-month average of log jobs less the fitted trend; None where a month is missing."""
         lg = [math.log(x) if x and x > 0 else None for x in v]
         if any(x is None for x in lg[s:e + 1]):
             return [None] * T
         beta = [sum(P[a][j] * lg[s + j] for j in range(e - s + 1)) for a in range(k)]
-        return [None if lg[i] is None else lg[i] - sum(D[i][a] * beta[a] for a in range(k)) for i in range(T)]
+        g = [None if lg[i] is None else lg[i] - sum(D[i][a] * beta[a] for a in range(k)) for i in range(T)]
+        return [None if i < 2 or None in (g[i], g[i - 1], g[i - 2]) else (g[i] + g[i - 1] + g[i - 2]) / 3 for i in range(T)]
 
-    tot = resid(d["total"]["v"])
+    tot = gap3(d["total"]["v"])
     ind = {x["c"]: x for x in d["ind"]}
-    res = {}
+    groups = {g["id"]: g for g in d["groups"]}
+    rel: dict[str, list[float | None]] = {}
+
+    def weights(a: int) -> dict[str, float | None]:
+        out = {}
+        for c, x in ind.items():
+            w = x["v"][a - 11:a + 1]
+            out[c] = None if a < 11 or any(z is None for z in w) else sum(w) / 12
+        return out
+
+    def path(gid: str, w: dict) -> list[float | None]:
+        out = []
+        for t in range(T):
+            num = den = 0.0
+            for c in groups[gid]["members"]:
+                if c not in rel:
+                    g3 = gap3(ind[c]["v"])
+                    rel[c] = [None if g3[i] is None or tot[i] is None else g3[i] - tot[i] for i in range(T)]
+                v = rel[c][t]
+                if v is not None and w[c] is not None:
+                    num += w[c] * v
+                    den += w[c]
+            out.append(100 * (math.exp(num / den) - 1) if den > 0 else None)
+        return out
+
+    w_last = weights(T - 1)
+    w_post = weights(pos[d["post"]["asof"]])
+    mine: dict = {"_post": {}}
     out = []
     spec = [("tech", "jobs-tech", "Computer and software jobs",
-             "Jobs in the heavily AI-exposed computer and software industries, relative to their pre-pandemic trend"),
+             "Jobs in the heavily AI-exposed computer and software industries against their pre-pandemic trend, relative to all private jobs"),
             ("gpt10", "jobs-exposed", "Jobs in AI-exposed industries",
-             "Jobs in the 10 percent of industries most exposed to AI, relative to their pre-pandemic trend")]
-    groups = {g["id"]: g for g in d["groups"]}
-    start = s + 2
+             "Jobs in the 10 percent of industries most exposed to AI against their pre-pandemic trend, relative to all private jobs")]
+    start = s + 2                                    # the first month with a three-month average inside the fit
     for gid, rid, label, what in spec:
         g = groups[gid]
-        for c in g["members"]:
-            if c not in res:
-                res[c] = resid(ind[c]["v"])
-        pts = []
-        for t in range(start, T):
-            num = den = 0.0
-            for c in g["members"]:
-                v = ind[c]["v"]
-                w = sum(v[t - 11:t + 1]) / 12
-                r3 = [res[c][j] - tot[j] for j in (t - 2, t - 1, t) if res[c][j] is not None and tot[j] is not None]
-                if len(r3) == 3 and w > 0:
-                    num += w * sum(r3) / 3
-                    den += w
-            if den:
-                pts.append((months[t] + "-01", 100 * (math.exp(num / den) - 1)))
+        p = path(gid, w_last)
+        pp = path(gid, w_post)
+        mine[gid] = dict(latest=p[T - 1], ref=p[pos[REF[:7]]])
+        mine["_post"][gid] = [pp[pos[d["post"]["asof"]]], pp[pos[d["post"]["ref"]]]]
+        pts = [(months[t] + "-01", p[t]) for t in range(start, T) if p[t] is not None]
         out.append(dict(
-            id=rid, label=label, what=what, units="Percent above or below trend", unit="%", decimals=1, freq="monthly",
+            id=rid, label=label, what=what, units="Percent against trend, relative to all private jobs", unit="%", decimals=1, freq="monthly",
             tab="jobs", tab_label="Jobs", source="Bureau of Labor Statistics, Current Employment Statistics",
             source_url="https://www.bls.gov/ces/",
-            note=(f"{g['desc']} {len(g['members'])} industries. Each industry’s jobs are compared with a trend fitted to March 2015 "
-                  "through February 2020, as a three-month average and relative to the same gap for all private jobs; "
-                  "the record begins in May 2015 and is zero on average before the pandemic by construction. "
-                  "The Industries view of the Jobs tab shows every industry."),
+            note=(f"{g['desc']} {len(g['members'])} industries. The number is not the distance of these jobs from their own trend: it is "
+                  "that distance less the same distance for all private jobs, so a reading of −5 means these industries are 5 percent "
+                  "further below trend than private jobs as a whole. Each industry’s jobs are compared with a trend fitted to March 2015 "
+                  "through February 2020, as a three-month average; industries are weighted by their jobs over the latest twelve months "
+                  "at every date, so earlier months are revised slightly as the weights move. "
+                  "The record begins in May 2015 and is zero on average before the pandemic by construction. "
+                  "These are the numbers the Industries view of the Jobs tab shows for the same groups; that view shows every industry."),
             points=pts))
+    TREND_CHECK[:] = [trend_engine_check(d, mine)]
     return out
 
 
 # ── the rule, applied to every row ───────────────────────────────────────────────────────────
 def share_at_or_below(xs: list[float], x: float) -> float:
     return 100 * sum(1 for v in xs if v <= x + 1e-12) / len(xs)
+
+
+def period_index(freq: str, dates: list[str]) -> list[int]:
+    """Each reading's place on its own calendar, so a change is counted back by DATE and never by
+    position: months since year 0 for a monthly row, quarters for a quarterly one, and for the
+    two-week survey the number of two-week steps from its first reading. A month with no reading
+    (October 2025, when no CPI or household survey was published) leaves a hole in the index."""
+    if freq == "monthly":
+        return [int(d[:4]) * 12 + int(d[5:7]) - 1 for d in dates]
+    if freq == "quarterly":
+        return [int(d[:4]) * 4 + (int(d[5:7]) - 1) // 3 for d in dates]
+    d0 = dt.date.fromisoformat(dates[0])
+    return [round((dt.date.fromisoformat(d) - d0).days / 14) for d in dates]
 
 
 def read_by_rule(row: dict) -> dict:
@@ -516,6 +717,10 @@ def read_by_rule(row: dict) -> dict:
     rec = [(d, v) for d, v in pts if d >= RECORD_START]
     vals = [v for _, v in rec]
     d_last, v_last = rec[-1]
+    idx = period_index(row["freq"], [d for d, _ in rec])
+    if len(set(idx)) != len(idx):
+        raise RuntimeError(f"{row['id']}: two readings in one period")
+    at = {p: i for i, p in enumerate(idx)}           # period → position in the record
     # the reference reading: the one for November 2022 (the quarter containing it); the first if later
     ref_key = quarter_of(REF) if row["freq"] == "quarterly" else REF
     i_ref, since_first = None, False
@@ -531,9 +736,14 @@ def read_by_rule(row: dict) -> dict:
             i_ref, since_first = 0, True
         else:
             raise RuntimeError(f"{row['id']}: no reading for {REF_LABEL}")
-    k = len(rec) - 1 - i_ref
+    k = idx[-1] - idx[i_ref]                         # the span in periods of the calendar, not in readings
+
+    def changes(lag: int) -> list[float]:
+        """Every change in the record over exactly `lag` periods of the calendar (both ends published)."""
+        return [vals[i] - vals[at[p - lag]] for i, p in enumerate(idx) if p - lag in at] if lag > 0 else []
+
     change = v_last - rec[i_ref][1]
-    same_span = [vals[i] - vals[i - k] for i in range(k, len(vals))] if k > 0 else []
+    same_span = changes(k)
     out = {key: row[key] for key in ("id", "label", "what", "units", "unit", "decimals", "freq", "tab", "tab_label",
                                      "source", "source_url", "note")}
     if row.get("date_fmt"):
@@ -551,27 +761,55 @@ def read_by_rule(row: dict) -> dict:
         high=round(max(vals), 4), high_date=rec[vals.index(max(vals))][0],
         low=round(min(vals), 4), low_date=rec[vals.index(min(vals))][0],
     )
-    # what moved: the change from the reading before, and from a year earlier, each against the
-    # row's own record of changes of that length (the share that were smaller in size)
+    # a comparison group shown beside the row (the least exposed occupations): the same three dates
+    bes = row.get("beside")
+    if bes:
+        bp = bes["points"]
+        out["beside"] = dict(label=bes["label"], short=bes["short"], latest=round(bp[d_last], 4),
+                             ref_value=round(bp[rec[i_ref][0]], 4) if rec[i_ref][0] in bp else None,
+                             change=round(bp[d_last] - bp[rec[i_ref][0]], 4) if rec[i_ref][0] in bp else None)
+    # what moved: the change from the reading before, and from the reading one year earlier BY DATE,
+    # each against the row's own record of changes over that length of the calendar (the share that
+    # were no larger in size). “Year” is None, with the reason, when there was no reading a year
+    # earlier — it is never quietly measured from a neighboring month.
     per_year = {"monthly": 12, "quarterly": 4, "biweekly": 26}[row["freq"]]
-    moves = {}
+    moves, why = {}, {}
     for name, lag in (("prev", 1), ("year", per_year)):
-        if len(vals) > lag + 12:
-            ch = [vals[i] - vals[i - lag] for i in range(lag, len(vals))]
-            c = ch[-1]
-            moves[name] = dict(change=round(c, 4), from_date=rec[-1 - lag][0], from_value=round(rec[-1 - lag][1], 4),
-                               rank=round(100 * sum(1 for x in ch if abs(x) <= abs(c) + 1e-12) / len(ch), 1))
+        hist = changes(lag)
+        if name == "prev":
+            j, c = len(rec) - 2, v_last - vals[-2]   # the reading before, whatever its date (the date is printed)
+            if idx[-1] - idx[-2] != 1:
+                hist = hist + [c]
         else:
+            j = at.get(idx[-1] - lag)
+            c = None if j is None else v_last - vals[j]
+        if j is None:
             moves[name] = None
+            why[name] = "no reading was published a year earlier" if len(hist) >= 12 else "the record is too short"
+        elif len(hist) < 13:
+            moves[name] = None
+            why[name] = "the record is too short"
+        else:
+            moves[name] = dict(change=round(c, 4), from_date=rec[j][0], from_value=round(vals[j], 4),
+                               rank=round(100 * sum(1 for x in hist if abs(x) <= abs(c) + 1e-12) / len(hist), 1))
     out["moves"] = moves
+    out["moves_why"] = why
     dec = max(2, row["decimals"] + 1)
+    series = [dict(col="value", label=row["label"])]
+    data = [dict(date=d, value=round(v, dec)) for d, v in rec]
+    latest = dict(value=dict(date=d_last, value=round(v_last, dec)))
+    if bes:
+        series = [dict(col="value", label="Most exposed occupations"), dict(col="beside", label=bes["label"])]
+        for r in data:
+            if r["date"] in bes["points"]:
+                r["beside"] = round(bes["points"][r["date"]], dec)
+        latest["beside"] = dict(date=d_last, value=round(bes["points"][d_last], dec))
     out["chart"] = dict(
         title=row["what"], type="line", freq="monthly" if row["freq"] == "biweekly" else row["freq"],
         units=row["units"], source=row["source"] + ("." if row["id"] in ("use", "unemployment") else "; Econvitals calculations."),
         source_url=row["source_url"],
-        note=row["note"], series=[dict(col="value", label=row["label"])], columns=["value"],
-        data=[dict(date=d, value=round(v, dec)) for d, v in rec],
-        latest=dict(value=dict(date=d_last, value=round(v_last, dec))))
+        note=row["note"], series=series, columns=[x["col"] for x in series],
+        data=data, latest=latest)
     return out
 
 
@@ -586,7 +824,7 @@ def _plan(gdp_holder: dict) -> list[tuple[list[str], object]]:
         (["investment"], lambda: row_investment(gdp())),
         (["datacenters"], lambda: row_datacenters(gdp())),
         (["imports"], lambda: row_imports(gdp())),
-        (["stocks"], row_stocks),
+        (["stocks"], lambda: row_stocks(gdp())),
         (["seven"], row_seven),
         (["electricity"], row_electricity),
         (["productivity"], row_productivity),
@@ -596,7 +834,8 @@ def _plan(gdp_holder: dict) -> list[tuple[list[str], object]]:
     ]
 
 
-# Charts shown under the board, each an existing chart file drawn by the tab that owns the subject.
+# Charts shown under the board: an existing chart file (`file`), one of the board's own rows (`row`),
+# or a chart another part of this page has built (`part` + `path` into its file).
 KEY_CHARTS = [
     dict(id="ov-data-center-construction", file="office-data-center-construction-real", tab="inv", tab_label="Investment and trade",
          source_url="https://www.census.gov/construction/c30/c30index.html"),
@@ -606,10 +845,14 @@ KEY_CHARTS = [
          source_url="https://www.census.gov/foreign-trade/Press-Release/current_press_release/index.html"),
     dict(id="ov-trade-balance", file="trade-balance-data-centers-stack-since-2000", tab="inv", tab_label="Investment and trade",
          source_url="https://www.census.gov/foreign-trade/Press-Release/current_press_release/index.html"),
-    dict(id="ov-stock-value", file="us-stock-market-value-gdp", tab="mkt", tab_label="Markets",
+    # the board's own stock-value row, built above from the Federal Reserve's current release (the chart
+    # file us-stock-market-value-gdp is a frozen snapshot and is no longer read)
+    dict(id="ov-stock-value", row="stocks", title="The Value of U.S. Stocks Relative to GDP", tab="mkt", tab_label="Markets",
          source_url="https://www.federalreserve.gov/releases/z1/"),
-    dict(id="ov-cash-flow-capex", file="hyperscaler-cash-flow-capex", tab="mkt", tab_label="Markets",
-         source_url="https://www.sec.gov/edgar/search/"),
+    # the five companies' spending as the Markets part builds it from their filings (the chart file
+    # hyperscaler-cash-flow-capex is a frozen snapshot one quarter behind and is no longer read)
+    dict(id="ov-cash-flow-capex", part="markets", path=["financing", "flows"], tab="mkt", tab_label="Markets",
+         source_url="https://www.sec.gov/search-filings"),
     dict(id="ov-productivity", file="productivity-vs-cbo", tab="prod", tab_label="Productivity and use",
          source_url="https://www.bls.gov/productivity/"),
     dict(id="ov-software-postings", file="software-job-postings", tab="jobs", tab_label="Jobs",
@@ -644,13 +887,26 @@ def build() -> dict:
             warnings.append(f"{', '.join(ids)}: tonight’s fetch failed ({str(e)[:160]}); the row is carried from the last build.")
     if len(rows) < 6:
         raise RuntimeError(f"only {len(rows)} rows built")
-    charts = [c for c in KEY_CHARTS if (REPO / "data" / f"{c['file']}.json").exists()]
+    have = {r["id"] for r in rows}
+    charts = []
+    for c in KEY_CHARTS:
+        if "file" in c:
+            ok = (REPO / "data" / f"{c['file']}.json").exists()
+        elif "row" in c:
+            ok = c["row"] in have
+        else:
+            node = _part_file(c["part"] + ".json")
+            for key in c["path"]:
+                node = node.get(key) if isinstance(node, dict) else None
+            ok = isinstance(node, dict) and bool(node.get("data"))
+        if ok:
+            charts.append(c)
     return dict(
         meta=dict(
             built=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             as_of=max(r["date"] for r in rows),
             record_start=RECORD_START, ref=REF, ref_label=REF_LABEL,
-            rule=RULE, rule_ref=RULE_REF, warnings=warnings),
+            rule=RULE, rule_ref=RULE_REF, warnings=warnings, checks=list(TREND_CHECK)),
         rows=rows, charts=charts)
 
 
@@ -666,6 +922,8 @@ def main() -> None:
               + ("  CARRIED" if r.get("carried") else ""))
     for w in out["meta"]["warnings"]:
         print("WARNING:", w)
+    for c in out["meta"]["checks"]:
+        print("CHECK:", c)
     if a.show:
         return
     text = json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n"
