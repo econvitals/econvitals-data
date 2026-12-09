@@ -1,6 +1,6 @@
 {
  "as_of": "2026-12-08",
- "checked": "Every study was opened at its own address on December 8, 2026; each finding and number was read against the abstract or the passage named in its “where” field, and every quoted phrase and figure was then matched by program against the saved text of the source.",
+ "checked": "Every study was opened at its own address and read against its original by a separate checker on December 8, 2026: authors, title, date, finding, number and every quoted phrase.",
  "verdicts": {
   "effect": "the study finds what the question asks about",
   "no-effect": "the study looks and finds none, or the opposite",
@@ -127,7 +127,7 @@
   {
    "id": "anthropic-working-with-ai",
    "question": "employment",
-   "authors": "Anthropic",
+   "authors": "Nathan Wilmers, Maxim Massenkoff and Peter McCrory",
    "title": "Working with AI",
    "outlet": "Anthropic",
    "date": "2026-11-23",
@@ -155,21 +155,6 @@
    "where": "“Key Points”, first bullet; the paragraph beginning “In just the past year alone”."
   },
   {
-   "id": "fed-current-evidence-labor",
-   "question": "employment",
-   "authors": "Nick Carollo, Leland D. Crane, Daniel Garcia Molina and Joseph Nichols",
-   "title": "Artificial Intelligence and the U.S. Economy: Current Evidence",
-   "outlet": "Federal Reserve Board, Finance and Economics Discussion Series 2026-074",
-   "date": "2026-11-12",
-   "url": "https://www.federalreserve.gov/econres/feds/artificial-intelligence-and-the-us-economy-current-evidence.htm",
-   "data": "A review by Federal Reserve Board staff of the research and the public data to late 2026",
-   "finding": "AI is already influencing some occupations, and early-career workers in particular, but those groups are a small share of all jobs, so its mark on total employment and unemployment is less clear. The abstract’s words: “small and somewhat mixed.”",
-   "number": null,
-   "verdict": "mixed",
-   "furman": false,
-   "where": "Abstract (“Effects on the labor market so far appear small and somewhat mixed”); section 6.C, last paragraph (PDF page 17). The page is dated November 2026, last update November 12, 2026."
-  },
-  {
    "id": "cleveland-jobfinding",
    "question": "employment",
    "authors": "Alexander Cline and Barış Kaymak",
@@ -183,6 +168,21 @@
    "verdict": "effect",
    "furman": false,
    "where": "Introduction, paragraphs 1 and 2."
+  },
+  {
+   "id": "fed-current-evidence-labor",
+   "question": "employment",
+   "authors": "Nick Carollo, Leland D. Crane, Daniel Garcia Molina and Joseph Nichols",
+   "title": "Artificial Intelligence and the U.S. Economy: Current Evidence",
+   "outlet": "Federal Reserve Board, Finance and Economics Discussion Series 2026-074",
+   "date": "2026-11",
+   "url": "https://www.federalreserve.gov/econres/feds/artificial-intelligence-and-the-us-economy-current-evidence.htm",
+   "data": "A review by Federal Reserve Board staff of the research and the public data to late 2026",
+   "finding": "AI is already influencing some occupations, and early-career workers in particular, but those groups are a small share of all jobs, so its mark on total employment and unemployment is less clear. The abstract’s words: “small and somewhat mixed.”",
+   "number": null,
+   "verdict": "mixed",
+   "furman": false,
+   "where": "Abstract (“Effects on the labor market so far appear small and somewhat mixed”); section 6.C, last paragraph (PDF page 17). The page is dated November 2026, last update November 12, 2026."
   },
   {
    "id": "nyfed-surveys-2026",
@@ -203,7 +203,7 @@
    "id": "nyfed-job-postings",
    "question": "employment",
    "authors": "Richard Audoly, Miles Guerin and Giorgio Topa",
-   "title": "Do Job Postings Show Early Labor Market Effects of AI?",
+   "title": "Do Job Postings Show Early Labor-Market Effects of AI?",
    "outlet": "Federal Reserve Bank of New York, Liberty Street Economics",
    "date": "2026-05-14",
    "url": "https://libertystreeteconomics.newyorkfed.org/2026/05/do-job-postings-show-early-labor-market-effects-of-ai/",
@@ -213,21 +213,6 @@
    "verdict": "no-effect",
    "furman": false,
    "where": "First paragraph (the quotation is its last sentence)."
-  },
-  {
-   "id": "crane-soto-coders",
-   "question": "employment",
-   "authors": "Leland D. Crane and Paul E. Soto",
-   "title": "AI and Coder Employment: Compiling the Evidence",
-   "outlet": "Federal Reserve Board, Finance and Economics Discussion Series 2026-018",
-   "date": "2026-03-23",
-   "url": "https://www.federalreserve.gov/econres/feds/ai-and-coder-employment-compiling-the-evidence.htm",
-   "data": "Current Population Survey linked to O*NET task descriptions; occupations that are intensive in computer programming",
-   "finding": "Employment of coders has slowed sharply since ChatGPT appeared, and the slowdown is not explained by weakness in the industries that employ them. Coder employment is still growing, much more slowly than before 2022.",
-   "number": null,
-   "verdict": "effect",
-   "furman": false,
-   "where": "Abstract."
   },
   {
    "id": "humlum-vestergaard",
@@ -258,6 +243,21 @@
    "verdict": "mixed",
    "furman": false,
    "where": "“Key findings”, fifth bullet."
+  },
+  {
+   "id": "crane-soto-coders",
+   "question": "employment",
+   "authors": "Leland D. Crane and Paul E. Soto",
+   "title": "AI and Coder Employment: Compiling the Evidence",
+   "outlet": "Federal Reserve Board, Finance and Economics Discussion Series 2026-018",
+   "date": "2026-03",
+   "url": "https://www.federalreserve.gov/econres/feds/ai-and-coder-employment-compiling-the-evidence.htm",
+   "data": "Current Population Survey linked to O*NET task descriptions; occupations that are intensive in computer programming",
+   "finding": "Employment of coders has slowed sharply since ChatGPT appeared, and the slowdown is not explained by weakness in the industries that employ them. Coder employment is still growing, much more slowly than before 2022.",
+   "number": null,
+   "verdict": "effect",
+   "furman": false,
+   "where": "Abstract."
   },
   {
    "id": "nyfed-surveys-2025",
@@ -302,7 +302,7 @@
    "number": "About 180% more coding activity becomes about 30% more shipped releases",
    "verdict": "mixed",
    "furman": false,
-   "where": "Sections “Task-level gains grow with each generation” and “Looking ahead” of the column (opened in a browser; the site refuses simple requests). The NBER page itself could not be opened."
+   "where": "Sections “Task-level gains grow with each generation” and “Looking ahead” of the column (opened in a browser; the site refuses simple requests). The NBER page itself could not be opened; the paper’s abstract as listed on RePEc on December 8, 2026 gives a larger sample and different magnitudes (more than 500,000 developers; a 240% gain in coding activity that becomes 30% in releases), so the row follows the column of June 21, 2026 and not the latest paper."
   },
   {
    "id": "metr-developers",
@@ -338,7 +338,7 @@
    "id": "dellacqua-jagged",
    "question": "task-productivity",
    "authors": "Fabrizio Dell’Acqua, Edward McFowland III, Ethan Mollick and coauthors",
-   "title": "Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of AI on Knowledge Worker Productivity and Quality",
+   "title": "Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality",
    "outlet": "Harvard Business School Working Paper 24-013",
    "date": "2023-09",
    "url": "https://www.hbs.edu/faculty/Pages/item.aspx?num=64700",
@@ -380,21 +380,6 @@
    "where": "arXiv abstract."
   },
   {
-   "id": "fed-current-evidence-productivity",
-   "question": "aggregate-productivity",
-   "authors": "Nick Carollo, Leland D. Crane, Daniel Garcia Molina and Joseph Nichols",
-   "title": "Artificial Intelligence and the U.S. Economy: Current Evidence",
-   "outlet": "Federal Reserve Board, Finance and Economics Discussion Series 2026-074",
-   "date": "2026-11-12",
-   "url": "https://www.federalreserve.gov/econres/feds/artificial-intelligence-and-the-us-economy-current-evidence.htm",
-   "data": "A review by Federal Reserve Board staff of the research and the public data to late 2026",
-   "finding": "The effects of AI on aggregate productivity growth “appear to be small so far, and the recent pickup in productivity likely reflects factors that predated” generative AI.",
-   "number": null,
-   "verdict": "no-effect",
-   "furman": false,
-   "where": "Abstract, last sentence; section 7 (PDF page 17)."
-  },
-  {
    "id": "furman-two-engines-supply",
    "question": "aggregate-productivity",
    "authors": "Jason Furman",
@@ -408,6 +393,21 @@
    "verdict": "too-early",
    "furman": true,
    "where": "Third paragraph of the post (“To date, the AI boom has shown up…”)."
+  },
+  {
+   "id": "fed-current-evidence-productivity",
+   "question": "aggregate-productivity",
+   "authors": "Nick Carollo, Leland D. Crane, Daniel Garcia Molina and Joseph Nichols",
+   "title": "Artificial Intelligence and the U.S. Economy: Current Evidence",
+   "outlet": "Federal Reserve Board, Finance and Economics Discussion Series 2026-074",
+   "date": "2026-11",
+   "url": "https://www.federalreserve.gov/econres/feds/artificial-intelligence-and-the-us-economy-current-evidence.htm",
+   "data": "A review by Federal Reserve Board staff of the research and the public data to late 2026",
+   "finding": "The effects of AI on aggregate productivity growth “appear to be small so far, and the recent pickup in productivity likely reflects factors that predated” generative AI.",
+   "number": null,
+   "verdict": "no-effect",
+   "furman": false,
+   "where": "Abstract, last sentence; section 7 (PDF page 17)."
   },
   {
    "id": "sf-fed-high-productivity",
@@ -590,21 +590,6 @@
    "where": "arXiv abstract."
   },
   {
-   "id": "fed-current-evidence-investment",
-   "question": "investment",
-   "authors": "Nick Carollo, Leland D. Crane, Daniel Garcia Molina and Joseph Nichols",
-   "title": "Artificial Intelligence and the U.S. Economy: Current Evidence",
-   "outlet": "Federal Reserve Board, Finance and Economics Discussion Series 2026-074",
-   "date": "2026-11-12",
-   "url": "https://www.federalreserve.gov/econres/feds/artificial-intelligence-and-the-us-economy-current-evidence.htm",
-   "data": "Project-level plans for U.S. data centers, the national accounts and import data, to 2026",
-   "finding": "Investment in data centers and the equipment inside them has climbed sharply, with about half of the spending going to imports. The authors see “little evidence to date” that it has pushed investment elsewhere below its long-run pace.",
-   "number": "About 50% of data-center investment is imported",
-   "verdict": "effect",
-   "furman": false,
-   "where": "Section 3, the paragraph beginning “Tracing the overall effect” (PDF page 7) and footnote 14."
-  },
-  {
    "id": "furman-two-engines",
    "question": "investment",
    "authors": "Jason Furman",
@@ -618,6 +603,21 @@
    "verdict": "effect",
    "furman": true,
    "where": "Second paragraph of the post."
+  },
+  {
+   "id": "fed-current-evidence-investment",
+   "question": "investment",
+   "authors": "Nick Carollo, Leland D. Crane, Daniel Garcia Molina and Joseph Nichols",
+   "title": "Artificial Intelligence and the U.S. Economy: Current Evidence",
+   "outlet": "Federal Reserve Board, Finance and Economics Discussion Series 2026-074",
+   "date": "2026-11",
+   "url": "https://www.federalreserve.gov/econres/feds/artificial-intelligence-and-the-us-economy-current-evidence.htm",
+   "data": "Project-level plans for U.S. data centers, the national accounts and import data, to 2026",
+   "finding": "Investment in data centers and the equipment inside them has climbed sharply, with about half of the spending going to imports. The authors see “little evidence to date” that it has pushed investment elsewhere below its long-run pace.",
+   "number": "About 50% of data-center investment is imported",
+   "verdict": "effect",
+   "furman": false,
+   "where": "Section 3, the paragraph beginning “Tracing the overall effect” (PDF page 7) and footnote 14."
   },
   {
    "id": "nyfed-current-account",

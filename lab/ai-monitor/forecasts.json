@@ -1,6 +1,6 @@
 {
  "as_of": "2026-12-08",
- "checked": "Every item was opened at its own address on December 8, 2026, and each quotation was matched by program against the saved text of the page. Items marked “via” quote a figure from a secondary source because the original could not be opened; items marked “bank” are public pages of financial firms, listed because Jason Furman’s published table lists them.",
+ "checked": "Every quotation was read against its original by a separate checker on December 8, 2026. The item marked “via” quotes the Congressional Budget Office’s figure from Jason Furman’s post because the agency’s own page could not be opened; items marked “bank” are public pages of financial firms, listed because Jason Furman’s published table lists them.",
  "groups": [
   {
    "id": "productivity",
@@ -31,14 +31,14 @@
     {
      "who": "Congressional Budget Office",
      "org": "as reported by Jason Furman, Econvitals and PIIE",
-     "date": "2026-02",
-     "claim": "CBO’s February 2026 outlook adds 0.1 percentage point a year for AI. CBO’s own page could not be opened for this table, so the figure is quoted from Furman’s post.",
+     "date": "2026",
+     "claim": "CBO’s 2026 projections add 0.1 percentage point a year for AI. CBO’s own page could not be opened for this table, so the figure is quoted from Furman’s post.",
      "value": 0.1,
-     "horizon": "2026–2036",
+     "horizon": "roughly the next decade",
      "measure": "total factor productivity, nonfarm business, United States",
      "quote": "The U.S. Congressional Budget Office (CBO) added 0.1 percentage point to its forecast of annual productivity growth.",
      "url": "https://www.piie.com/blogs/realtime-economics/2026/ai-will-help-budgets-unlikely-save-them",
-     "where": "Paragraph beginning “A few countries do explicitly include an AI boost”.",
+     "where": "Paragraph beginning “A few countries do explicitly include an AI boost”; Table 2 of the post for the measure (“Congressional Budget Office (2026)”, over roughly the next decade).",
      "via": true,
      "furman": true
     },
@@ -122,7 +122,7 @@
     },
     {
      "who": "Philippe Aghion and Simon Bunel",
-     "org": "published by the Federal Reserve Bank of San Francisco",
+     "org": "paper posted by the Federal Reserve Bank of San Francisco",
      "date": "2024-06",
      "claim": "A median of 0.68 percentage point a year from the task-based method (range 0.07 to 1.24), and 0.8 to 1.3 points by analogy with earlier technologies.",
      "value": 0.68,
@@ -150,9 +150,9 @@
      "who": "Joseph Briggs and Devesh Kodnani",
      "org": "Goldman Sachs",
      "date": "2023-04-05",
-     "claim": "Generative AI could lift labor productivity growth by about 1.5 percentage points a year over 10 years after wide adoption.",
+     "claim": "Generative AI could lift labor productivity growth by about 1.5 percentage points a year over a 10-year period.",
      "value": 1.5,
-     "horizon": "10 years after wide adoption",
+     "horizon": "a 10-year period",
      "measure": "labor productivity, United States",
      "quote": "lift productivity growth by 1.5 percentage points over a 10-year period",
      "url": "https://www.goldmansachs.com/insights/articles/generative-ai-could-raise-global-gdp-by-7-percent",
@@ -201,9 +201,9 @@
    },
    "items": [
     {
-     "who": "Eirik Brandsaas, Daniel Garcia, Robert Kurtzman, Joseph Nichols and Adelia Zytek",
+     "who": "Eirik Eylands Brandsaas, Daniel Garcia, Robert Kurtzman, Joseph Nichols and Adelia Zytek",
      "org": "Federal Reserve Board, FEDS 2025-109",
-     "date": "2025-12-22",
+     "date": "2025-12",
      "claim": "U.S. data-center investment reaches $370 billion at an annual rate by the second quarter of 2026, and $360 billion to $930 billion in 2027 depending on how many new projects are announced.",
      "value": 370,
      "value_low": 360,
@@ -217,7 +217,7 @@
     {
      "who": "Nick Carollo, Leland D. Crane, Daniel Garcia Molina and Joseph Nichols",
      "org": "Federal Reserve Board, FEDS 2026-074",
-     "date": "2026-11-12",
+     "date": "2026-11",
      "claim": "On plans announced as of May 2026 and a steady flow of new ones, measured data-center investment rises from about $100 billion in 2024 to more than $880 billion by the end of 2027.",
      "value": 880,
      "horizon": "end of 2027",
@@ -229,7 +229,7 @@
     {
      "who": "Stijn Van Nieuwerburgh",
      "org": "Brookings Papers on Economic Activity, fall 2026",
-     "date": "2026-09-24",
+     "date": "2026-09-23",
      "claim": "Investment in data-center buildings, power, networking and chips totals $10.3 trillion from 2025 to 2032, an average of 3.63% of GDP a year.",
      "value": null,
      "horizon": "2025–2032 (a total, not an annual figure)",
@@ -278,9 +278,9 @@
    "items": [
     {
      "who": "Dario Amodei",
-     "org": "Anthropic (chief executive), interviewed by Axios",
+     "org": "Anthropic (chief executive), as reported by Jim VandeHei and Mike Allen of Axios",
      "date": "2025-05-28",
-     "claim": "AI could eliminate half of entry-level white-collar jobs and push unemployment to 10% to 20% within one to five years. The words are Axios’s report of the interview.",
+     "claim": "AI could eliminate half of entry-level white-collar jobs and push unemployment to 10% to 20% within one to five years. The quoted words are the Axios writers’ account of what he told them in an interview, not a direct quotation of Amodei.",
      "value": null,
      "horizon": "by mid-2026 to mid-2030",
      "measure": "U.S. unemployment rate of 10–20%",
@@ -334,7 +334,7 @@
      "measure": "full-time-equivalent jobs exposed worldwide",
      "quote": "could expose the equivalent of 300 million full-time jobs to automation",
      "url": "https://www.goldmansachs.com/insights/articles/generative-ai-could-raise-global-gdp-by-7-percent",
-     "where": "Second paragraph of the firm’s public article.",
+     "where": "Third paragraph of the firm’s public article.",
      "bank": true
     },
     {
