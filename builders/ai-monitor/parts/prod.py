@@ -1,0 +1,520 @@
+#!/usr/bin/env python3
+"""parts/prod.py — the "who is using AI" data behind the AI Monitor's Productivity and use tab.
+
+Writes `lab/ai-monitor/prod.json`. The productivity charts on that tab are the site's own chart
+files (BLS data, kept current by the chartbook) and need nothing from here; this part fetches the
+adoption and usage sources, each from its publisher:
+
+  btos       Census Bureau, Business Trends and Outlook Survey: share of firms using AI in the last
+             two weeks, and expecting to in the next six months. TWO SERIES, never spliced: the
+             original question ("in producing goods or services", September 2023 to September 2025;
+             Census's "AI Core Questions" workbook) and the widened one ("in any of its business
+             functions", collection from November 17, 2025; the JSON files behind Census's own
+             charts). No key needed: these are files on census.gov/hfp/btos, not the Census API.
+  ramp       Ramp AI Index: share of businesses on Ramp's platform with paid AI subscriptions,
+             overall and by firm size, read from the data embedded in ramp.com/data/ai-index
+             (Ramp's own page; FRED is never read). The page is a web app, so this is the most
+             fragile fetch here.
+  anthropic  Anthropic Economic Index (Hugging Face `Anthropic/EconomicIndex`, CC BY): for the
+             latest release, the U.S. and global split of Claude use by use case (work, personal,
+             coursework), by automation against augmentation, and by occupation group. The release
+             file is about 220 MB, so it is downloaded ONLY when the dataset shows a release folder
+             newer than the one the published file was built from (`meta.stamps.anthropic`).
+  openai     OpenAI Signals (cdn.openai.com/signals/data-download-csv.zip, CC BY 4.0): the
+             work-related share of consumer ChatGPT messages, United States and all countries,
+             monthly; and the topics of U.S. messages, quarterly.
+  dated      Survey figures quoted from named public pages with their dates (the page marks these
+             with a diamond): the Real-Time Population Survey tracker, Gallup, Pew. Typed in below
+             from the pages as read on the `checked` date; nothing here scrapes them.
+
+A FAILED SOURCE IS CARRIED FORWARD AND SAID SO. Each block is fetched on its own; when one fails
+its last published block is kept from the existing output and the failure is written to
+`meta.warnings` (the page prints its as-of dates from each block, so a stale block shows its own
+date). A source that fails with nothing to carry forward raises. `build()` returns the object;
+running the file writes it.
+
+    python builders/ai-monitor/parts/prod.py                 # write lab/ai-monitor/prod.json here
+    python builders/ai-monitor/parts/prod.py --site DIR      # also write DIR/lab/ai-monitor/prod.json
+    AIM_PROD_CACHE=DIR python ... prod.py                    # reuse/keep the big Anthropic download in DIR
+    python builders/ai-monitor/parts/prod.py --force         # re-read the Anthropic release regardless
+
+Standard library plus `requests` only.
+"""
+from __future__ import annotations
+
+import csv
+import datetime as dt
+import io
+import json
+import os
+import re
+import sys
+import zipfile
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+import requests
+
+OUT = "lab/ai-monitor/prod.json"
+REPO = Path(__file__).resolve().parents[3]
+UA = {"User-Agent": "Econvitals (econvitals.org) feedback@econvitals.org"}
+BROWSER = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+                         "(KHTML, like Gecko) Chrome/131.0 Safari/537.36"}
+FORCE = False
+
+
+def _get(url, headers=UA, timeout=90, stream=False):
+    r = requests.get(url, headers=headers, timeout=timeout, stream=stream)
+    r.raise_for_status()
+    return r
+
+
+def _pct(v):
+    """'10.0%' → 10.0; Census's suppression marks ('S', '.', '') → None."""
+    if v is None:
+        return None
+    s = str(v).strip().rstrip("%")
+    try:
+        return round(float(s), 2)
+    except ValueError:
+        return None
+
+
+def _latest(data, cols):
+    out = {}
+    for c in cols:
+        for row in reversed(data):
+            if row.get(c) is not None:
+                out[c] = {"date": row["date"], "value": row[c]}
+                break
+    return out
+
+
+def _chart(slug, title, units, source, source_url, note, series, data, freq, **extra):
+    """An object in the shape of the site's chart files, so the one renderer draws it."""
+    cols = [s["col"] for s in series]
+    c = {"slug": slug, "title": title, "type": "line", "freq": freq, "units": units,
+         "source": source, "sourceUrl": source_url, "note": note,
+         "series": [dict({"style": "solid", "color": None, "label_at": None}, **s) for s in series],
+         "refs": [], "date_col": "date", "columns": cols, "data": data, "latest": _latest(data, cols)}
+    c.update(extra)
+    return c
+
+
+# ── a minimal .xlsx reader (standard library) ───────────────────────────────────────────────────
+_NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main",
+       "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
+       "p": "http://schemas.openxmlformats.org/package/2006/relationships"}
+
+
+def _colnum(ref):
+    n = 0
+    for ch in re.match(r"[A-Z]+", ref).group(0):
+        n = n * 26 + ord(ch) - 64
+    return n - 1
+
+
+def read_xlsx(blob: bytes, want: set) -> dict:
+    z = zipfile.ZipFile(io.BytesIO(blob))
+    shared = []
+    if "xl/sharedStrings.xml" in z.namelist():
+        for si in ET.fromstring(z.read("xl/sharedStrings.xml")).findall("m:si", _NS):
+            shared.append("".join(t.text or "" for t in si.iter("{%s}t" % _NS["m"])))
+    rels = {r.get("Id"): r.get("Target")
+            for r in ET.fromstring(z.read("xl/_rels/workbook.xml.rels")).findall("p:Relationship", _NS)}
+    out = {}
+    for sh in ET.fromstring(z.read("xl/workbook.xml")).find("m:sheets", _NS):
+        name = sh.get("name")
+        if name not in want:
+            continue
+        target = rels[sh.get("{%s}id" % _NS["r"])]
+        path = target.lstrip("/") if target.startswith("/") else "xl/" + target
+        rows = []
+        for row in ET.fromstring(z.read(path)).iter("{%s}row" % _NS["m"]):
+            vals = []
+            for c in row.findall("m:c", _NS):
+                i, t, v = _colnum(c.get("r")), c.get("t"), c.find("m:v", _NS)
+                if t == "s" and v is not None:
+                    val = shared[int(v.text)]
+                elif t == "inlineStr":
+                    val = "".join(x.text or "" for x in c.iter("{%s}t" % _NS["m"]))
+                else:
+                    val = v.text if v is not None else None
+                while len(vals) <= i:
+                    vals.append(None)
+                vals[i] = val
+            if any(x not in (None, "") for x in vals):
+                rows.append(vals)
+        out[name] = rows
+    missing = want - set(out)
+    if missing:
+        raise RuntimeError(f"workbook is missing sheets: {sorted(missing)}")
+    return out
+
+
+# ── Census BTOS ─────────────────────────────────────────────────────────────────────────────────
+BTOS = "https://www.census.gov/hfp/btos"
+BTOS_PAGE = "https://www.census.gov/hfp/btos/data"
+BTOS_OLD_XLSX = BTOS + "/downloads/AI%20Core%20Questions.xlsx"
+BTOS_WORDING = BTOS + "/downloads/AI%20Question%20Wording%20Updates.pdf"
+BREAK = "2025-11-17"   # first collection day under the widened question (Census note, 2025-12-03)
+NOW_Q, NEXT_Q = "Current AI Use (Last Two Weeks)", "Expected AI Use (Next Six Months)"
+SIZES = [("A", "1-4 Employees", "1–4 employees"), ("B", "5-9 Employees", "5–9 employees"),
+         ("C", "10-19 Employees", "10–19 employees"), ("D", "20-49 Employees", "20–49 employees"),
+         ("E", "50-99 Employees", "50–99 employees"), ("F", "100-249 Employees", "100–249 employees"),
+         ("G", "250+ Employees", "250 or more employees")]
+SECTORS = [("51", "Information", "Information"),
+           ("54", "Professional, Scientific, and Technical Services", "Professional, scientific and technical services"),
+           ("52", "Finance and Insurance", "Finance and insurance"),
+           ("61", "Educational Services", "Educational services"),
+           ("31", "Manufacturing", "Manufacturing"),
+           ("44", "Retail Trade", "Retail trade")]
+BTOS_SOURCE = "U.S. Census Bureau, Business Trends and Outlook Survey."
+
+
+def _mdy(s):
+    m, d, y = s.split("/")
+    return f"{y}-{int(m):02d}-{int(d):02d}"
+
+
+def build_btos() -> dict:
+    wb = read_xlsx(_get(BTOS_OLD_XLSX).content,
+                   {"National Estimates", "Sector Estimates", "Employment Size Estimates",
+                    "Collection and Reference Dates"})
+    col_end = {r[0]: _mdy(r[2]) for r in wb["Collection and Reference Dates"][1:] if r[0] and r[0].isdigit()}
+
+    def old_rows(sheet, lead):
+        """{(group, 'now'|'next'): {date: pct}} for the 'Yes' answers of the original question."""
+        rows = wb[sheet]
+        head = rows[0]
+        out = {}
+        for r in rows[1:]:
+            if len(r) < lead + 5 or (r[lead + 3] or "").strip() != "Yes":
+                continue
+            q = r[lead + 1] or ""
+            which = "now" if q.startswith("In the last two weeks") else "next" if q.startswith("During the next six months") else None
+            if not which or "Artificial Intelligence" not in q:
+                continue
+            ser = {}
+            for h, v in zip(head[lead + 4:], r[lead + 4:]):
+                if h in col_end and _pct(v) is not None:
+                    ser[col_end[h]] = _pct(v)
+            out[(r[0] if lead else "all", which)] = ser
+        return out
+
+    o_nat = old_rows("National Estimates", 0)
+    o_sec = old_rows("Sector Estimates", 1)
+    o_siz = old_rows("Employment Size Estimates", 1)
+    if len(o_nat.get(("all", "now"), {})) < 40:
+        raise RuntimeError("BTOS original-question series came back short")
+
+    nat = _get(BTOS + "/ai_national.json").json()
+    sec = _get(BTOS + "/AI_sector.json").json()
+    siz = _get(BTOS + "/AI_empsize.json").json()
+    n_now = {r["Date"]: float(r["Estimate"]) for r in nat if r["xmltag"] == NOW_Q}
+    n_next = {r["Date"]: float(r["Estimate"]) for r in nat if r["xmltag"] == NEXT_Q}
+    if not n_now or min(n_now) < "2025-11-17":
+        raise RuntimeError("BTOS new-question series does not start where the wording changed")
+
+    dates = sorted(set(o_nat[("all", "now")]) | set(n_now))
+    data = [{"date": d,
+             "old": o_nat[("all", "now")].get(d), "new": n_now.get(d),
+             "old_next": o_nat.get(("all", "next"), {}).get(d), "new_next": n_next.get(d)} for d in dates]
+    note = ("Share of firms answering yes, every two weeks, dated by the last day of collection. "
+            "From November 17, 2025 the Census Bureau widened the question from AI use “in producing "
+            "goods or services” to use “in any of its business functions” and started a new series; "
+            "the two are not comparable and are drawn separately. No survey was collected from "
+            "October 6 to November 16, 2025, during the lapse in federal funding.")
+    national = _chart(
+        "aim-btos-ai-use", "Firms Using AI, Census Business Survey", "Percent of firms",
+        BTOS_SOURCE, BTOS_PAGE, note,
+        [{"col": "old", "label": "Used AI in the last two weeks: original question"},
+         {"col": "new", "label": "Used AI in the last two weeks: widened question"},
+         {"col": "old_next", "label": "Expect to use AI in the next six months: original question", "style": "dashed"},
+         {"col": "new_next", "label": "Expect to use AI in the next six months: widened question", "style": "dashed"}],
+        data, "biweekly", vrefs=[{"x": BREAK}])
+
+    def group_view(slug, title, groups, new_rows, key, old):
+        new = {}
+        for r in new_rows:
+            if r["xmltag"] == NOW_Q:
+                new.setdefault(r[key], {})[r["Date"]] = float(r["Estimate"])
+        ds = sorted({d for g in new.values() for d in g})
+        series, rows, table = [], [{"date": d} for d in ds], []
+        for i, (code, census_name, label) in enumerate(groups):
+            if census_name not in new:
+                raise RuntimeError(f"BTOS: no rows for {census_name}")
+            col = f"g{i}"
+            series.append({"col": col, "label": label})
+            for row in rows:
+                row[col] = new[census_name].get(row["date"])
+            o = old.get((code, "now"), {})
+            od, nd = (max(o) if o else None), sorted(new[census_name])
+            table.append({"group": label,
+                          "old_first": o.get(min(o)) if o else None, "old_first_date": min(o) if o else None,
+                          "old_last": o.get(od) if o else None, "old_last_date": od,
+                          "new_first": new[census_name][nd[0]], "new_first_date": nd[0],
+                          "latest": new[census_name][nd[-1]], "latest_date": nd[-1]})
+        ch = _chart(slug, title, "Percent of firms", BTOS_SOURCE, BTOS_PAGE,
+                    "Share of firms that used AI in any business function in the last two weeks: the widened "
+                    "question, asked since November 17, 2025. Readings under the original, narrower question "
+                    "are in the table below and are not comparable.", series, rows, "biweekly")
+        return {"chart": ch, "table": table}
+
+    o = o_nat[("all", "now")]
+    od, nd = max(o), sorted(n_now)
+    return {
+        "asof": nd[-1], "break": BREAK, "page": BTOS_PAGE, "wording_note": BTOS_WORDING,
+        "old_question": "In the last two weeks, did this business use Artificial Intelligence (AI) in producing goods or services?",
+        "new_question": "In the last two weeks, did this business use Artificial Intelligence (AI) in any of its business functions?",
+        "national": {"chart": national,
+                     "table": [{"group": "All firms", "old_first": o[min(o)], "old_first_date": min(o),
+                                "old_last": o[od], "old_last_date": od,
+                                "new_first": n_now[nd[0]], "new_first_date": nd[0],
+                                "latest": n_now[nd[-1]], "latest_date": nd[-1]}],
+                     "expect_latest": n_next.get(nd[-1])},
+        "size": group_view("aim-btos-ai-use-size", "Firms Using AI, by Number of Employees", SIZES, siz, "EMPSIZE", o_siz),
+        "sector": group_view("aim-btos-ai-use-sector", "Firms Using AI, Selected Sectors", SECTORS, sec, "NAICS", o_sec),
+    }
+
+
+# ── Ramp AI Index ───────────────────────────────────────────────────────────────────────────────
+RAMP_PAGE = "https://ramp.com/data/ai-index"
+RAMP_SIZES = [("1. Micro-SMB (MIC)", "micro", "Micro"), ("2. SMB", "small", "Small"),
+              ("3. Mid-Market (MM)", "mid", "Mid-market"), ("4. Enterprise (ENT)", "ent", "Enterprise")]
+
+
+def build_ramp() -> dict:
+    html = _get(RAMP_PAGE, headers=BROWSER).text
+    chunks = re.findall(r'self\.__next_f\.push\(\[1,"(.*?)"\]\)</script>', html, flags=re.S)
+    flat = "".join(json.loads('"' + c + '"') for c in chunks)
+    dec = json.JSONDecoder()
+
+    def block(name):
+        i = flat.find('"%s":' % name)
+        if i < 0:
+            raise RuntimeError(f"Ramp page no longer carries {name}")
+        return dec.raw_decode(flat, i + len(name) + 3)[0]
+
+    overall = {r["date_month"]: round(float(r["adoption_rate_pct"]), 2) for r in block("adoptionOverall")}
+    by_size = {}
+    for r in block("adoptionSize"):
+        by_size.setdefault(r["business_size"], {})[r["date_month"]] = round(float(r["adoption_rate_pct"]), 2)
+    if len(overall) < 24 or not all(k in by_size for k, _, _ in RAMP_SIZES):
+        raise RuntimeError("Ramp series came back short or with new size classes")
+    if not all(0 < v < 100 for v in overall.values()):
+        raise RuntimeError("Ramp adoption rate out of range")
+    dates = sorted(overall)
+    data = []
+    for d in dates:
+        row = {"date": d, "all": overall[d]}
+        for k, col, _ in RAMP_SIZES:
+            row[col] = by_size[k].get(d)
+        data.append(row)
+    ch = _chart(
+        "aim-ramp-ai-index", "Businesses Paying for AI, Ramp AI Index", "Percent of businesses on Ramp",
+        "Ramp AI Index.", RAMP_PAGE,
+        "Share of U.S. businesses using Ramp’s corporate cards and bill payment that paid for an AI model, "
+        "platform or tool in the month. Ramp’s customers are not a representative sample of U.S. firms, and "
+        "the measure counts paid subscriptions and contracts only, not free tools or employees’ own accounts. "
+        "Size classes are Ramp’s.",
+        [{"col": "all", "label": "All businesses"}] + [{"col": c, "label": l} for _, c, l in RAMP_SIZES],
+        data, "monthly")
+    prev12 = overall.get(f"{int(dates[-1][:4]) - 1}{dates[-1][4:]}")
+    return {"asof": dates[-1], "page": RAMP_PAGE, "chart": ch, "latest": overall[dates[-1]],
+            "change_12m": round(overall[dates[-1]] - prev12, 2) if prev12 is not None else None}
+
+
+# ── Anthropic Economic Index ────────────────────────────────────────────────────────────────────
+HF_API = "https://huggingface.co/api/datasets/Anthropic/EconomicIndex/tree/main"
+HF_FILE = "https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/main/"
+HF_PAGE = "https://huggingface.co/datasets/Anthropic/EconomicIndex"
+AEI_HUB = "https://www.anthropic.com/economic-index"
+AEI_METRICS = {"use_case_work_pct": "work", "use_case_personal_pct": "personal",
+               "use_case_coursework_pct": "coursework",
+               "collaboration_bucket_automation_pct": "automation",
+               "collaboration_bucket_augmentation_pct": "augmentation",
+               "usage_pct": "usage_share", "usage_per_capita_index": "per_capita_index"}
+
+
+def build_anthropic(prev: dict | None) -> dict:
+    tree = _get(HF_API).json()
+    releases = sorted(x["path"] for x in tree if x["type"] == "directory" and re.fullmatch(r"release_\d{4}_\d{2}_\d{2}", x["path"]))
+    if not releases:
+        raise RuntimeError("no release folders in Anthropic/EconomicIndex")
+    rel = releases[-1]
+    if prev and prev.get("release") == rel and not FORCE:
+        return prev                                   # nothing new: no download
+    files = _get(f"{HF_API}/{rel}/data").json()
+    cands = [x["path"] for x in files if re.search(r"/aei_claude_ai_[\d-]+\.csv$", x["path"])]
+    if not cands:
+        raise RuntimeError(f"{rel}: no aei_claude_ai_<date>.csv (the release layout changed)")
+    path = cands[0]
+    cache = os.environ.get("AIM_PROD_CACHE")
+    local = Path(cache) / Path(path).name if cache else None
+    if local and local.exists():
+        lines = open(local, newline="", encoding="utf-8")
+    else:
+        r = _get(HF_FILE + path, timeout=900, stream=True)
+        if local:
+            with open(local, "wb") as f:
+                for chunk in r.iter_content(1 << 20):
+                    f.write(chunk)
+            lines = open(local, newline="", encoding="utf-8")
+        else:
+            r.encoding = "utf-8"
+            lines = r.iter_lines(decode_unicode=True)
+    keep = {}        # (month, geo) → {"overall": {...}, "occ": {name: pct}}
+    for row in csv.DictReader(lines):
+        geo = row["geo_id"]
+        if geo not in ("USA", "GLOBAL"):
+            continue
+        slot = keep.setdefault((row["date_start"], geo), {"overall": {}, "occ": {}})
+        if row["category_name"] == "overall" and row["metric_id"] in AEI_METRICS:
+            slot["overall"][AEI_METRICS[row["metric_id"]]] = float(row["value"])
+        elif (row["category_name"] == "soc_occupation" and row["hierarchy_level"] == "1"
+              and row["metric_id"] == "pct"):
+            slot["occ"][row["node_name"]] = float(row["value"])
+    months = sorted({m for m, _ in keep})
+    if not months:
+        raise RuntimeError(f"{rel}: no U.S. or global rows found")
+    m = months[-1]
+    us, gl = keep.get((m, "USA")), keep.get((m, "GLOBAL"))
+    need = {"work", "personal", "coursework", "automation", "augmentation"}
+    if not us or not gl or not need <= set(us["overall"]) or len(us["occ"]) < 15:
+        raise RuntimeError(f"{rel}: the U.S. cuts are incomplete")
+    occ = [{"group": k, "us": v, "global": gl["occ"].get(k)} for k, v in sorted(us["occ"].items(), key=lambda kv: -kv[1])]
+    return {"release": rel, "release_date": rel[8:].replace("_", "-"), "month": m, "months": months,
+            "page": AEI_HUB, "data_page": HF_PAGE, "file": path,
+            "us": us["overall"], "global": gl["overall"], "occupations": occ}
+
+
+# ── OpenAI Signals ──────────────────────────────────────────────────────────────────────────────
+OAI_ZIP = "https://cdn.openai.com/signals/data-download-csv.zip"
+OAI_PAGE = "https://openai.com/signals/data/"
+
+
+def build_openai() -> dict:
+    z = zipfile.ZipFile(io.BytesIO(_get(OAI_ZIP, headers=BROWSER, timeout=180).content))
+
+    def table(name):
+        hits = [n for n in z.namelist() if n.endswith("/" + name) or n == name]
+        if not hits:
+            raise RuntimeError(f"OpenAI Signals: {name} is no longer in the download")
+        return list(csv.DictReader(io.StringIO(z.read(hits[0]).decode("utf-8-sig"))))
+
+    us = {r["month"]: float(r["share_of_messages"]) * 100 for r in table("share_of_messages_by_work_related_country_month.csv")
+          if r["country"] == "US" and r["work_related"] == "1"}
+    world = {r["month"]: float(r["share_of_messages"]) * 100 for r in table("share_of_messages_by_work_related_month.csv")
+             if r["work_related"] == "1"}
+    if len(us) < 12:
+        raise RuntimeError("OpenAI Signals: U.S. work-related series came back short")
+    dates = sorted(set(us) | set(world))
+    data = [{"date": d, "us": round(us[d], 1) if d in us else None,
+             "world": round(world[d], 1) if d in world else None} for d in dates]
+    ch = _chart(
+        "aim-openai-work-share", "Share of ChatGPT Messages That Are Work-Related", "Percent of messages",
+        "OpenAI Signals (CC BY 4.0).", OAI_PAGE,
+        "Consumer ChatGPT plans only, adults, from a sample of one million messages a month classified by "
+        "software, with statistical noise added to protect privacy. Business and enterprise plans are "
+        "excluded, so the figures understate use at work.",
+        [{"col": "us", "label": "United States"}, {"col": "world", "label": "All countries"}], data, "monthly")
+    tq = [r for r in table("usa_share_of_messages_by_topic_quarter.csv") if r["country"] == "US"]
+    quarters = sorted({r["quarter"] for r in tq})
+    first, last = quarters[0], quarters[-1]
+    f = {r["topic"]: float(r["share_of_messages"]) * 100 for r in tq if r["quarter"] == first}
+    topics = [{"topic": r["topic"], "share": round(float(r["share_of_messages"]) * 100, 1),
+               "share_first": round(f[r["topic"]], 1) if r["topic"] in f else None}
+              for r in tq if r["quarter"] == last]
+    topics.sort(key=lambda t: -t["share"])
+    return {"asof": dates[-1], "page": OAI_PAGE, "chart": ch,
+            "topics": {"quarter": last, "first_quarter": first, "rows": topics}}
+
+
+# ── dated text (◇): quoted from the named page, as read on `checked` ────────────────────────────
+DATED = {
+    "checked": "2026-12-08",
+    "items": [
+        {"id": "rps-any", "value": "60.8%", "what": "of U.S. adults ages 18 to 64 used generative AI, at work or at home",
+         "who": "Real-Time Population Survey (Bick, Blandin, Deming and McKittrick), GenAI Adoption Tracker",
+         "date": "August 2026 survey", "url": "https://www.genaiadoptiontracker.com/"},
+        {"id": "rps-work", "value": "40.5%", "what": "of employed respondents used generative AI for work",
+         "who": "Real-Time Population Survey, GenAI Adoption Tracker",
+         "date": "August 2026 survey", "url": "https://www.genaiadoptiontracker.com/"},
+        {"id": "rps-hours", "value": "5.3%", "what": "of all work hours were spent using generative AI; the time saved was put at 2.1% of all work hours",
+         "who": "Real-Time Population Survey, GenAI Adoption Tracker",
+         "date": "August 2026 survey", "url": "https://www.genaiadoptiontracker.com/"},
+        {"id": "gallup-freq", "value": "32%", "what": "of U.S. employees used AI at work a few times a week or more; 16% used it daily and 53% at least a few times a year",
+         "who": "Gallup, “How AI Is Changing the Way Employees Spend Time at Work”",
+         "date": "survey of August 5–19, 2026; published November 16, 2026",
+         "url": "https://www.gallup.com/workplace/716585/ai-changing-employees-spend-time-work.aspx"},
+        {"id": "pew-chatbots", "value": "49%", "what": "of U.S. adults said they ever use AI chatbots such as ChatGPT, Gemini or Copilot; 51% said they never do",
+         "who": "Pew Research Center, “Why Don’t Some People Use Chatbots?”",
+         "date": "survey of February 17–23, 2026; published October 9, 2026",
+         "url": "https://www.pewresearch.org/short-reads/2026/10/09/why-dont-some-people-use-chatbots/"},
+    ],
+}
+
+
+def build() -> dict:
+    prev = {}
+    p = REPO / OUT
+    if p.exists():
+        try:
+            prev = json.loads(p.read_text(encoding="utf-8"))
+        except ValueError:
+            prev = {}
+    warnings, out = [], {}
+    parts = [("btos", build_btos), ("ramp", build_ramp),
+             ("anthropic", lambda: build_anthropic(prev.get("anthropic"))), ("openai", build_openai)]
+    for name, fn in parts:
+        try:
+            out[name] = fn()
+        except Exception as e:                      # carry the last published block forward, and say so
+            if name not in prev:
+                raise RuntimeError(f"{name}: {e} (and nothing published to carry forward)") from e
+            out[name] = prev[name]
+            warnings.append(f"{name}: not refreshed ({type(e).__name__}: {e}); showing the block published earlier")
+    out["dated"] = DATED
+    out["meta"] = {
+        "built": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "warnings": warnings,
+        "asof": {"btos": out["btos"]["asof"], "ramp": out["ramp"]["asof"],
+                 "anthropic": out["anthropic"]["month"], "openai": out["openai"]["asof"],
+                 "dated": DATED["checked"]},
+        "stamps": {"anthropic": out["anthropic"]["release"]},
+    }
+    return out
+
+
+def main(argv):
+    global FORCE
+    FORCE = "--force" in argv
+    obj = build()
+    prev_path = REPO / OUT
+    text = json.dumps(obj, ensure_ascii=False, indent=1) + "\n"
+    if prev_path.exists():                           # commit only on change: `built` alone is not a change
+        try:
+            old = json.loads(prev_path.read_text(encoding="utf-8"))
+            if {k: v for k, v in old.items() if k != "meta"} == {k: v for k, v in obj.items() if k != "meta"} \
+                    and old.get("meta", {}).get("warnings") == obj["meta"]["warnings"]:
+                print("prod: nothing new")
+                text = None
+        except ValueError:
+            pass
+    targets = [prev_path]
+    if "--site" in argv:
+        targets.append(Path(argv[argv.index("--site") + 1]) / OUT)
+    for t in targets:
+        if text is None and t.exists():
+            continue
+        t.parent.mkdir(parents=True, exist_ok=True)
+        t.write_text(text if text is not None else prev_path.read_text(encoding="utf-8"), encoding="utf-8")
+        print("wrote", t)
+    for w in obj["meta"]["warnings"]:
+        print("WARNING", w, file=sys.stderr)
+    return 1 if obj["meta"]["warnings"] else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
