@@ -68,6 +68,18 @@ RECORD_START = "1990-01-01"
 REF = "2022-11-01"                    # ChatGPT was released on November 30, 2022
 REF_LABEL = "November 2022"
 
+# when a change is ranked against the row's own past changes: the record must hold at least MIN_CHANGES
+# of them AND be long enough to hold MIN_APART stretches of that length end to end, without overlap
+# (a stretch runs from the first reading of the base to the latest reading). Changes one reading apart
+# overlap almost entirely, so 45 of them in an 11-year record are fewer than two separate episodes.
+MIN_CHANGES = 12
+MIN_APART = 3
+_WORDS = ["zero", "one", "two", "three", "four", "five", "six"]
+# printed after the page's sentence that those changes overlap one another (meta.bases[base].rule_short)
+_SHORT = (f"For that reason a change is ranked only when the row’s record holds at least {MIN_CHANGES} such changes and is "
+          f"long enough to hold {_WORDS[MIN_APART]} stretches of that length end to end, without overlap; otherwise the cell "
+          "reads “record too short to compare”.")
+
 BASES = ("2019", "2022")              # the page's switch: the 2019 average (default) | November 2022
 BASE_YEAR = "2019"
 
@@ -83,14 +95,14 @@ RULES = {
         rule_ref=("When the shading ranks the change instead, it is the share of all changes in the row’s "
                   "record measured the same way — from a year’s average to the reading as many months or "
                   "quarters after that year’s end as the latest reading is after the end of 2019 — that "
-                  "were at or below the change since 2019.")),
+                  "were at or below the change since 2019."), rule_short=_SHORT),
     "2022": dict(
         label=REF_LABEL, what="the month ChatGPT was released",
         rule=("Every row is read the same way: the latest published reading; its change since "
               "November 2022, the month ChatGPT was released (for a quarterly series, the fourth quarter "
               "of 2022; for the seven companies’ daily series, November 30, 2022; for a series that began later, since its first reading); " + _RECORD),
         rule_ref=("When the shading ranks the change instead, it is the share of all changes over the same "
-                  "length of time in the row’s record that were at or below the change since November 2022.")),
+                  "length of time in the row’s record that were at or below the change since November 2022."), rule_short=_SHORT),
 }
 
 BTOS_URL = "https://www.census.gov/hfp/btos/downloads/National.xlsx"
@@ -447,6 +459,28 @@ def row_seven() -> dict | None:
         return None
 
 
+def _grad_history(pts: list[tuple[str, float]]) -> str:
+    """One sentence on the recent-graduate gap's whole record, said only when the series bears it out:
+    the gap rose from its first reading to December 2019 and again from then to the latest reading, and
+    by more per year in the first stretch. (Its level is high in its record while its change since 2019
+    is low among its own past changes; both follow from this.) Returns "" when any part is not true."""
+    at = dict(pts)
+    d0, v0 = pts[0]
+    d1, v1 = pts[-1]
+    mid = f"{BASE_YEAR}-12-01"
+    if mid not in at or not d0 < mid < d1:
+        return ""
+    months = lambda a, b: (int(b[:4]) - int(a[:4])) * 12 + int(b[5:7]) - int(a[5:7])
+    up_a, up_b = at[mid] - v0, v1 - at[mid]
+    yrs_a, yrs_b = months(d0, mid) / 12, months(mid, d1) / 12
+    if not (up_a > 0 and up_b > 0 and up_a / yrs_a > up_b / yrs_b):
+        return ""
+    name = lambda d: f"{dt.date.fromisoformat(d):%B %Y}"
+    return (f"The gap has risen through its whole record, faster before {BASE_YEAR} than since: by {up_a:.1f} percentage points "
+            f"from {name(d0)} to December {BASE_YEAR} ({up_a / yrs_a:.2f} a year) and by {up_b:.1f} from then to {name(d1)} "
+            f"({up_b / yrs_b:.2f} a year).")
+
+
 def survey_rows() -> list[dict]:
     """Two survey measures from the Jobs part's jobs.json (`charts.recent_grad_gap`, `charts.share_losing`).
     The second carries its comparison group — the least exposed fifth of occupations — as `beside`, so
@@ -455,7 +489,7 @@ def survey_rows() -> list[dict]:
     j = _part_file("jobs.json")
     out = []
     spec = [("recent_grad_gap", "gap", None, "jobs-grad-gap", "Recent-graduate unemployment gap",
-             "Unemployment rate of recent college graduates minus the rate for all workers", "Percentage points, 12-month average", "pp", 1),
+             "Unemployment rate of recent college graduates minus the rate for all workers", "Percentage points, 12-month average", "pp", 2),   # two places: +1.02, +0.97 from +0.05 (at one, +1.0, +1.0, +0.1 do not add up)
             ("share_losing", "top", "bottom", "jobs-share-losing", "Exposed occupations losing jobs",
              "Share of heavily exposed occupations losing jobs, with the least exposed occupations beside it", "Percent of occupations", "%", 1)]
     for key, col, other, rid, label, what, units, unit, dec in spec:
@@ -467,6 +501,8 @@ def survey_rows() -> list[dict]:
             row = dict(id=rid, label=label, what=what, units=units, unit=unit, decimals=dec, freq="monthly",
                        avg12=True, tab="jobs", tab_label="Jobs", source=c["source"].replace("; Econvitals calculations.", "").rstrip("."),
                        source_url=c["sourceUrl"], note=c.get("note", ""), points=pts)
+            if key == "recent_grad_gap":
+                row["note"] = (row["note"] + " " + _grad_history(pts)).strip()
             if other:
                 opts = dict(col_points(c, other))
                 if pts[-1][0] not in opts:
@@ -552,6 +588,9 @@ def row_productivity() -> dict:
         units="Percent change from a year earlier", unit="%", decimals=1, freq="quarterly", tab="prod", tab_label="Productivity and use",
         source="Bureau of Labor Statistics, Productivity and Costs", source_url="https://www.bls.gov/productivity/",
         note=("Growth over four quarters." + (f" For comparison, productivity grew {pace:.1f} percent a year from the fourth quarter of 2007 to the fourth quarter of 2019." if pace is not None else "")), caveat_end="low",
+        # the same pace unrounded, from the index: the Productivity and use tab subtracts it from the growth
+        # since the benchmark (a pace already rounded to 1.5 made that difference +0.9 where it is +0.8)
+        extra=dict(pace_2007q4_2019q4=round(pace, 4)) if pace is not None else None,
         points=pts)
 
 
@@ -818,6 +857,8 @@ def _read(row: dict, pts: list[tuple[str, float]]) -> dict:
         out["date_fmt"] = row["date_fmt"]
     if row.get("avg12"):
         out["avg12"] = True                          # each reading is a 12-month average
+    if row.get("extra"):
+        out["extra"] = row["extra"]                  # a figure another tab reads from this row, unrounded
     out.update(
         latest=round(v_last, 4), date=d_last,
         record_start=rec[0][0], n=len(rec),
@@ -851,17 +892,22 @@ def _read(row: dict, pts: list[tuple[str, float]]) -> dict:
         # readings that end `span` periods before it (w = 1: a plain change over `span` periods)
         same = [vals[i] - sum(vals[at[p - span - j]] for j in range(w)) / w
                 for i, p in enumerate(idx) if all(p - span - j in at for j in range(w))] if span > 0 else []
+        # how many stretches of this length the record holds end to end: the stretch runs from the base's
+        # first reading to the latest one (span + w - 1 periods), the record from its first reading to its last
+        apart = (idx[-1] - idx[0]) // (span + w - 1) if span > 0 else 0
+        ranked = len(same) >= MIN_CHANGES and apart >= MIN_APART
         b = dict(
             kind=kind, since_first=kind == "first",
             ref_value=round(v0, 4), ref_from=fixed["ref_from"] if fixed else rec[lo][0],
             ref_to=fixed["ref_to"] if fixed else rec[hi][0], ref_n=fixed["ref_n"] if fixed else w,
             change=round(change, 4),
             span=span, span_unit=SPAN_UNIT[row["freq"]],
-            # null when the record holds fewer than 12 such changes (a percentile of a handful says nothing)
-            pct_change=round(share_at_or_below(same, change), 1) if len(same) >= 12 else None,
-            n_spans=len(same),
+            # null when the record holds fewer than MIN_CHANGES such changes, or is too short to hold
+            # MIN_APART of them that do not overlap (a percentile of a handful of episodes says nothing)
+            pct_change=round(share_at_or_below(same, change), 1) if ranked else None,
+            n_spans=len(same), n_apart=apart,
             # for “what moved”: the share of those changes that were no larger in size, up or down
-            rank=round(100 * sum(1 for x in same if abs(x) <= abs(change) + 1e-12) / len(same), 1) if len(same) >= 12 else None,
+            rank=round(100 * sum(1 for x in same if abs(x) <= abs(change) + 1e-12) / len(same), 1) if ranked else None,
             caveat=(_start_caveat(rec, v0, kind, rec[hi][0], row["caveat_end"]).strip()
                     if row.get("caveat_end") and kind != "first" else ""),
         )
@@ -936,7 +982,9 @@ def read_by_rule(row: dict) -> dict:
         change                                 the latest reading less the base
         pct_change, n_spans, span, span_unit   the share of the record's changes measured the same
                       way — from an average of `ref_n` readings to the reading `span` periods after
-                      the last of them — at or below `change`; null with fewer than 12 of them
+                      the last of them — at or below `change`; null with fewer than MIN_CHANGES of
+                      them, or when the record holds fewer than MIN_APART stretches of that length
+                      end to end (`n_apart`)
         rank          the share of those same changes no larger in size, up or down (“what moved”)
         caveat        a sentence when the base sits in the lowest tenth of the record (two rows)
         beside        the comparison group's base reading and change (one row)
@@ -1059,7 +1107,8 @@ def build() -> dict:
             built=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             as_of=max(r["date"] for r in rows),
             record_start=RECORD_START, base_default=BASES[0], base_year=BASE_YEAR, ref=REF, ref_label=REF_LABEL,
-            bases=RULES, warnings=warnings, checks=list(TREND_CHECK)),
+            bases=RULES, rank_min=dict(changes=MIN_CHANGES, apart=MIN_APART),
+            warnings=warnings, checks=list(TREND_CHECK)),
         rows=rows, charts=charts)
 
 
