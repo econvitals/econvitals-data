@@ -157,10 +157,19 @@ def yahoo_closes(sym: str) -> dict:
     return out
 
 
+_NASDAQ_FAILED: list = []      # set by the first failure: the rest of this run goes straight to the second source
+
+
 def closes(sym: str, cls: str, warnings: list) -> dict:
+    # Nasdaq's service can HANG on a data-center address rather than refuse it: three tries of 60
+    # seconds for each of eight tickers would be 25 minutes. After one failure it is not asked again.
     try:
+        if _NASDAQ_FAILED:
+            raise RuntimeError(_NASDAQ_FAILED[0])
         return nasdaq_closes(sym, cls)
     except Exception as e:                              # noqa: BLE001
+        if not _NASDAQ_FAILED:
+            _NASDAQ_FAILED.append(f"not asked again after failing for {sym}")
         out = yahoo_closes(sym)
         warnings.append(f"prices for {sym}: Nasdaq failed ({e}); the second source was used")
         return out

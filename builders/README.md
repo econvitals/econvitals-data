@@ -1,8 +1,8 @@
 # builders/ — the scheduled data builders for this repo
 
 These are the niche lab/tools fetchers relocated from `econvitals/site` (2026-08-10,
-chart-system rebuild Stage B — see `chartbook/REBUILD.md` §4), plus one new one
-(ai-monitor, which previously had no scheduled refresh anywhere). Each runs on a GitHub
+chart-system rebuild Stage B — see `chartbook/REBUILD.md` §4), plus the ai-monitor builder
+(rebuilt with its page on 2026-12-08; see its paragraph below). Each runs on a GitHub
 Actions cron (`.github/workflows/<slug>.yml`), writes its output into the mirrored
 `lab/<slug>/` or `tools/<slug>/` directory of THIS repo, and commits only on change.
 The pages that render this data live in `econvitals/site` — no page code is here.
@@ -16,13 +16,59 @@ housing-monitor describe how it worked.
 | central-bank-stance | tools/central-bank-stance/data.json | every 3 hours (:10) | FRED_API_KEY (fallback only: the Fed's target range is read off the Board's own page) |
 | fed-dot-plot | tools/fed-dot-plot/data.json | Wed/Thu/Sun 20:30 UTC | FRED_API_KEY (fallback only: the realized rate is read from the Board's own pages) |
 | trend-gaps-industries | tools/trend-gaps/industries.json | twice a day (13:50, 18:50 UTC); rebuilds only when BLS's files are new | none (BLS's flat files are public) |
-| ai-monitor | lab/ai-monitor/data.json | daily 23:00 UTC | FRED_API_KEY |
+| ai-monitor | lab/ai-monitor/markets.json, jobs.json, invest.json, prod.json, booms.json, overview.json | daily 23:00 UTC | BEA_API_KEY, EIA_API_KEY |
 | how-americans-are-doing | lab/how-americans-are-doing/data.json | monthly, 1st 12:00 UTC | FRED_API_KEY |
 | poverty-safety-net | lab/poverty-safety-net/data.json | monthly, 3rd 08:30 UTC | CENSUS_API_KEY |
 
-Repo secrets needed (Settings → Secrets → Actions): **FRED_API_KEY**, **CENSUS_API_KEY**.
+Repo secrets needed (Settings → Secrets → Actions): **FRED_API_KEY**, **CENSUS_API_KEY**, **BEA_API_KEY**, **EIA_API_KEY**.
 This is a PUBLIC repo — keys come only from those secrets (each script also falls back to
 `~/.config/macro-dashboard/.env` for local runs); never commit a key.
+
+**ai-monitor (rebuilt 2026-12-08)** is the data behind the AI Monitor’s tabs: one file per tab, one
+module per file in `builders/ai-monitor/parts/`, each exposing `OUT` (the file it writes) and
+`build()` (returns the object; raises when it has nothing to give). `builders/ai-monitor/build_all.py`
+is what the Action runs:
+
+| Part | Writes | Reads | Needs |
+|:---:|:---:|:---:|:---:|
+| `markets` | `markets.json` | SEC EDGAR company facts, Nasdaq’s historical quotes (Yahoo’s chart file only if Nasdaq fails), the Federal Reserve’s Z.1 files, Epoch AI, this repo’s `data/predictions-spotlight.json` | `requests` |
+| `workers` | `jobs.json` (only its `postings` block) | Indeed Hiring Lab’s AI tracker | nothing |
+| `invest` | `invest.json` | BLS CPI flat files, EIA retail electricity sales | `EIA_API_KEY` |
+| `prod` | `prod.json` | Census BTOS, Ramp AI Index, Anthropic Economic Index, OpenAI Signals | `requests` |
+| `booms` | `booms.json` | BEA’s NIPA flat file, BLS flat files, Robert Shiller’s workbook | `xlrd` |
+| `overview` | `overview.json` | Census BTOS, BEA (API), BLS flat files, this repo’s chart files and `tools/trend-gaps/industries.json`, and the `markets.json` and `jobs.json` the parts above just wrote | `BEA_API_KEY` |
+
+- **Order is fixed and `overview` is last**, because three of its rows are read from `markets.json`
+  and `jobs.json` (without them those rows are left out of the board).
+- **One part failing never stops the others.** `build_all.py` prints one line per part: `built`
+  (file rewritten), `unchanged` (ran, nothing moved, file not touched), `carried forward` (ran, but
+  a source failed and its last published figures stand in; the reason is written to the file’s
+  `meta.warnings`, which the page shows) or `FAILED` (the part produced nothing; its published file
+  is left exactly as it was). It exits 0 unless every part failed (1) or a file is not valid JSON
+  (2); `--strict` also exits 1 on any single FAILED. Failures and carried-forward sources appear as
+  annotations and a table on the Action run’s page. **This is a deliberate softening of the “a
+  failed fetch is a failed run” rule below**: with twenty-odd sources one of them is down often
+  enough that a red run would be noise, so the dated last-good store is the published file itself,
+  the per-section flag is `meta.warnings`, and the alarm is the fleet host’s watch on
+  `overview.json` going quiet.
+- **A file is rewritten only when its content changed apart from `meta.built`**, so a weekend
+  makes no commit. `markets.json` and `overview.json` move every trading day; the others move when
+  their publisher does.
+- **The Action stages only those six files.** `evidence.json`, `forecasts.json`, `voices.json` and
+  `trackers.json` are hand-checked content with no part, and `roundup.json` / `roundup/` belong to
+  a separate weekly job; nothing here may write them.
+- **`jobs.json` has two writers.** Its survey measures are built monthly on a Mac from Current
+  Population Survey microdata (site repo, `lab/ai-monitor/pipeline/build_jobs.py`) and committed
+  from there; the `workers` part only replaces the `postings` block and carries the rest through
+  unchanged. It warns in the file when the survey part is more than about 75 days behind.
+- **By hand:** `python builders/ai-monitor/build_all.py --only markets` (one part; repeatable),
+  `--check` (build everything, write nothing), `--site ../site` (also copy the six files into a
+  site checkout’s `lab/ai-monitor/`, the copies the page falls back to). A part can also be run on
+  its own (`python builders/ai-monitor/parts/markets.py`; each docstring lists its flags). Keys
+  come from the environment, or on a Mac from `~/.config/macro-dashboard/.env`.
+- Nothing here reads FRED or calls `api.bls.gov`. Retired on 2026-12-08 with the old page:
+  `fetch_data.py`, `manual_SOURCES.md`, and `lab/ai-monitor/data.json`, `manual.json`,
+  `inhouse.json` and `app.json`.
 
 **trend-gaps-industries (2026-12-06)** is the data behind the Industries tab of Economy vs. Trend:
 monthly jobs, not seasonally adjusted, in the 546 most detailed private industries of BLS's payroll
@@ -40,8 +86,8 @@ run fails until `exposure.csv` is rebuilt for the new list; the published file s
 **Builder inputs.** Editorial/config inputs that only the builder reads live next to the
 script in `builders/<slug>/` (`housing_config.yaml`, `cb_matrix_config.yaml`). Data inputs that were seeded into this repo’s
 mirrored directories are read from there, so there is exactly one copy:
-`lab/ai-monitor/manual.json` + `inhouse.json` (update recipe:
-`builders/ai-monitor/manual_SOURCES.md`) and `lab/how-americans-are-doing/curated.json`.
+`lab/how-americans-are-doing/curated.json`, and the survey part of `lab/ai-monitor/jobs.json`
+(built on a Mac; see the ai-monitor paragraph above).
 `lab/poverty-safety-net/geo.json` is committed and only rewritten if missing.
 
 **Push discipline (required for any writer of this repo).** Many writers push here — these
@@ -67,9 +113,8 @@ owes the same three things: a dated last-good store, a per-row source flag, and 
 a licensed series is replaced from a permitted source, not dropped. So far: the housing monitor
 reads FHFA’s purchase-only house price index straight from FHFA’s keyless master file
 (`https://www.fhfa.gov/hpi/download/monthly/hpi_master.csv`, public domain) in place of FRED’s
-Case-Shiller, and the AI monitor reads Indeed’s software-development postings index from Indeed
-Hiring Lab’s own GitHub release (`hiring-lab/job_postings_tracker`, CC BY 4.0) in place of FRED’s
-`IHLIDXUSTPSOFTDEVE` — the same index to two decimals.
+Case-Shiller, and the AI Monitor reads Indeed’s data from Indeed Hiring Lab’s own GitHub
+repositories (CC BY 4.0), never from FRED’s copy (`IHLIDXUSTPSOFTDEVE`).
 
 **Not here:** maclow (private sell-side content — its builder, Action and data stay in
 `econvitals/site`), and built-vs-trend (its data was copied once and never had a writer; retired 2026-12-01, now in
