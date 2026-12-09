@@ -73,7 +73,7 @@ _RECORD = ("and where the latest reading stands in the row’s own record — th
            "since January 1990, or since the series began, that were at or below it.")
 RULES = {
     "2019": dict(
-        label="the 2019 average",
+        label="the 2019 average", what="the average of calendar 2019",
         rule=("Every row is read the same way: the latest published reading; its change since 2019, "
               "measured from the average of the row’s readings in calendar 2019 (twelve months or four "
               "quarters; for a survey measure that is already a 12-month average, its reading for "
@@ -83,7 +83,7 @@ RULES = {
                   "quarters after that year’s end as the latest reading is after the end of 2019 — that "
                   "were at or below the change since 2019.")),
     "2022": dict(
-        label=REF_LABEL,
+        label=REF_LABEL, what="the month ChatGPT was released",
         rule=("Every row is read the same way: the latest published reading; its change since "
               "November 2022, the month ChatGPT was released (for a quarterly series, the fourth quarter "
               "of 2022; for a series that began later, since its first reading); " + _RECORD),
@@ -798,6 +798,8 @@ def _read(row: dict, pts: list[tuple[str, float]]) -> dict:
                                      "source", "source_url", "note")}
     if row.get("date_fmt"):
         out["date_fmt"] = row["date_fmt"]
+    if row.get("avg12"):
+        out["avg12"] = True                          # each reading is a 12-month average
     out.update(
         latest=round(v_last, 4), date=d_last,
         record_start=rec[0][0], n=len(rec),
@@ -829,6 +831,8 @@ def _read(row: dict, pts: list[tuple[str, float]]) -> dict:
             # null when the record holds fewer than 12 such changes (a percentile of a handful says nothing)
             pct_change=round(share_at_or_below(same, change), 1) if len(same) >= 12 else None,
             n_spans=len(same),
+            # for “what moved”: the share of those changes that were no larger in size, up or down
+            rank=round(100 * sum(1 for x in same if abs(x) <= abs(change) + 1e-12) / len(same), 1) if len(same) >= 12 else None,
             caveat=(_start_caveat(rec, v0, kind, rec[hi][0], row["caveat_end"]).strip()
                     if row.get("caveat_end") and kind != "first" else ""),
         )
@@ -904,6 +908,7 @@ def read_by_rule(row: dict) -> dict:
         pct_change, n_spans, span, span_unit   the share of the record's changes measured the same
                       way — from an average of `ref_n` readings to the reading `span` periods after
                       the last of them — at or below `change`; null with fewer than 12 of them
+        rank          the share of those same changes no larger in size, up or down (“what moved”)
         caveat        a sentence when the base sits in the lowest tenth of the record (two rows)
         beside        the comparison group's base reading and change (one row)
         over          for an index row only: the fields of INDEX_OVER with the index set to 100 at
