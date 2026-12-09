@@ -1,11 +1,11 @@
 {
  "meta": {
-  "generated_at": "2026-12-09T11:40:17+00:00",
+  "generated_at": "2026-12-09T23:30:17+00:00",
   "source": "Desk research received by the macro@ mailbox (named houses), read daily by macro-briefing reader.py; statements summarized from each bank's own release",
   "call_window_days": 45,
   "quote_window_days": 21,
   "reader_updated": "2026-12-09",
-  "banks_with_calls": 12,
+  "banks_with_calls": 11,
   "banks_with_statement": 12,
   "banks_with_core": 12,
   "core_note": "Real policy rate = (1 + nominal policy rate) / (1 + core inflation over the last 12 months) - 1, each country’s core CPI measure from its statistics office, read agency-direct (the U.S.: BLS’s CPI ex food and energy, not PCE); India uses headline CPI, which has no official core.",
@@ -15,16 +15,46 @@
   "US": {
    "code": "US",
    "name": "Federal Reserve",
-   "window_from": "2026-10-28",
-   "latest_decision": "2026-10-28",
+   "window_from": "2026-12-09",
+   "latest_decision": "2026-12-09",
    "lean": {
-    "hold": 3,
-    "hike": 23,
+    "hold": 1,
+    "hike": 4,
     "cut": 0
    },
-   "n_desks": 26,
+   "n_desks": 5,
    "consensus": "Hike",
    "calls": [
+    {
+     "institution": "PNC Economics",
+     "person": "Faucher",
+     "call": "hold",
+     "size_bp": 0,
+     "meeting": "2027-01-27",
+     "path": "hike Mar 17, then hold 4.25-4.50% through 2027",
+     "note": "Risks skewed to upside",
+     "as_of": "2026-12-09"
+    },
+    {
+     "institution": "Pantheon Macroeconomics",
+     "person": null,
+     "call": "hike",
+     "size_bp": 25,
+     "meeting": "2027-01-27",
+     "path": "March pause on weak payrolls; funds rate 4.375%",
+     "note": null,
+     "as_of": "2026-12-09"
+    },
+    {
+     "institution": "Citi Research",
+     "person": null,
+     "call": "hike",
+     "size_bp": null,
+     "meeting": "2027-01",
+     "path": "50bp of net cuts later in 2027",
+     "note": null,
+     "as_of": "2026-12-09"
+    },
     {
      "institution": "Citi",
      "person": null,
@@ -44,246 +74,6 @@
      "path": "two more hikes (50bp) in 2027",
      "note": null,
      "as_of": "2026-12-09"
-    },
-    {
-     "institution": "Pantheon Macroeconomics",
-     "person": null,
-     "call": "hike",
-     "size_bp": null,
-     "meeting": "2026-12-09",
-     "path": "Another hike in January despite softer November CPI",
-     "note": null,
-     "as_of": "2026-12-08"
-    },
-    {
-     "institution": "Moody's Analytics",
-     "person": null,
-     "call": "hike",
-     "size_bp": 25,
-     "meeting": "2026-12-09",
-     "path": "December hike is the last of the cycle; policy rate unchanged in 2027",
-     "note": null,
-     "as_of": "2026-12-08"
-    },
-    {
-     "institution": "J.P. Morgan",
-     "person": null,
-     "call": "hike",
-     "size_bp": 25,
-     "meeting": "2026-12-09",
-     "path": "2 additional hikes through 2027",
-     "note": null,
-     "as_of": "2026-12-08"
-    },
-    {
-     "institution": "Front Harbor",
-     "person": "MacDonell",
-     "call": "hike",
-     "size_bp": 25,
-     "meeting": "2026-12-09",
-     "path": "more hikes signaled; median dot +25bp cumulative end-2026 to end-2027",
-     "note": "describes consensus view, which he now shares",
-     "as_of": "2026-12-08"
-    },
-    {
-     "institution": "FT (Chris Giles)",
-     "person": null,
-     "call": "hike",
-     "size_bp": 25,
-     "meeting": "2026-12-09",
-     "path": "guide that this is not yet the end of the tightening cycle",
-     "note": "Rates would reach 4-4.25%",
-     "as_of": "2026-12-08"
-    },
-    {
-     "institution": "PNC Economics",
-     "person": "Brian LeBlanc",
-     "call": "hike",
-     "size_bp": 25,
-     "meeting": "2026-12-09",
-     "path": "signal two additional hikes in the dot plot",
-     "note": "",
-     "as_of": "2026-12-07"
-    },
-    {
-     "institution": "Goldman Sachs",
-     "person": null,
-     "call": "hike",
-     "size_bp": 25,
-     "meeting": "2026-12-09",
-     "path": "Hike in March 2027 to 4.375% (final); every-other-meeting pace; cuts begin November 2027",
-     "note": null,
-     "as_of": "2026-12-07"
-    },
-    {
-     "institution": "Evercore ISI",
-     "person": null,
-     "call": "hike",
-     "size_bp": 25,
-     "meeting": "2026-12-09",
-     "path": "another hike likely in Q1; forecast narrowly Dec and Mar, Jan a close call",
-     "note": null,
-     "as_of": "2026-12-07"
-    },
-    {
-     "institution": "Robin Brooks",
-     "person": "Robin Brooks",
-     "call": "hike",
-     "size_bp": 25,
-     "meeting": null,
-     "path": "median dot to show one more hike in 2027",
-     "note": "Hawkish statement and press conference expected",
-     "as_of": "2026-12-06"
-    },
-    {
-     "institution": "Piper Sandler",
-     "person": null,
-     "call": "hike",
-     "size_bp": 25,
-     "meeting": "2026-12-09",
-     "path": "Further hikes in January and April, then hold at 4.50-4.75% through 2027",
-     "note": null,
-     "as_of": "2026-12-04"
-    },
-    {
-     "institution": "Morgan Stanley",
-     "person": null,
-     "call": "hike",
-     "size_bp": 25,
-     "meeting": null,
-     "path": "one more hike in March; January possible if inflation or labor strong",
-     "note": null,
-     "as_of": "2026-12-04"
-    },
-    {
-     "institution": "Citi Research",
-     "person": null,
-     "call": "hike",
-     "size_bp": 25,
-     "meeting": "2026-12-09",
-     "path": "another 25bp hike in January; cuts later in 2027",
-     "note": null,
-     "as_of": "2026-12-04"
-    },
-    {
-     "institution": "Underlying Inflation Analytics",
-     "person": null,
-     "call": "hike",
-     "size_bp": 25,
-     "meeting": "2026-12",
-     "path": "One or two further hikes in 2027, peak around 4.5%, cuts from 2028; January hike a coin toss",
-     "note": "Underlying inflation near 3% with no sign of renewed disinflation",
-     "as_of": "2026-12-02"
-    },
-    {
-     "institution": "Apollo",
-     "person": "Torsten Slok",
-     "call": "hold",
-     "size_bp": 0,
-     "meeting": null,
-     "path": "Wait until the January FOMC meeting to reassess with incoming data",
-     "note": "Forward-looking data (slowing AI capex, lower inflation expectations) no longer support a hike",
-     "as_of": "2026-12-01"
-    },
-    {
-     "institution": "Rokos Capital",
-     "person": null,
-     "call": "hike",
-     "size_bp": null,
-     "meeting": "2026-12",
-     "path": "Market priced for roughly three more hikes",
-     "note": null,
-     "as_of": "2026-11-30"
-    },
-    {
-     "institution": "Montpellier Macro",
-     "person": null,
-     "call": "hike",
-     "size_bp": null,
-     "meeting": "2026-12",
-     "path": "January hike expectations to rise on a stronger payroll print",
-     "note": null,
-     "as_of": "2026-11-29"
-    },
-    {
-     "institution": "Frontharbor",
-     "person": "MacDonell",
-     "call": "hike",
-     "size_bp": 25,
-     "meeting": "2026-12",
-     "path": "strongly imply more to come",
-     "note": "locking in tightening delivered to date; 50 not on the table",
-     "as_of": "2026-11-29"
-    },
-    {
-     "institution": "The Lindsey Group",
-     "person": null,
-     "call": "hike",
-     "size_bp": 25,
-     "meeting": "2026-12-09",
-     "path": "further hikes warranted",
-     "note": null,
-     "as_of": "2026-11-23"
-    },
-    {
-     "institution": "St. Louis Fed (Musalem view, not a desk)",
-     "person": "Musalem",
-     "call": "hike",
-     "size_bp": null,
-     "meeting": null,
-     "path": "several rate increases before spring 2027",
-     "note": "Policy not yet restraining inflation",
-     "as_of": "2026-11-19"
-    },
-    {
-     "institution": "St. Louis Fed",
-     "person": "Musalem",
-     "call": "hike",
-     "size_bp": null,
-     "meeting": null,
-     "path": "several rate increases before spring 2027",
-     "note": "Inflation too high; real policy rate needs to reach 2%-2.5%",
-     "as_of": "2026-11-17"
-    },
-    {
-     "institution": "Jared Bernstein",
-     "person": "Jared Bernstein",
-     "call": "hike",
-     "size_bp": 25,
-     "meeting": "2026-12-09",
-     "path": null,
-     "note": "Inflation firming; expects quarter-point",
-     "as_of": "2026-11-15"
-    },
-    {
-     "institution": "Berenberg",
-     "person": null,
-     "call": "hike",
-     "size_bp": 25,
-     "meeting": "2026-12-09",
-     "path": "One more hike only; risk of further hikes in 2027",
-     "note": null,
-     "as_of": "2026-11-10"
-    },
-    {
-     "institution": "Markets Policy Partners",
-     "person": null,
-     "call": "hold",
-     "size_bp": 0,
-     "meeting": null,
-     "path": "Prolonged pause, relying on restrictive financial conditions rather than a sustained tightening cycle",
-     "note": null,
-     "as_of": "2026-11-08"
-    },
-    {
-     "institution": "Federal Reserve",
-     "person": null,
-     "call": "hold",
-     "size_bp": 0,
-     "meeting": "2026-10-28",
-     "path": null,
-     "note": "FOMC left target range at 3.75-4.00%; two dissents (Cook, Hammack) preferred a 25bp hike",
-     "as_of": "2026-10-28"
     }
    ],
    "market_quotes": [
@@ -294,25 +84,17 @@
      "p_hike": null,
      "p_cut": null,
      "as_of": "2026-12-09"
-    },
-    {
-     "institution": "Robin Brooks",
-     "quote": "Federal funds futures price three 25 basis point hikes through end-2027 - including the one tomorrow",
-     "meeting": "2026-12-09",
-     "p_hike": null,
-     "p_cut": null,
-     "as_of": "2026-12-08"
     }
    ],
    "statement": {
-    "announced": "2026-10-28",
+    "announced": "2026-12-09",
     "title": "Federal Reserve issues FOMC statement",
-    "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
-    "summary": "The Fed held the federal funds rate at 3.75%-4% by a 10-2 vote. It said inflation remains elevated, more information will guide the appropriate stance, and the Committee will deliver price stability. Two members wanted a quarter-point hike.",
-    "quote": "The accumulation of more information will help the Committee determine the policy stance appropriate to ensure a timely return of inflation to the Committee's 2 percent goal.",
-    "vote": "10-2; Lisa D. Cook and Beth M. Hammack preferred to raise the target range by 1/4 percentage point",
+    "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+    "summary": "The FOMC unanimously raised the federal funds target range by 25 basis points to 4 to 4-1/4 percent, citing elevated inflation and strong growth, and said it will deliver price stability. No explicit guidance on the next move.",
+    "quote": "Today's policy action will help support a timely return of inflation to the Committee's 2 percent goal.",
+    "vote": "12-0",
     "tilt": "hawkish",
-    "summarized_at": "2026-11-02T14:19:02+00:00",
+    "summarized_at": "2026-12-09T23:30:17+00:00",
     "model": "claude-sonnet-5-5"
    },
    "core_inflation": {
@@ -321,7 +103,7 @@
     "measure": "CPI excluding food and energy (BLS); October 2025 base (never collected: the shutdown) = the Sep/Nov 2025 geometric average",
     "source": "bls:CUSR0000SA0L1E|yoy",
     "is_core": true,
-    "fetched_at": "2026-12-09T11:40:05+00:00",
+    "fetched_at": "2026-12-09T23:30:05+00:00",
     "stale": false,
     "error": null
    }
@@ -340,6 +122,36 @@
    "consensus": "Hike",
    "calls": [
     {
+     "institution": "Underlying Inflation Analytics",
+     "person": null,
+     "call": "hike",
+     "size_bp": 25,
+     "meeting": "2026-12-17",
+     "path": "could be the final hike, consistent with Taylor rules",
+     "note": "policy rate slightly below Taylor rule levels",
+     "as_of": "2026-12-09"
+    },
+    {
+     "institution": "J.P. Morgan",
+     "person": null,
+     "call": "hike",
+     "size_bp": 25,
+     "meeting": "2026-12-17",
+     "path": "staff forecasts to make case for additional tightening; almost five hikes factored into projections",
+     "note": null,
+     "as_of": "2026-12-09"
+    },
+    {
+     "institution": "Goldman Sachs",
+     "person": null,
+     "call": "hike",
+     "size_bp": 25,
+     "meeting": "2026-12-17",
+     "path": "next week's hike (to 2.75%) is the last of the cycle; model suggests March hike risk",
+     "note": null,
+     "as_of": "2026-12-09"
+    },
+    {
      "institution": "Citi",
      "person": null,
      "call": "hike",
@@ -350,16 +162,6 @@
      "as_of": "2026-12-08"
     },
     {
-     "institution": "J.P. Morgan",
-     "person": null,
-     "call": "hike",
-     "size_bp": 25,
-     "meeting": null,
-     "path": "3.00 by 1Q27",
-     "note": null,
-     "as_of": "2026-12-07"
-    },
-    {
      "institution": "Citi Latam Economics",
      "person": null,
      "call": "hold",
@@ -368,26 +170,6 @@
      "path": null,
      "note": null,
      "as_of": "2026-12-07"
-    },
-    {
-     "institution": "Goldman Sachs",
-     "person": null,
-     "call": "hike",
-     "size_bp": 25,
-     "meeting": "2026-12",
-     "path": "peak 2.75%, then normalize toward 2.25% terminal in 4Q27",
-     "note": null,
-     "as_of": "2026-12-02"
-    },
-    {
-     "institution": "Underlying Inflation Analytics",
-     "person": null,
-     "call": "hike",
-     "size_bp": null,
-     "meeting": "2026-12",
-     "path": "Probability of a final hike in Q1 2027 now below 50%",
-     "note": "Soft core outlook makes policymakers hesitant to tighten again in Q1 2027; no broadening of inflation.",
-     "as_of": "2026-12-01"
     },
     {
      "institution": "Lorenzo Codogno (LC-MA)",
@@ -478,7 +260,7 @@
     "measure": "HICP excluding energy, food, alcohol and tobacco (Eurostat)",
     "source": "CORE_CPI/EA",
     "is_core": true,
-    "fetched_at": "2026-12-09T11:40:05+00:00",
+    "fetched_at": "2026-12-09T23:30:05+00:00",
     "stale": false,
     "error": null
    }
@@ -605,7 +387,7 @@
     "measure": "CPI excluding energy, food, alcohol and tobacco (ONS)",
     "source": "CORE_CPI/GBR",
     "is_core": true,
-    "fetched_at": "2026-12-09T11:40:05+00:00",
+    "fetched_at": "2026-12-09T23:30:05+00:00",
     "stale": false,
     "error": null
    }
@@ -613,117 +395,26 @@
   "CA": {
    "code": "CA",
    "name": "Bank of Canada",
-   "window_from": "2026-10-28",
-   "latest_decision": "2026-10-28",
+   "window_from": "2026-12-09",
+   "latest_decision": "2026-12-09",
    "lean": {
-    "hold": 3,
-    "hike": 6,
+    "hold": 0,
+    "hike": 0,
     "cut": 0
    },
-   "n_desks": 9,
-   "consensus": "Hike",
-   "calls": [
-    {
-     "institution": "Citi Research",
-     "person": null,
-     "call": "hold",
-     "size_bp": null,
-     "meeting": null,
-     "path": null,
-     "note": null,
-     "as_of": "2026-12-07"
-    },
-    {
-     "institution": "Goldman Sachs",
-     "person": null,
-     "call": "hike",
-     "size_bp": 25,
-     "meeting": null,
-     "path": null,
-     "note": null,
-     "as_of": "2026-12-06"
-    },
-    {
-     "institution": "Moody's Analytics",
-     "person": null,
-     "call": "hike",
-     "size_bp": null,
-     "meeting": "2026-12-09",
-     "path": null,
-     "note": null,
-     "as_of": "2026-12-04"
-    },
-    {
-     "institution": "J.P. Morgan",
-     "person": null,
-     "call": "hike",
-     "size_bp": 25,
-     "meeting": null,
-     "path": null,
-     "note": null,
-     "as_of": "2026-12-04"
-    },
-    {
-     "institution": "Citi",
-     "person": null,
-     "call": "hold",
-     "size_bp": null,
-     "meeting": null,
-     "path": "officials ultimately leave rates unchanged",
-     "note": null,
-     "as_of": "2026-12-04"
-    },
-    {
-     "institution": "Bank of America",
-     "person": null,
-     "call": "hike",
-     "size_bp": null,
-     "meeting": null,
-     "path": "front-end selloff flattening curve",
-     "note": null,
-     "as_of": "2026-12-04"
-    },
-    {
-     "institution": "Rokos Capital",
-     "person": null,
-     "call": "hike",
-     "size_bp": null,
-     "meeting": "2026-12",
-     "path": "Lift to midpoint of neutral range, 2.75%",
-     "note": null,
-     "as_of": "2026-11-30"
-    },
-    {
-     "institution": "Markets Policy Partners",
-     "person": null,
-     "call": "hold",
-     "size_bp": null,
-     "meeting": "2026-12-09",
-     "path": null,
-     "note": null,
-     "as_of": "2026-11-16"
-    },
-    {
-     "institution": "ING Economics",
-     "person": null,
-     "call": "hike",
-     "size_bp": 25,
-     "meeting": "2026-10-28",
-     "path": "likely to hike again after today's move",
-     "note": "framed by BoC as risk management against rising headline inflation",
-     "as_of": "2026-10-28"
-    }
-   ],
+   "n_desks": 0,
+   "consensus": null,
+   "calls": [],
    "market_quotes": [],
    "statement": {
-    "announced": "2026-10-28",
-    "title": "Bank of Canada raises the policy rate by 25 basis points to 2½%",
-    "url": "https://www.bankofcanada.ca/2026/10/fad-press-release-2026-10-28/",
-    "summary": "The Bank of Canada raised its overnight rate target 25 basis points to 2.5% because inflation is higher and more persistent, driven by energy prices. It said further increases may be needed but will proceed carefully given uncertainty.",
-    "quote": "There could be a need to increase the policy rate further, but given uncertainties, Governing Council agreed to proceed carefully.",
+    "announced": "2026-12-09",
+    "title": "Bank of Canada raises the policy rate by 25 basis points to 2¾%",
+    "url": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/",
+    "summary": "The Bank of Canada raised its overnight rate target 25 basis points to 2.75%, removing prior stimulus given resilient growth and high inflation. Future rate moves will depend on incoming data, the outlook for growth and inflation, and risk assessments.",
+    "quote": "The future path of the policy rate will be guided by the implications of incoming economic data for the outlook for growth and inflation and our assessment of the risks.",
     "vote": null,
-    "tilt": "hawkish",
-    "summarized_at": "2026-11-02T14:18:49+00:00",
+    "tilt": "neutral",
+    "summarized_at": "2026-12-09T23:30:15+00:00",
     "model": "claude-sonnet-5-5"
    },
    "core_inflation": {
@@ -732,7 +423,7 @@
     "measure": "CPI excluding food and energy (Statistics Canada)",
     "source": "CORE_CPI/CAN",
     "is_core": true,
-    "fetched_at": "2026-12-09T11:40:05+00:00",
+    "fetched_at": "2026-12-09T23:30:05+00:00",
     "stale": false,
     "error": null
    }
@@ -799,7 +490,7 @@
     "measure": "Trimmed mean CPI, monthly (ABS; the RBA's measure)",
     "source": "CORE_CPI/AUS",
     "is_core": true,
-    "fetched_at": "2026-12-09T11:40:05+00:00",
+    "fetched_at": "2026-12-09T23:30:05+00:00",
     "stale": false,
     "error": null
    }
@@ -846,7 +537,7 @@
     "measure": "Core inflation 1: CPI ex fresh and seasonal products, energy and fuel (FSO)",
     "source": "CORE_CPI/CHE",
     "is_core": true,
-    "fetched_at": "2026-12-09T11:40:05+00:00",
+    "fetched_at": "2026-12-09T23:30:05+00:00",
     "stale": false,
     "error": null
    }
@@ -923,7 +614,7 @@
     "measure": "CPIF excluding energy (Statistics Sweden; the Riksbank's measure)",
     "source": "CORE_CPI/SWE",
     "is_core": true,
-    "fetched_at": "2026-12-09T11:40:05+00:00",
+    "fetched_at": "2026-12-09T23:30:05+00:00",
     "stale": false,
     "error": null
    }
@@ -1000,7 +691,7 @@
     "measure": "CPI-ATE: ex energy, adjusted for taxes (Statistics Norway; Norges Bank's measure)",
     "source": "CORE_CPI/NOR",
     "is_core": true,
-    "fetched_at": "2026-12-09T11:40:05+00:00",
+    "fetched_at": "2026-12-09T23:30:05+00:00",
     "stale": false,
     "error": null
    }
@@ -1048,7 +739,7 @@
     "measure": "CPI ex food, household energy and vehicle fuels, quarterly (Stats NZ)",
     "source": "CORE_CPI/NZL",
     "is_core": true,
-    "fetched_at": "2026-12-09T11:40:05+00:00",
+    "fetched_at": "2026-12-09T23:30:05+00:00",
     "stale": false,
     "error": null
    }
@@ -1059,13 +750,23 @@
    "window_from": "2026-10-30",
    "latest_decision": "2026-10-30",
    "lean": {
-    "hold": 0,
+    "hold": 1,
     "hike": 5,
     "cut": 0
    },
-   "n_desks": 5,
+   "n_desks": 6,
    "consensus": "Hike",
    "calls": [
+    {
+     "institution": "Apollo",
+     "person": "Slok",
+     "call": "hold",
+     "size_bp": null,
+     "meeting": null,
+     "path": null,
+     "note": "placeholder",
+     "as_of": "2026-12-09"
+    },
     {
      "institution": "Citi",
      "person": null,
@@ -1135,7 +836,7 @@
     "measure": "CPI excluding fresh food (Statistics Bureau; the BoJ's 'core')",
     "source": "CORE_CPI/JPN",
     "is_core": true,
-    "fetched_at": "2026-12-09T11:40:05+00:00",
+    "fetched_at": "2026-12-09T23:30:05+00:00",
     "stale": false,
     "error": null
    }
@@ -1202,7 +903,7 @@
     "measure": "CPI excluding food and energy (National Bureau of Statistics)",
     "source": "CORE_CPI/CHN",
     "is_core": true,
-    "fetched_at": "2026-12-09T11:40:05+00:00",
+    "fetched_at": "2026-12-09T23:30:05+00:00",
     "stale": false,
     "error": null
    }
@@ -1259,7 +960,7 @@
     "measure": "HEADLINE CPI — India publishes no official core measure (MoSPI)",
     "source": "CPI/IND",
     "is_core": false,
-    "fetched_at": "2026-12-09T11:40:05+00:00",
+    "fetched_at": "2026-12-09T23:30:05+00:00",
     "stale": false,
     "error": null
    }
