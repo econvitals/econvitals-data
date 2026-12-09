@@ -145,7 +145,9 @@ def nasdaq_closes(sym: str, cls: str = "stocks", start: str = "2022-06-01") -> d
 def yahoo_closes(sym: str) -> dict:
     """The failure-only second rung: Yahoo's chart file (closes adjusted for splits, not dividends)."""
     url = f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=5y&interval=1d"
-    r = json.loads(http_get(url, headers={"User-Agent": BROWSER_UA}))["chart"]["result"][0]
+    # Yahoo answers HTTP 429 to the long browser User-Agent Nasdaq needs (seen 2026-12-08, from a Mac);
+    # it accepts the plain Econvitals one http_get sends by default.
+    r = json.loads(http_get(url))["chart"]["result"][0]
     out = {}
     for t, c in zip(r["timestamp"], r["indicators"]["quote"][0]["close"]):
         if c is not None:
