@@ -9,7 +9,7 @@ api.bls.gov.
     Measure                         Publisher's file
     invest, hardware, imports       BEA NIPA flat file      https://apps.bea.gov/national/Release/TXT/NipaDataQ.txt
     stocks                          Robert Shiller          https://shillerdata.com/  (ie_data.xls; needs `xlrd`)
-    jobs                            BLS payroll survey      https://download.bls.gov/pub/time.series/ce/ce.data.01a.CurrentSeasAE
+    jobs, jobs91                    BLS payroll survey      https://download.bls.gov/pub/time.series/ce/ce.data.01a.CurrentSeasAE
     productivity                    BLS productivity        https://download.bls.gov/pub/time.series/pr/pr.data.1.AllData
 
 Episodes (start, end) follow Jason Furman's Occasional Post “What Pushes Back If AI Busts”
@@ -98,6 +98,10 @@ JOBS = {
     "housing": ["CES2023610001", "CES2023800101"],
     "shale": ["CES1021100001", "CES1021300001"],
 }
+# The AI boom's own list is wider than the 1990s boom's (it adds nonresidential building, nonresidential
+# specialty trades and electrical equipment), so the two are not the same thing side by side. JOBS_SAME
+# puts the AI boom and both datings of the 1990s boom on ONE list, the 1990s boom's.
+JOBS_SAME = {e: JOBS["tech91"] for e in ("ai", "tech91", "tech95")}
 PROD = "PRS85006093"                                    # nonfarm business labor productivity, index
 
 
@@ -352,16 +356,28 @@ def build_measures() -> tuple[list[dict], list[str], list[dict]]:
         C = load_ce()
         sources.append({"name": "Bureau of Labor Statistics, Current Employment Statistics",
                         "url": "https://www.bls.gov/ces/", "file": BLS_CE, "through": max(C[PAYROLLS])})
-        return [pack("jobs", {e: jobs_share(C, ids) for e, ids in JOBS.items()}, "share", 2, "max",
+        same = pack("jobs91", {e: jobs_share(C, ids) for e, ids in JOBS_SAME.items()}, "share", 2, "max",
+                    "Jobs in the 1990s Boom’s Industries",
+                    {"level": "Percent of all payroll jobs", "change": "Percentage points of payroll jobs, change since the boom began"},
+                    "Bureau of Labor Statistics; Econvitals calculations.", "https://www.bls.gov/ces/",
+                    "Seasonally adjusted payroll jobs, quarterly averages, as a share of all nonfarm payroll jobs. One list "
+                    "of industries for every boom shown, the 1990s technology boom’s: telecommunications; computer and "
+                    "electronic product manufacturing; computer systems design; data processing and hosting; web search "
+                    "and other information services; and heavy and civil engineering construction. The measure before "
+                    "this one gives the AI boom its own, wider list.",
+                    "Jobs in the 1990s boom’s industries")
+        return [same,
+                pack("jobs", {e: jobs_share(C, ids) for e, ids in JOBS.items()}, "share", 2, "max",
                      "Jobs in Each Boom’s Own Industries",
                      {"level": "Percent of all payroll jobs", "change": "Percentage points of payroll jobs, change since the boom began"},
                      "Bureau of Labor Statistics; Econvitals calculations.", "https://www.bls.gov/ces/",
                      "Seasonally adjusted payroll jobs, quarterly averages, as a share of all nonfarm payroll jobs. "
-                     "Technology and AI booms: telecommunications; computer and electronic product manufacturing; "
+                     "Each boom has its own list of industries, and the lists differ. Technology and AI booms: telecommunications; computer and electronic product manufacturing; "
                      "computer systems design; data processing and hosting; web search and other information services; "
                      "and heavy and civil engineering construction. The AI boom adds nonresidential building and "
                      "specialty trade contractors and electrical equipment manufacturing, an upper bound because those "
-                     "also build factories and other buildings. Housing boom: residential building and residential "
+                     "also build factories and other buildings, so the AI boom’s line is not on the same list as the "
+                     "1990s boom’s; the next measure puts both on the 1990s list. Housing boom: residential building and residential "
                      "specialty trade contractors, measured from the first quarter of 2001, when the contractor series "
                      "begins. Shale boom: oil and gas extraction and support activities for mining. "
                      "Jason Furman’s Occasional Post “What Pushes Back If AI Busts” reports the change in the same "
@@ -382,12 +398,12 @@ def build_measures() -> tuple[list[dict], list[str], list[dict]]:
 
     attempt(["invest", "hardware", "imports"], from_bea)
     attempt(["stocks"], from_shiller)
-    attempt(["jobs"], from_ce)
+    attempt(["jobs", "jobs91"], from_ce)
     attempt(["prod"], from_pr)
     return measures, failed, sources
 
 
-ORDER = ["invest", "hardware", "stocks", "jobs", "prod", "imports"]
+ORDER = ["invest", "hardware", "stocks", "jobs", "jobs91", "prod", "imports"]
 
 
 def build() -> dict:
