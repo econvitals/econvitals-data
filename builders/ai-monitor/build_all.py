@@ -38,6 +38,8 @@ What it promises
     python builders/ai-monitor/build_all.py --check          # build everything, write nothing
     python builders/ai-monitor/build_all.py --site ../site   # also copy the six files into a site
                                                              # checkout's lab/ai-monitor/ (its fallback copies)
+    python builders/ai-monitor/build_all.py --only prod --site ../site   # with --only, copies ONLY that
+                                                             # part's file (the others are left alone)
 
 Keys come from the environment (repository secrets in the Action); for a run on a Mac the parts
 that need one also read ~/.config/macro-dashboard/.env themselves. No key is ever printed.
@@ -185,9 +187,12 @@ def run_part(part: dict, write: bool) -> dict:
     return res
 
 
-def all_outputs() -> list[Path]:
+def all_outputs(names=None) -> list[Path]:
+    """The files the parts write; with `names`, only those parts' files."""
     outs = []
     for p in PARTS:
+        if names is not None and p["name"] not in names:
+            continue
         try:
             src = (PARTS_DIR / f"{p['name']}.py").read_text(encoding="utf-8")
             m = re.search(r'^OUT\s*=\s*"([^"]+)"', src, re.M)
@@ -211,8 +216,10 @@ def invalid_files() -> list[str]:
     return bad
 
 
-def copy_to_site(site: Path) -> None:
-    for f in all_outputs():
+def copy_to_site(site: Path, names) -> None:
+    """Copy the files of the parts this run was asked for (all six without --only) — never another
+    part's file, which someone else may be working on in that site checkout."""
+    for f in all_outputs(names):
         if not f.exists():
             continue
         dest = site / f.relative_to(REPO)
@@ -230,7 +237,7 @@ def main(argv=None) -> int:
                     help=f"run only this part (repeatable): {', '.join(NAMES)}")
     ap.add_argument("--check", action="store_true", help="build, report, write nothing")
     ap.add_argument("--strict", action="store_true", help="exit 1 when any part FAILED")
-    ap.add_argument("--site", type=Path, help="also copy the six files into this site checkout")
+    ap.add_argument("--site", type=Path, help="also copy the files of the parts run (all six without --only) into this site checkout")
     a = ap.parse_args(argv)
 
     todo = [p for p in PARTS if not a.only or p["name"] in a.only]
@@ -268,7 +275,7 @@ def main(argv=None) -> int:
     for b in bad:
         print(f"NOT VALID JSON: {b}", file=sys.stderr)
     if a.site and not a.check and not bad:
-        copy_to_site(a.site)
+        copy_to_site(a.site, [p["name"] for p in todo])
     if bad:
         return 2
     if results and len(failed) == len(results):
