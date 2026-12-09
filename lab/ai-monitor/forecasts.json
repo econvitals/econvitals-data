@@ -1,6 +1,6 @@
 {
  "as_of": "2026-12-08",
- "checked": "Every quotation was read against its original by a separate checker on December 8, 2026. The item marked “via” quotes the Congressional Budget Office’s figure from Jason Furman’s post because the agency’s own page could not be opened; items marked “bank” are public pages of financial firms, listed because Jason Furman’s published table lists them.",
+ "checked": "Every quotation was read against its original by a separate checker on December 8, 2026. The item marked “via” gives the Congressional Budget Office’s figure as reported in Jason Furman’s post, not from the agency’s own page; the outcome for capital spending carries no figure of its own and is read from the five companies’ filings as shown on the Markets tab; items marked “bank” are public pages of financial firms, listed because Jason Furman’s published table lists them.",
  "groups": [
   {
    "id": "productivity",
@@ -32,7 +32,7 @@
      "who": "Congressional Budget Office",
      "org": "as reported by Jason Furman, Econvitals and PIIE",
      "date": "2026",
-     "claim": "CBO’s 2026 projections add 0.1 percentage point a year for AI. CBO’s own page could not be opened for this table, so the figure is quoted from Furman’s post.",
+     "claim": "CBO’s 2026 projections add 0.1 percentage point a year for AI. The figure is as reported in Furman’s post.",
      "value": 0.1,
      "horizon": "roughly the next decade",
      "measure": "total factor productivity, nonfarm business, United States",
@@ -53,7 +53,7 @@
      "measure": "total factor productivity, United States",
      "quote": "AI’s boost to productivity growth is strongest in the early 2030s, with a peak annual contribution of 0.2 percentage points in 2032.",
      "url": "https://budgetmodel.wharton.upenn.edu/issues/2025/9/8/projected-impact-of-generative-ai-on-future-productivity-growth",
-     "where": "Key points at the top of the brief; the 1.5% by 2035 is in the page’s summary line. The 0.15 a year is 1.5% spread over ten years, as in Furman’s table."
+     "where": "Key points at the top of the brief; the 1.5% by 2035 is in the page’s summary line. The 0.15 a year is 1.5% spread over ten years."
     },
     {
      "who": "Productivity Commission",
@@ -65,7 +65,7 @@
      "measure": "multifactor productivity, Australia",
      "quote": "The Productivity Commission considers that multifactor productivity gains above 2.3%, and labour productivity growth of about 4.3%, are likely over the next decade, although there is considerable uncertainty.",
      "url": "https://assets.pc.gov.au/2025-12/data-digital_0.pdf",
-     "where": "Overview, key points (“Harnessing data and digital technology”). The 0.23 a year is 2.3% spread over ten years, as in Furman’s table."
+     "where": "Overview, key points (“Harnessing data and digital technology”). The 0.23 a year is 2.3% spread over ten years."
     },
     {
      "who": "European Central Bank staff",
@@ -191,12 +191,14 @@
    "title": "How much will be spent on the buildout?",
    "unit": "billions of dollars a year",
    "outcome": {
-    "label": "Microsoft, Alphabet, Amazon, Meta and Oracle together reported $566 billion of capital spending in the four quarters through the second quarter of 2026, up from $482 billion in the four quarters through the first. This is the five companies’ worldwide spending, a different measure from U.S. data-center investment in the national accounts.",
-    "value": 566.4,
-    "asof": "2026 Q2",
+    "from": "markets",
+    "path": "financing.totals.capex_4q",
+    "label": null,
+    "value": null,
+    "asof": null,
+    "note": "This is the five companies’ worldwide spending, a different measure from U.S. data-center investment in the national accounts.",
     "source": "Company 10-K and 10-Q filings, Securities and Exchange Commission (EDGAR)",
     "url": "https://www.sec.gov/edgar/search/",
-    "chart": "hyperscaler-cash-flow-capex",
     "value_unit": "billions of dollars, four-quarter total"
    },
    "items": [
@@ -242,14 +244,14 @@
      "who": "Wall Street analysts",
      "org": "consensus estimates, by monthly vintage",
      "date": "2024-02",
-     "claim": "What analysts expected the five largest spenders (Microsoft, Alphabet, Amazon, Meta and Oracle) to invest in 2028, as that forecast was revised each month from February 2024. The numbers are drawn from the Econvitals chart, not repeated here.",
+     "claim": "What analysts expected the five largest spenders (Microsoft, Alphabet, Amazon, Meta and Oracle) to invest in 2028, as that forecast was revised each month from February 2024. The chart above shows the forecast at each monthly vintage.",
      "value": null,
      "horizon": "2028",
      "measure": "capital spending of five firms, billions of dollars",
      "quote": null,
      "url": null,
      "chart": "ai-capex-2028-consensus",
-     "where": "Econvitals chart file ai-capex-2028-consensus (referenced, not retyped)."
+     "where": "The Econvitals chart of analysts’ forecasts, above the list."
     }
    ]
   },
@@ -280,7 +282,7 @@
      "who": "Dario Amodei",
      "org": "Anthropic (chief executive), as reported by Jim VandeHei and Mike Allen of Axios",
      "date": "2025-05-28",
-     "claim": "AI could eliminate half of entry-level white-collar jobs and push unemployment to 10% to 20% within one to five years. The quoted words are the Axios writers’ account of what he told them in an interview, not a direct quotation of Amodei.",
+     "claim": "AI could eliminate half of entry-level white-collar jobs and push unemployment to 10% to 20% within one to five years. The quoted words are the Axios writers’ account of what Amodei told them in an interview, not a direct quotation of Amodei.",
      "value": null,
      "horizon": "by mid-2026 to mid-2030",
      "measure": "U.S. unemployment rate of 10–20%",
