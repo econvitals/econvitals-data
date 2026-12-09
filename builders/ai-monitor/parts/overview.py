@@ -25,7 +25,9 @@ Where each row comes from
     data centers   chart file office-data-center-construction (Census C30) over BEA GDP
     imports        chart file data-center-imports-monthly (Census/BEA) over BEA GDP
     stocks         the Federal Reserve's current Z.1 release (its zip of CSVs, table F51_1_s) over BEA GDP
-    seven firms    lab/ai-monitor/markets.json `seven.share`, if the Markets part has built it (left out if not)
+    seven firms    lab/ai-monitor/markets.json `seven.daily` (the daily share from January 2019) and
+                   `seven.bases` (its 2019 average and November 30, 2022 reading, so the board and the
+                   Markets tab print the same starting figures); left out if the Markets part has not built them
     electricity    BLS CPI flat files (download.bls.gov; never api.bls.gov)
     productivity   BLS productivity flat file (download.bls.gov)
     unemployment   chart files unemployment-rate-10yr-ma (history) + unemployment-rate (latest)
@@ -75,8 +77,8 @@ RULES = {
     "2019": dict(
         label="the 2019 average", what="the average of calendar 2019",
         rule=("Every row is read the same way: the latest published reading; its change since 2019, "
-              "measured from the average of the row’s readings in calendar 2019 (twelve months or four "
-              "quarters; for a survey measure that is already a 12-month average, its reading for "
+              "measured from the average of the row’s readings in calendar 2019 (twelve months, four "
+              "quarters or, for the seven companies’ daily series, every trading day; for a survey measure that is already a 12-month average, its reading for "
               "December 2019; for a series that began after 2019, its first reading); " + _RECORD),
         rule_ref=("When the shading ranks the change instead, it is the share of all changes in the row’s "
                   "record measured the same way — from a year’s average to the reading as many months or "
@@ -86,7 +88,7 @@ RULES = {
         label=REF_LABEL, what="the month ChatGPT was released",
         rule=("Every row is read the same way: the latest published reading; its change since "
               "November 2022, the month ChatGPT was released (for a quarterly series, the fourth quarter "
-              "of 2022; for a series that began later, since its first reading); " + _RECORD),
+              "of 2022; for the seven companies’ daily series, November 30, 2022; for a series that began later, since its first reading); " + _RECORD),
         rule_ref=("When the shading ranks the change instead, it is the share of all changes over the same "
                   "length of time in the row’s record that were at or below the change since November 2022.")),
 }
@@ -402,29 +404,45 @@ def _part_file(name: str) -> dict | None:
 
 
 def row_seven() -> dict | None:
-    """The seven largest AI companies' share of U.S. stock-market value: `seven.share` in the Markets
-    part's markets.json (a chart-file-shaped daily series from November 30, 2022). The board reads
-    one reading a month — the one on the latest reading's day of the month, or the trading day before
-    it — so a month earlier and a year earlier are the same day of the month, by date."""
+    """The seven largest AI companies' share of U.S. stock-market value, from the Markets part's
+    markets.json: `seven.daily` (every trading day from January 2, 2019) and `seven.bases`.
+
+    The board reads one reading a month — the one on the latest reading's day of the month, or the
+    trading day before it — so a month earlier and a year earlier are the same day of the month, by
+    date. Two things are taken from the Markets file as it states them, so the board and the Markets
+    tab never print different starting figures for the same series:
+      * November 2022 is read on November 30, 2022 (the day ChatGPT was released, and the Markets
+        tab's own starting day), not on the month's usual day;
+      * the 2019 average is over every trading day of 2019 (`base_fixed` below; the monthly readings
+        of 2019 still say where 2019 sits in the record, and how long ago it ended)."""
     m = _part_file("markets.json")
     try:
-        c = m["seven"]["share"]
-        col = "share" if "share" in c["columns"] else c["columns"][0]
-        daily = col_points(c, col)
+        sv = m["seven"]
+        c = sv["share"]                              # the chart file the Markets tab draws: source, address, note
+        daily = list(zip(sv["daily"]["dates"], sv["daily"]["share"]))
+        if daily[0][0] > BASE_YEAR + "-01-31" or daily[-1] != (c["data"][-1]["date"], c["data"][-1]["share"]):
+            return None                              # not the file with the 2019 history, or its two series disagree
         day = daily[-1][0][8:10]                     # the latest reading's day of the month
         pick = {}
         for d, v in daily:                           # ascending dates
-            if d[8:10] <= day or d[:7] not in pick:  # the last reading on or before that day; a month that
-                pick[d[:7]] = (d, v)                 # begins later (November 30, 2022) keeps its first reading
+            if d[8:10] <= day or d[:7] not in pick or d[:7] == REF[:7]:   # the last reading on or before that day;
+                pick[d[:7]] = (d, v)                 # November 2022: its last trading day, the 30th
         pts = [pick[k] for k in sorted(pick)]
+        b19, b22 = sv["bases"]["2019"], sv["bases"]["2022"]
+        if pick[REF[:7]] != ("2022-11-30", b22["totals"]["share_base"]) or b19["days"] < 240:
+            raise RuntimeError("the Markets file’s November 30, 2022 share is not the one in its daily series")
         if len(pts) < 13 or not c.get("sourceUrl"):
             return None
         return dict(
             id="seven", label="Seven AI companies", what="The seven largest AI companies’ share of U.S. stock-market value",
             units="Percent of U.S. stock-market value", unit="%", decimals=1, freq="monthly", date_fmt="day", tab="mkt", tab_label="Markets",
             source=c["source"].replace("; Econvitals calculations.", "").rstrip("."), source_url=c["sourceUrl"],
-            note=("One reading a month, on the same day of the month as the latest one (or the trading day before it), "
-                  "from November 30, 2022. " + c.get("note", "")), points=pts)
+            note=("One reading a month from January 2019, on the same day of the month as the latest one (or the trading day "
+                  "before it); November 2022 is read on November 30, the day ChatGPT was released. The 2019 average is the "
+                  "seven companies’ average value over every trading day of 2019 as a share of the market’s, as on the Markets tab. "
+                  + c.get("note", "")),
+            base_fixed={"2019": dict(value=b19["totals"]["share_base"], ref_from=b19["from"], ref_to=b19["to"], ref_n=b19["days"])},
+            points=pts)
     except Exception:                                # noqa: BLE001 — another part's file; never fatal
         return None
 
@@ -817,7 +835,17 @@ def _read(row: dict, pts: list[tuple[str, float]]) -> dict:
         kind, lo, hi = _base_pick(row, rec, base)
         w = hi - lo + 1                              # readings in the base: 12 months, 4 quarters, or 1
         v0 = sum(vals[lo:hi + 1]) / w
+        # a base the row's own source states (the seven companies' 2019 average, over every trading day):
+        # the figure and its dates are the source's; where the base sits in the record, how long ago it
+        # ended and the changes it is ranked among still come from the row's own readings
+        fixed = (row.get("base_fixed") or {}).get(base) if kind == "average" else None
+        if fixed:
+            v0 = fixed["value"]
         span = idx[-1] - idx[hi]                     # periods of the calendar from the base's last reading to the latest
+        if row.get("date_fmt") == "day" and kind == "reading" and row["freq"] == "monthly":
+            # a dated reading (November 30, 2022) is not on the month's usual day: count the months by the
+            # calendar, so December 8 is 48 months after November 30 four years earlier, not 49
+            span = round((dt.date.fromisoformat(d_last) - dt.date.fromisoformat(rec[hi][0])).days / 30.4375)
         change = v_last - v0
         # every change in the record measured the same way: a reading less the average of the `w`
         # readings that end `span` periods before it (w = 1: a plain change over `span` periods)
@@ -825,7 +853,8 @@ def _read(row: dict, pts: list[tuple[str, float]]) -> dict:
                 for i, p in enumerate(idx) if all(p - span - j in at for j in range(w))] if span > 0 else []
         b = dict(
             kind=kind, since_first=kind == "first",
-            ref_value=round(v0, 4), ref_from=rec[lo][0], ref_to=rec[hi][0], ref_n=w,
+            ref_value=round(v0, 4), ref_from=fixed["ref_from"] if fixed else rec[lo][0],
+            ref_to=fixed["ref_to"] if fixed else rec[hi][0], ref_n=fixed["ref_n"] if fixed else w,
             change=round(change, 4),
             span=span, span_unit=SPAN_UNIT[row["freq"]],
             # null when the record holds fewer than 12 such changes (a percentile of a handful says nothing)
