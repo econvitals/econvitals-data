@@ -487,8 +487,9 @@ def _start_caveat(pts: list[tuple[str, float]], end: str) -> str:
         if len({p[0][5:7] for p in rec}) <= 4:
             return f"the {['first', 'second', 'third', 'fourth'][(m - 1) // 3]} quarter of {y}"
         return f"{dt.date(y, m, 1).strftime('%B')} {y}"
-    return (f" The comparison starts from an unusual point: the reading for {when(d0)}, {v0:.1f} percent, was in the "
-            f"{word} tenth of this row’s readings since 1990 (the {word}, {vx:.1f} percent, was in {when(dx)}), so part of the "
+    num = lambda v: f"{v:.1f}".replace("-", "−")      # a true minus sign, as everywhere on the page
+    return (f" The comparison starts from an unusual point: the reading for {when(d0)}, {num(v0)} percent, was in the "
+            f"{word} tenth of this row’s readings since 1990 (the {word}, {num(vx)} percent, was in {when(dx)}), so part of the "
             f"change since then is a return from that {'low' if end == 'low' else 'high'}.")
 
 
