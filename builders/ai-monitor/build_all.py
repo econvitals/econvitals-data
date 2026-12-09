@@ -73,6 +73,7 @@ PARTS = [
 ]
 NAMES = [p["name"] for p in PARTS]
 PART_LIMIT_S = 15 * 60          # one part may not hold the run longer than this
+STAMP = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d)?Z")
 CARRY_WORDS = re.compile(r"carried|not refreshed|not rebuilt|could not be read|last published|last ones fetched", re.I)
 
 
@@ -98,6 +99,12 @@ def without_stamp(obj):
     o = copy.deepcopy(obj)
     if isinstance(o, dict) and isinstance(o.get("meta"), dict):
         o["meta"].pop("built", None)
+        # A carried-forward warning may quote the stamp of the file it carried from ("the file built
+        # 2026-12-09T03:37:26Z"). Rewriting the file moves that stamp, so without this a part with
+        # one failing source would make a commit every day of the outage.
+        if isinstance(o["meta"].get("warnings"), list):
+            o["meta"]["warnings"] = [STAMP.sub("<stamp>", w) if isinstance(w, str) else w
+                                     for w in o["meta"]["warnings"]]
     return o
 
 

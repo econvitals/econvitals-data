@@ -1,19 +1,30 @@
 name: AI Monitor refresh
 
-# Daily refresh of lab/ai-monitor/data.json — NEW with the chart-system rebuild
-# Stage B (2026-08-10): the ai-monitor lab page previously had a fetcher but no
-# scheduled workflow, so it never auto-refreshed. The fetcher is pure Python stdlib
-# (FRED, Census C30, Indeed Hiring Lab, Yahoo Finance, SSGA SPY holdings); every
-# auto block is fetched under try/except and carried forward from the existing
-# data.json on failure, so one dead source never blanks the page. Manual series
-# come from the committed lab/ai-monitor/manual.json (see
-# builders/ai-monitor/manual_SOURCES.md). No wall-clock timestamp is written, so a
-# no-op run produces no diff and no commit.
-# Secrets required: FRED_API_KEY.
+# Daily refresh of the AI Monitor's fetched data files (the page rebuilt on 2026-12-08):
+#   lab/ai-monitor/markets.json, jobs.json, invest.json, prod.json, booms.json, overview.json
+# builders/ai-monitor/build_all.py runs one module per file (builders/ai-monitor/parts/) in a fixed
+# order with `overview` last, because it reads markets.json and jobs.json. One part failing never
+# stops the others: its published file stays as it was and the run's summary says FAILED with the
+# reason. A part whose source fails carries its last published figures forward and writes the reason
+# into the file's meta.warnings. A file is rewritten only when its content changed apart from the
+# build stamp, so a day on which nothing moved (a weekend) makes no commit. The step fails only when
+# every part failed or a file is not valid JSON — and then nothing is committed.
+#
+# NOT touched by this job, ever: evidence.json, forecasts.json, voices.json, trackers.json
+# (hand-checked content) and roundup.json / roundup/ (written by a separate weekly job). The survey
+# part of jobs.json is built monthly on a Mac and committed from there; this job only adds Indeed's
+# tracker to it.
+#
+# Sources are the publishers' own files (BLS flat files, BEA, EIA, Census, SEC EDGAR, the Federal
+# Reserve, Nasdaq, Indeed, Ramp, Anthropic, OpenAI, Epoch, Shiller). Nothing reads FRED.
+# Secrets required: BEA_API_KEY (overview), EIA_API_KEY (invest). Without one, the rows that need it
+# are carried forward and the warning is published in the file — set both before this runs on main.
+# Packages: requests (markets, prod), xlrd (booms: Shiller's .xls).
+# Watched from the fleet host: jobhost-ops/ops_health.py, the lab/ai-monitor/overview.json row.
 
 on:
   schedule:
-    - cron: "0 23 * * *"   # 23:00 UTC ~ 7pm ET — after the housing (22:00) job
+    - cron: "0 23 * * *"   # 23:00 UTC ~ 7pm ET — after the U.S. close
   workflow_dispatch: {}
 
 permissions:
@@ -26,20 +37,26 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - name: Rebuild data.json (FRED + public sources + manual)
+      - name: Install the two packages the parts need
+        run: pip install requests xlrd
+      - name: Build the six data files (overview last)
         env:
-          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
-        run: python builders/ai-monitor/fetch_data.py
+          BEA_API_KEY: ${{ secrets.BEA_API_KEY }}
+          EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+        run: python builders/ai-monitor/build_all.py
       - name: Commit refreshed data
         run: |
           git config user.name "ai-monitor-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add lab/ai-monitor/data.json
+          # ONLY the six files the parts write — never the hand-checked content or the roundup
+          git add lab/ai-monitor/markets.json lab/ai-monitor/jobs.json lab/ai-monitor/invest.json \
+                  lab/ai-monitor/prod.json lab/ai-monitor/booms.json lab/ai-monitor/overview.json
           git diff --cached --quiet && { echo "no changes"; exit 0; }
           git commit -m "ai-monitor: refresh data"
           # push can race with the other refresh jobs / fleet-host auto-pushes;
