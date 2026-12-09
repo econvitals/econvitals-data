@@ -383,22 +383,27 @@ def _part_file(name: str) -> dict | None:
 def row_seven() -> dict | None:
     """The seven largest AI companies' share of U.S. stock-market value: `seven.share` in the Markets
     part's markets.json (a chart-file-shaped daily series from November 30, 2022). The board reads
-    the last reading of each month, so a year is twelve readings like the other monthly rows."""
+    one reading a month — the one on the latest reading's day of the month, or the trading day before
+    it — so a month earlier and a year earlier are the same day of the month, by date."""
     m = _part_file("markets.json")
     try:
         c = m["seven"]["share"]
         col = "share" if "share" in c["columns"] else c["columns"][0]
-        last = {}
-        for d, v in col_points(c, col):
-            last[d[:7]] = (d, v)                     # ascending dates: the month's last reading wins
-        pts = [last[k] for k in sorted(last)]
+        daily = col_points(c, col)
+        day = daily[-1][0][8:10]                     # the latest reading's day of the month
+        pick = {}
+        for d, v in daily:                           # ascending dates
+            if d[8:10] <= day or d[:7] not in pick:  # the last reading on or before that day; a month that
+                pick[d[:7]] = (d, v)                 # begins later (November 30, 2022) keeps its first reading
+        pts = [pick[k] for k in sorted(pick)]
         if len(pts) < 13 or not c.get("sourceUrl"):
             return None
         return dict(
             id="seven", label="Seven AI companies", what="The seven largest AI companies’ share of U.S. stock-market value",
             units="Percent of U.S. stock-market value", unit="%", decimals=1, freq="monthly", date_fmt="day", tab="mkt", tab_label="Markets",
             source=c["source"].replace("; Econvitals calculations.", "").rstrip("."), source_url=c["sourceUrl"],
-            note="The last reading of each month, from November 30, 2022. " + c.get("note", ""), points=pts)
+            note=("One reading a month, on the same day of the month as the latest one (or the trading day before it), "
+                  "from November 30, 2022. " + c.get("note", "")), points=pts)
     except Exception:                                # noqa: BLE001 — another part's file; never fatal
         return None
 
