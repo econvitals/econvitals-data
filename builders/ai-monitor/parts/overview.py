@@ -9,9 +9,13 @@
     python builders/ai-monitor/parts/overview.py --also /path/to/site/lab/ai-monitor/overview.json
 
 One row for each link in the chain from the technology to the economy. EVERY row is read by the
-same rule (RULE below, shown under the board): the latest published reading, its change since
-November 2022, and the share of the row's own readings since January 1990 (or since the series
-began, if later) that were at or below the latest one. There is no overall score and nothing here
+same rule (RULES below, shown under the board): the latest published reading, its change since a
+base, and the share of the row's own readings since January 1990 (or since the series began, if
+later) that were at or below the latest one. BOTH bases are in the file (`bases` on every row), so
+the page's switch needs no rebuild: "2019" (the default) is the average of the row's readings in
+calendar 2019, "2022" is November 2022 (the fourth quarter of 2022 for a quarterly row). A row
+whose record begins after 2019 is measured from its first reading under either base and says so.
+There is no overall score and nothing here
 is hand-entered: every number is a fetch from the publisher or one of this repo's chart files
 (`data/<slug>.json`, kept current by the chartbook's own jobs).
 
@@ -62,13 +66,30 @@ RECORD_START = "1990-01-01"
 REF = "2022-11-01"                    # ChatGPT was released on November 30, 2022
 REF_LABEL = "November 2022"
 
-RULE = ("Every row is read the same way: the latest published reading; its change since "
-        "November 2022, the month ChatGPT was released (for a quarterly series, the fourth quarter "
-        "of 2022; for a series that began later, since its first reading); and where the latest "
-        "reading stands in the row’s own record — the share of its readings since January 1990, "
-        "or since the series began, that were at or below it.")
-RULE_REF = ("Compared with November 2022, the shading is the share of all changes over the same "
-            "length of time in the row’s record that were at or below the change since then.")
+BASES = ("2019", "2022")              # the page's switch: the 2019 average (default) | November 2022
+BASE_YEAR = "2019"
+
+_RECORD = ("and where the latest reading stands in the row’s own record — the share of its readings "
+           "since January 1990, or since the series began, that were at or below it.")
+RULES = {
+    "2019": dict(
+        label="the 2019 average",
+        rule=("Every row is read the same way: the latest published reading; its change since 2019, "
+              "measured from the average of the row’s readings in calendar 2019 (twelve months or four "
+              "quarters; for a survey measure that is already a 12-month average, its reading for "
+              "December 2019; for a series that began after 2019, its first reading); " + _RECORD),
+        rule_ref=("When the shading ranks the change instead, it is the share of all changes in the row’s "
+                  "record measured the same way — from a year’s average to the reading as many months or "
+                  "quarters after that year’s end as the latest reading is after the end of 2019 — that "
+                  "were at or below the change since 2019.")),
+    "2022": dict(
+        label=REF_LABEL,
+        rule=("Every row is read the same way: the latest published reading; its change since "
+              "November 2022, the month ChatGPT was released (for a quarterly series, the fourth quarter "
+              "of 2022; for a series that began later, since its first reading); " + _RECORD),
+        rule_ref=("When the shading ranks the change instead, it is the share of all changes over the same "
+                  "length of time in the row’s record that were at or below the change since November 2022.")),
+}
 
 BTOS_URL = "https://www.census.gov/hfp/btos/downloads/National.xlsx"
 BLS = "https://download.bls.gov/pub/time.series/"
@@ -426,7 +447,7 @@ def survey_rows() -> list[dict]:
             if len(pts) < 24 or not c.get("sourceUrl"):
                 continue
             row = dict(id=rid, label=label, what=what, units=units, unit=unit, decimals=dec, freq="monthly",
-                       tab="jobs", tab_label="Jobs", source=c["source"].replace("; Econvitals calculations.", "").rstrip("."),
+                       avg12=True, tab="jobs", tab_label="Jobs", source=c["source"].replace("; Econvitals calculations.", "").rstrip("."),
                        source_url=c["sourceUrl"], note=c.get("note", ""), points=pts)
             if other:
                 opts = dict(col_points(c, other))
@@ -457,26 +478,26 @@ def row_electricity() -> dict:
             rel[f"{y}-{int(p[1:]):02d}-01"] = v / allp[(y, p)]
     if REF not in rel:
         raise RuntimeError("electricity: no November 2022 reading")
-    pts = [(d, 100 * rel[d] / rel[REF]) for d in sorted(rel)]
+    # the ratio itself; read_by_rule sets it to 100 at each base (`index`), so the row has an index for
+    # the 2019 average and one for November 2022, and `units` / `note` name the base in words
+    pts = [(d, rel[d]) for d in sorted(rel)]
     return dict(
         id="electricity", label="Electricity prices", what="Consumer price of electricity relative to consumer prices overall",
-        units="Index, November 2022 = 100", unit="index", decimals=1, freq="monthly", tab="inv", tab_label="Investment and trade",
+        units="Index, {base} = 100", unit="index", index=True, decimals=1, freq="monthly", tab="inv", tab_label="Investment and trade",
         source="Bureau of Labor Statistics, Consumer Price Index", source_url="https://www.bls.gov/cpi/",
         note=("The seasonally adjusted consumer price index for electricity divided by the index for all items. "
-              "A reading of 105 means electricity has risen 5 percent more than prices overall since November 2022."),
+              "A reading of 105 means electricity has risen 5 percent more than prices overall since {since}."),
         points=pts)
 
 
-def _start_caveat(pts: list[tuple[str, float]], end: str) -> str:
-    """One sentence for a row whose comparison date sits close to an extreme of its own record, so
-    the change since then says as much about the starting point as about what came after. Computed:
-    the reading for November 2022 (its quarter), its rank in the record since 1990, and the record
-    low (or high) with its date. Empty unless that reading is in the lowest (highest) tenth."""
-    rec = [(d, v) for d, v in pts if d >= RECORD_START]
-    ref = [(d, v) for d, v in rec if d[:7] in (REF[:7], quarter_of(REF)[:7])]
-    if not ref or len(rec) < 40:
+def _start_caveat(rec: list[tuple[str, float]], v0: float, kind: str, d0: str, end: str) -> str:
+    """One sentence for a row whose base sits close to an extreme of its own record, so the change
+    since then says as much about the starting point as about what came after. Computed for each
+    base: the base reading (`v0`: “the reading for November 2022”, or “the 2019 average” when
+    `kind` is "average"), its rank in the record since 1990, and the record low (or high) with its date.
+    Empty unless the base reading is in the lowest (highest) tenth."""
+    if len(rec) < 40:
         return ""
-    d0, v0 = ref[-1]
     vals = [v for _, v in rec]
     share = share_at_or_below(vals, v0)
     if end == "low" and share <= 10:
@@ -493,7 +514,8 @@ def _start_caveat(pts: list[tuple[str, float]], end: str) -> str:
             return f"the {['first', 'second', 'third', 'fourth'][(m - 1) // 3]} quarter of {y}"
         return f"{dt.date(y, m, 1).strftime('%B')} {y}"
     num = lambda v: f"{v:.1f}".replace("-", "−")      # a true minus sign, as everywhere on the page
-    return (f" The comparison starts from an unusual point: the reading for {when(d0)}, {num(v0)} percent, was in the "
+    said = f"the {d0[:4]} average" if kind == "average" else f"the reading for {when(d0)}"
+    return (f" The comparison starts from an unusual point: {said}, {num(v0)} percent, was in the "
             f"{word} tenth of this row’s readings since 1990 (the {word}, {num(vx)} percent, was in {when(dx)}), so part of the "
             f"change since then is a return from that {'low' if end == 'low' else 'high'}.")
 
@@ -511,7 +533,7 @@ def row_productivity() -> dict:
         id="productivity", label="Productivity growth", what="Output per hour in the nonfarm business sector, change over four quarters",
         units="Percent change from a year earlier", unit="%", decimals=1, freq="quarterly", tab="prod", tab_label="Productivity and use",
         source="Bureau of Labor Statistics, Productivity and Costs", source_url="https://www.bls.gov/productivity/",
-        note=("Growth over four quarters." + (f" For comparison, productivity grew {pace:.1f} percent a year from the fourth quarter of 2007 to the fourth quarter of 2019." if pace is not None else "") + _start_caveat(pts, "low")),
+        note=("Growth over four quarters." + (f" For comparison, productivity grew {pace:.1f} percent a year from the fourth quarter of 2007 to the fourth quarter of 2019." if pace is not None else "")), caveat_end="low",
         points=pts)
 
 
@@ -522,7 +544,7 @@ def row_unemployment() -> dict:
         id="unemployment", label="Unemployment rate", what="Unemployment rate, all workers 16 and older",
         units="Percent", unit="%", decimals=1, freq="monthly", tab="jobs", tab_label="Jobs",
         source="Bureau of Labor Statistics, Current Population Survey", source_url="https://www.bls.gov/cps/",
-        note="Seasonally adjusted." + _start_caveat(sorted(series.items()), "low"), points=sorted(series.items()))
+        note="Seasonally adjusted.", caveat_end="low", points=sorted(series.items()))
 
 
 def _solve(A: list[list[float]], B: list[list[float]]) -> list[list[float]]:
@@ -716,10 +738,50 @@ def period_index(freq: str, dates: list[str]) -> list[int]:
     return [round((dt.date.fromisoformat(d) - d0).days / 14) for d in dates]
 
 
-def read_by_rule(row: dict) -> dict:
-    pts = [(d, v) for d, v in row["points"] if v is not None and math.isfinite(v)]
-    if len(pts) < 12:
-        raise RuntimeError(f"{row['id']}: only {len(pts)} readings")
+def _base_pick(row: dict, rec: list[tuple[str, float]], base: str) -> tuple[str, int, int]:
+    """(kind, first position, last position) of the base reading(s) in the record.
+    "2019": the readings of calendar 2019 — all twelve months or all four quarters (`average`); for
+            a row that is already a 12-month average (`avg12`), its December 2019 reading, which
+            covers the same twelve months (`reading`).
+    "2022": the reading for November 2022 — the quarter containing it for a quarterly row, the last
+            reading on or before November 30 for the two-week survey (`reading`).
+    A record that begins too late for the base is measured from its first reading (`first`)."""
+    freq = row["freq"]
+    if base == "2019":
+        if row.get("avg12"):
+            hit = [i for i, (d, _) in enumerate(rec) if d[:7] == BASE_YEAR + "-12"]
+            if hit:
+                return "reading", hit[0], hit[0]
+        else:
+            need = {"monthly": 12, "quarterly": 4}.get(freq)
+            yr = [i for i, (d, _) in enumerate(rec) if d[:4] == BASE_YEAR]
+            if need and len(yr) == need and yr[-1] - yr[0] == need - 1:
+                return "average", yr[0], yr[-1]
+        if rec[0][0] > BASE_YEAR + "-01-31":
+            return "first", 0, 0
+        raise RuntimeError(f"{row['id']}: the record does not hold all of {BASE_YEAR}")
+    ref_key = quarter_of(REF) if freq == "quarterly" else REF
+    i_ref = None
+    if freq == "biweekly":
+        before = [i for i, (d, _) in enumerate(rec) if d <= "2022-11-30"]
+        i_ref = before[-1] if before else None
+    else:
+        for i, (d, _) in enumerate(rec):
+            if d[:7] == ref_key[:7]:
+                i_ref = i
+    if i_ref is not None:
+        return "reading", i_ref, i_ref
+    if rec[0][0] > REF:
+        return "first", 0, 0
+    raise RuntimeError(f"{row['id']}: no reading for {REF_LABEL}")
+
+
+SPAN_UNIT = {"monthly": "months", "quarterly": "quarters", "biweekly": "two-week periods"}
+
+
+def _read(row: dict, pts: list[tuple[str, float]]) -> dict:
+    """One row by the rule, for the points given: everything that does not depend on the base, and
+    under `bases` one block for each base (see read_by_rule)."""
     rec = [(d, v) for d, v in pts if d >= RECORD_START]
     vals = [v for _, v in rec]
     d_last, v_last = rec[-1]
@@ -727,29 +789,11 @@ def read_by_rule(row: dict) -> dict:
     if len(set(idx)) != len(idx):
         raise RuntimeError(f"{row['id']}: two readings in one period")
     at = {p: i for i, p in enumerate(idx)}           # period → position in the record
-    # the reference reading: the one for November 2022 (the quarter containing it); the first if later
-    ref_key = quarter_of(REF) if row["freq"] == "quarterly" else REF
-    i_ref, since_first = None, False
-    if row["freq"] == "biweekly":
-        before = [i for i, (d, _) in enumerate(rec) if d <= "2022-11-30"]
-        i_ref = before[-1] if before else None
-    else:
-        for i, (d, _) in enumerate(rec):
-            if d[:7] == ref_key[:7]:
-                i_ref = i
-    if i_ref is None:
-        if rec[0][0] > REF:
-            i_ref, since_first = 0, True
-        else:
-            raise RuntimeError(f"{row['id']}: no reading for {REF_LABEL}")
-    k = idx[-1] - idx[i_ref]                         # the span in periods of the calendar, not in readings
 
     def changes(lag: int) -> list[float]:
         """Every change in the record over exactly `lag` periods of the calendar (both ends published)."""
         return [vals[i] - vals[at[p - lag]] for i, p in enumerate(idx) if p - lag in at] if lag > 0 else []
 
-    change = v_last - rec[i_ref][1]
-    same_span = changes(k)
     out = {key: row[key] for key in ("id", "label", "what", "units", "unit", "decimals", "freq", "tab", "tab_label",
                                      "source", "source_url", "note")}
     if row.get("date_fmt"):
@@ -757,23 +801,48 @@ def read_by_rule(row: dict) -> dict:
     out.update(
         latest=round(v_last, 4), date=d_last,
         record_start=rec[0][0], n=len(rec),
-        ref_value=round(rec[i_ref][1], 4), ref_date=rec[i_ref][0], since_first=since_first,
-        change=round(change, 4),
         pct=round(share_at_or_below(vals, v_last), 1),
-        # the change since the reference date against every change over the same span in the record;
-        # null when the record holds fewer than 12 such spans (a percentile of a handful says nothing)
-        pct_change=round(share_at_or_below(same_span, change), 1) if len(same_span) >= 12 else None,
-        n_spans=len(same_span),
         high=round(max(vals), 4), high_date=rec[vals.index(max(vals))][0],
         low=round(min(vals), 4), low_date=rec[vals.index(min(vals))][0],
     )
-    # a comparison group shown beside the row (the least exposed occupations): the same three dates
     bes = row.get("beside")
     if bes:
-        bp = bes["points"]
-        out["beside"] = dict(label=bes["label"], short=bes["short"], latest=round(bp[d_last], 4),
-                             ref_value=round(bp[rec[i_ref][0]], 4) if rec[i_ref][0] in bp else None,
-                             change=round(bp[d_last] - bp[rec[i_ref][0]], 4) if rec[i_ref][0] in bp else None)
+        out["beside"] = dict(label=bes["label"], short=bes["short"], latest=round(bes["points"][d_last], 4))
+
+    # ── the two bases ──
+    bases = {}
+    for base in BASES:
+        kind, lo, hi = _base_pick(row, rec, base)
+        w = hi - lo + 1                              # readings in the base: 12 months, 4 quarters, or 1
+        v0 = sum(vals[lo:hi + 1]) / w
+        span = idx[-1] - idx[hi]                     # periods of the calendar from the base's last reading to the latest
+        change = v_last - v0
+        # every change in the record measured the same way: a reading less the average of the `w`
+        # readings that end `span` periods before it (w = 1: a plain change over `span` periods)
+        same = [vals[i] - sum(vals[at[p - span - j]] for j in range(w)) / w
+                for i, p in enumerate(idx) if all(p - span - j in at for j in range(w))] if span > 0 else []
+        b = dict(
+            kind=kind, since_first=kind == "first",
+            ref_value=round(v0, 4), ref_from=rec[lo][0], ref_to=rec[hi][0], ref_n=w,
+            change=round(change, 4),
+            span=span, span_unit=SPAN_UNIT[row["freq"]],
+            # null when the record holds fewer than 12 such changes (a percentile of a handful says nothing)
+            pct_change=round(share_at_or_below(same, change), 1) if len(same) >= 12 else None,
+            n_spans=len(same),
+            caveat=(_start_caveat(rec, v0, kind, rec[hi][0], row["caveat_end"]).strip()
+                    if row.get("caveat_end") and kind != "first" else ""),
+        )
+        if kind == "reading" and base == "2019":
+            b["ref_covers"] = f"the 12 months of {BASE_YEAR}"      # a 12-month average: its December reading is the year
+        if bes:
+            bp = bes["points"]
+            got = [bp.get(rec[i][0]) for i in range(lo, hi + 1)]
+            if all(x is not None for x in got):
+                bv = sum(got) / w
+                b["beside"] = dict(ref_value=round(bv, 4), change=round(bp[d_last] - bv, 4))
+        bases[base] = b
+    out["bases"] = bases
+
     # what moved: the change from the reading before, and from the reading one year earlier BY DATE,
     # each against the row's own record of changes over that length of the calendar (the share that
     # were no larger in size). “Year” is None, with the reason, when there was no reading a year
@@ -816,6 +885,50 @@ def read_by_rule(row: dict) -> dict:
         source_url=row["source_url"],
         note=row["note"], series=series, columns=[x["col"] for x in series],
         data=data, latest=latest)
+    return out
+
+
+# what an index row shows differently under each base (everything measured in index points)
+INDEX_OVER = ("units", "note", "latest", "high", "low", "moves", "chart")
+BASE_WORDS = {"2019": ("2019 average", "2019"), "2022": (REF_LABEL, REF_LABEL)}     # “Index, … = 100”, “since …”
+
+
+def read_by_rule(row: dict) -> dict:
+    """The row as the board reads it. Fields at the top do not depend on the base (the latest
+    reading, its place in the record, the record's high and low, what moved, the history chart).
+    `bases` holds, for "2019" and for "2022":
+        kind          "average" (the readings of calendar 2019), "reading" (one reading) or "first"
+                      (the record begins too late for the base: measured from its first reading)
+        ref_value, ref_from, ref_to, ref_n     the base reading and the dates and count behind it
+        change                                 the latest reading less the base
+        pct_change, n_spans, span, span_unit   the share of the record's changes measured the same
+                      way — from an average of `ref_n` readings to the reading `span` periods after
+                      the last of them — at or below `change`; null with fewer than 12 of them
+        caveat        a sentence when the base sits in the lowest tenth of the record (two rows)
+        beside        the comparison group's base reading and change (one row)
+        over          for an index row only: the fields of INDEX_OVER with the index set to 100 at
+                      this base, replacing the ones at the top (which are the 2019 ones)"""
+    pts = [(d, v) for d, v in row["points"] if v is not None and math.isfinite(v)]
+    if len(pts) < 12:
+        raise RuntimeError(f"{row['id']}: only {len(pts)} readings")
+    if not row.get("index"):
+        return _read(row, pts)
+    raw = _read(row, pts)                            # on the ratio itself, only to find each base's reading
+    views = {}
+    for base in BASES:
+        name, since = BASE_WORDS[base]
+        scale = 100 / raw["bases"][base]["ref_value"] if raw["bases"][base]["ref_n"] == 1 else None
+        if scale is None:                            # an average: from the unrounded readings
+            b = raw["bases"][base]
+            got = [v for d, v in pts if b["ref_from"] <= d <= b["ref_to"]]
+            scale = 100 * len(got) / sum(got)
+        else:
+            scale = 100 / dict(pts)[raw["bases"][base]["ref_from"]]
+        r = dict(row, units=row["units"].format(base=name), note=row["note"].format(since=since))
+        views[base] = _read(r, [(d, v * scale) for d, v in pts])
+    out = views[BASES[0]]
+    for base in BASES:
+        out["bases"][base] = dict(views[base]["bases"][base], over={k: views[base][k] for k in INDEX_OVER})
     return out
 
 
@@ -881,7 +994,7 @@ def build() -> dict:
             got = [] if got is None else got if isinstance(got, list) else [got]
             rows += [read_by_rule(r) for r in got]
         except Exception as e:                       # noqa: BLE001 — carried forward and reported
-            carried = [prev[i] for i in ids if i in prev]
+            carried = [prev[i] for i in ids if i in prev and "bases" in prev[i]]   # a file from before the two bases cannot stand in
             if len(carried) != len(ids) or not ids:
                 if ids:
                     raise RuntimeError(f"{'/'.join(ids)}: {e} — and no earlier file to carry the row from") from e
@@ -911,8 +1024,8 @@ def build() -> dict:
         meta=dict(
             built=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             as_of=max(r["date"] for r in rows),
-            record_start=RECORD_START, ref=REF, ref_label=REF_LABEL,
-            rule=RULE, rule_ref=RULE_REF, warnings=warnings, checks=list(TREND_CHECK)),
+            record_start=RECORD_START, base_default=BASES[0], base_year=BASE_YEAR, ref=REF, ref_label=REF_LABEL,
+            bases=RULES, warnings=warnings, checks=list(TREND_CHECK)),
         rows=rows, charts=charts)
 
 
@@ -923,9 +1036,14 @@ def main() -> None:
     a = ap.parse_args()
     out = build()
     for r in out["rows"]:
-        print(f"{r['id']:14s} {r['date']}  {r['latest']:9.3f}  since {r['ref_date']}: {r['change']:+8.3f}  "
-              f"pct {r['pct']:5.1f}  pct_change {r['pct_change']}  n {r['n']} from {r['record_start']}"
+        print(f"{r['id']:17s} {r['date']}  {r['latest']:9.3f}  pct {r['pct']:5.1f}  n {r['n']} from {r['record_start']}"
               + ("  CARRIED" if r.get("carried") else ""))
+        for base in BASES:
+            b = r["bases"][base]
+            o = b.get("over", {})
+            print(f"    {base}: {b['kind']:7s} {b['ref_from']}..{b['ref_to']} = {b['ref_value']:9.3f}  change {b['change']:+8.3f}  "
+                  f"pct_change {b['pct_change']} of {b['n_spans']} (span {b['span']} {b['span_unit']})"
+                  + (f"  latest {o['latest']}" if o else "") + (f"  [{b['caveat'][:60]}…]" if b["caveat"] else ""))
     for w in out["meta"]["warnings"]:
         print("WARNING:", w)
     for c in out["meta"]["checks"]:
