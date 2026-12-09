@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generated_at": "2026-12-08T23:09:43+00:00",
-    "run_date": "2026-12-08",
-    "builder_commit": "beea72dba",
+    "generated_at": "2026-12-09T11:41:03+00:00",
+    "run_date": "2026-12-09",
+    "builder_commit": "0f5dc6cc1",
     "schema_version": "2.0",
     "source": "The statistical agencies (BEA, BLS, Census, Treasury) and FRED, with Atlanta Fed GDPNow, the New York Fed Staff Nowcast and CME ZQ futures",
     "gdp_quarter": {
@@ -13,8 +13,58 @@
       "in_progress_label": "Q4 2026",
       "in_progress_advance_date": null,
       "source": "store",
-      "as_of": "2026-12-08T18:10:43-05:00"
-    }
+      "as_of": "2026-12-09T06:42:30-05:00"
+    },
+    "source_failures": [
+      {
+        "source": "last-good carry-forward",
+        "reason": "11 of 11 lost rows/values restored from the last good build (2026-12-08T23:09:43+00:00) \u2014 a source this build reads live (FRED?) answered nothing; see the per-item entries"
+      },
+      {
+        "source": "sections.fed.replication.anchor_midpoint",
+        "reason": "value missing in this build \u2014 restored from the last good build of 2026-12-08T23:09:43+00:00"
+      },
+      {
+        "source": "sections.fed.replication.checkpoints[Next meeting].expected_rate",
+        "reason": "value missing in this build \u2014 restored from the last good build of 2026-12-08T23:09:43+00:00"
+      },
+      {
+        "source": "sections.fed.replication.checkpoints[Next meeting].modal_rate",
+        "reason": "value missing in this build \u2014 restored from the last good build of 2026-12-08T23:09:43+00:00"
+      },
+      {
+        "source": "sections.fed.replication.checkpoints[Next meeting].net_moves_expected",
+        "reason": "value missing in this build \u2014 restored from the last good build of 2026-12-08T23:09:43+00:00"
+      },
+      {
+        "source": "sections.fed.replication.year_end_expected",
+        "reason": "value missing in this build \u2014 restored from the last good build of 2026-12-08T23:09:43+00:00"
+      },
+      {
+        "source": "sections.fed.replication.year_end_modal",
+        "reason": "value missing in this build \u2014 restored from the last good build of 2026-12-08T23:09:43+00:00"
+      },
+      {
+        "source": "sections.fed.replication.year_end_sigma",
+        "reason": "value missing in this build \u2014 restored from the last good build of 2026-12-08T23:09:43+00:00"
+      },
+      {
+        "source": "sections.fed.replication.moves_priced_year_end_expected",
+        "reason": "value missing in this build \u2014 restored from the last good build of 2026-12-08T23:09:43+00:00"
+      },
+      {
+        "source": "sections.fed.replication.repricing_since_2025.year_end_expected",
+        "reason": "value missing in this build \u2014 restored from the last good build of 2026-12-08T23:09:43+00:00"
+      },
+      {
+        "source": "sections.fed.replication.repricing_since_2025.year_end_modal",
+        "reason": "value missing in this build \u2014 restored from the last good build of 2026-12-08T23:09:43+00:00"
+      },
+      {
+        "source": "sections.fed.replication.repricing_since_2025.moves_added_expected",
+        "reason": "value missing in this build \u2014 restored from the last good build of 2026-12-08T23:09:43+00:00"
+      }
+    ]
   },
   "sections": {
     "quick_lookup": {
@@ -79,7 +129,7 @@
           "label": "Fed funds target",
           "value": 3.875,
           "display": "3.75\u20134.00%",
-          "period": "2026-12-08",
+          "period": "2026-12-09",
           "change": null,
           "change_display": null,
           "provenance": "hard"
@@ -117,11 +167,11 @@
         },
         {
           "label": "Brent",
-          "value": 90.720001,
-          "display": "$91",
-          "period": "2026-12-08",
-          "change": 49.1,
-          "change_display": "+49.1% YTD",
+          "value": 88.18,
+          "display": "$88",
+          "period": "2026-12-09",
+          "change": 44.9,
+          "change_display": "+44.9% YTD",
           "provenance": "hard"
         },
         {
@@ -145,7 +195,7 @@
             "source": "Econvitals Composite",
             "value": 2.1,
             "quarter": "Q4 2026",
-            "as_of": "2026-12-08",
+            "as_of": "2026-12-09",
             "provenance": "hard",
             "band": 1.4,
             "legs": 4,
@@ -247,7 +297,7 @@
           "moved": "GDPNow \u22120.2 to 1.6 on 2026-12-08, mostly net exports after International trade; NY Fed unchanged at 3.0 on 2026-12-04.",
           "target": "BEA advance estimate",
           "method": "Fixed weights by days to the advance estimate: Econvitals' own estimate 10%; of the rest, equal beyond 45 days, then GDPNow 0.5 at 15-45 days and 0.6 inside 15 days, the NY Fed model and the Street median sharing the remainder. Until a tracker updates after a release, it is moved by half of Econvitals' own estimate's change since its last update. Band = GDPNow's average miss at this horizon.",
-          "as_of": "2026-12-08"
+          "as_of": "2026-12-09"
         },
         "revision": {
           "quarter_label": "Q3 2026",
@@ -7391,11 +7441,11 @@
             "rows": [
               {
                 "label": "VIX",
-                "value": 21.83,
-                "as_of": "2026-12-08",
-                "chg_1d": -1.43,
-                "chg_1w": 2.57,
-                "chg_ytd": 6.88,
+                "value": 22.6,
+                "as_of": "2026-12-09",
+                "chg_1d": 0.77,
+                "chg_1w": 4.22,
+                "chg_ytd": 7.65,
                 "is_yield": false,
                 "provenance": "hard"
               },
@@ -7416,10 +7466,10 @@
             "rows": [
               {
                 "label": "Dollar (DXY)",
-                "value": 104.74,
-                "as_of": "2026-12-08",
-                "chg_1d": 0.1,
-                "chg_1w": 0.0,
+                "value": 104.79,
+                "as_of": "2026-12-09",
+                "chg_1d": 0.0,
+                "chg_1w": -0.0,
                 "chg_ytd": 6.6,
                 "is_yield": false,
                 "provenance": "hard",
@@ -7427,10 +7477,10 @@
               },
               {
                 "label": "EUR/USD",
-                "value": 1.0863,
-                "as_of": "2026-12-08",
-                "chg_1d": -0.1,
-                "chg_1w": 0.1,
+                "value": 1.0866,
+                "as_of": "2026-12-09",
+                "chg_1d": 0.0,
+                "chg_1w": 0.3,
                 "chg_ytd": -7.5,
                 "is_yield": false,
                 "provenance": "hard",
@@ -7438,43 +7488,43 @@
               },
               {
                 "label": "GBP/USD",
-                "value": 1.3014,
-                "as_of": "2026-12-08",
+                "value": 1.3024,
+                "as_of": "2026-12-09",
                 "chg_1d": 0.1,
-                "chg_1w": -0.0,
-                "chg_ytd": -3.3,
+                "chg_1w": 0.1,
+                "chg_ytd": -3.2,
                 "is_yield": false,
                 "provenance": "hard",
                 "pct_change": true
               },
               {
                 "label": "USD/JPY",
-                "value": 160.8,
-                "as_of": "2026-12-08",
+                "value": 161.3,
+                "as_of": "2026-12-09",
                 "chg_1d": 0.3,
-                "chg_1w": -0.0,
-                "chg_ytd": 2.5,
+                "chg_1w": 0.3,
+                "chg_ytd": 2.8,
                 "is_yield": false,
                 "provenance": "hard",
                 "pct_change": true
               },
               {
                 "label": "USD/CHF",
-                "value": 0.8558,
-                "as_of": "2026-12-08",
-                "chg_1d": 0.4,
-                "chg_1w": 1.0,
-                "chg_ytd": 7.9,
+                "value": 0.8553,
+                "as_of": "2026-12-09",
+                "chg_1d": -0.1,
+                "chg_1w": 0.7,
+                "chg_ytd": 7.8,
                 "is_yield": false,
                 "provenance": "hard",
                 "pct_change": true
               },
               {
                 "label": "USD/CAD",
-                "value": 1.4253,
-                "as_of": "2026-12-08",
+                "value": 1.4255,
+                "as_of": "2026-12-09",
                 "chg_1d": 0.0,
-                "chg_1w": -0.1,
+                "chg_1w": 0.1,
                 "chg_ytd": 3.9,
                 "is_yield": false,
                 "provenance": "hard",
@@ -7482,11 +7532,11 @@
               },
               {
                 "label": "USD/CNY",
-                "value": 6.66,
-                "as_of": "2026-12-08",
-                "chg_1d": -0.0,
-                "chg_1w": 0.0,
-                "chg_ytd": -4.7,
+                "value": 6.67,
+                "as_of": "2026-12-09",
+                "chg_1d": 0.0,
+                "chg_1w": 0.2,
+                "chg_ytd": -4.6,
                 "is_yield": false,
                 "provenance": "hard",
                 "pct_change": true
@@ -7498,66 +7548,66 @@
             "rows": [
               {
                 "label": "WTI ($/bbl, front-month)",
-                "value": 82.3,
-                "as_of": "2026-12-08",
-                "chg_1d": 0.8,
-                "chg_1w": -4.8,
-                "chg_ytd": 43.3,
+                "value": 82.2,
+                "as_of": "2026-12-09",
+                "chg_1d": -0.2,
+                "chg_1w": -5.6,
+                "chg_ytd": 43.1,
                 "pct_change": true,
                 "is_yield": false,
                 "provenance": "hard"
               },
               {
                 "label": "Brent ($/bbl, front-month)",
-                "value": 90.7,
-                "as_of": "2026-12-08",
-                "chg_1d": 0.9,
-                "chg_1w": -4.3,
-                "chg_ytd": 49.1,
+                "value": 88.2,
+                "as_of": "2026-12-09",
+                "chg_1d": -2.8,
+                "chg_1w": -7.5,
+                "chg_ytd": 44.9,
                 "pct_change": true,
                 "is_yield": false,
                 "provenance": "hard"
               },
               {
                 "label": "Natural gas ($/MMBtu, front-month)",
-                "value": 3.6,
-                "as_of": "2026-12-08",
-                "chg_1d": 3.5,
-                "chg_1w": 3.2,
-                "chg_ytd": -2.4,
+                "value": 3.55,
+                "as_of": "2026-12-09",
+                "chg_1d": -1.5,
+                "chg_1w": 0.0,
+                "chg_ytd": -3.6,
                 "pct_change": true,
                 "is_yield": false,
                 "provenance": "hard"
               },
               {
                 "label": "Gold ($/oz, front-month)",
-                "value": 3784.0,
-                "as_of": "2026-12-08",
-                "chg_1d": -0.0,
-                "chg_1w": 4.3,
-                "chg_ytd": -12.8,
+                "value": 3802.0,
+                "as_of": "2026-12-09",
+                "chg_1d": 0.1,
+                "chg_1w": 3.3,
+                "chg_ytd": -12.4,
                 "pct_change": true,
                 "is_yield": false,
                 "provenance": "hard"
               },
               {
                 "label": "Silver ($/oz, front-month)",
-                "value": 45.22,
-                "as_of": "2026-12-08",
-                "chg_1d": 1.3,
-                "chg_1w": 5.6,
-                "chg_ytd": -35.5,
+                "value": 45.37,
+                "as_of": "2026-12-09",
+                "chg_1d": 1.0,
+                "chg_1w": 2.5,
+                "chg_ytd": -35.3,
                 "pct_change": true,
                 "is_yield": false,
                 "provenance": "hard"
               },
               {
                 "label": "Copper ($/lb, front-month)",
-                "value": 5.58,
-                "as_of": "2026-12-08",
-                "chg_1d": 2.0,
-                "chg_1w": 1.4,
-                "chg_ytd": -0.9,
+                "value": 5.62,
+                "as_of": "2026-12-09",
+                "chg_1d": 2.1,
+                "chg_1w": 0.5,
+                "chg_ytd": -0.2,
                 "pct_change": true,
                 "is_yield": false,
                 "provenance": "hard"
@@ -7569,11 +7619,11 @@
             "rows": [
               {
                 "label": "S&P 500",
-                "value": 7253.0,
+                "value": 7257.0,
                 "as_of": "2026-12-08",
-                "chg_1d": 31.0,
-                "chg_1w": -151.0,
-                "chg_ytd": 408.0,
+                "chg_1d": 35.0,
+                "chg_1w": -147.0,
+                "chg_ytd": 412.0,
                 "is_yield": false,
                 "provenance": "hard"
               }
@@ -7591,7 +7641,7 @@
         "upper": 4.0,
         "midpoint": 3.875,
         "display": "3.75\u20134.00%",
-        "as_of": "2026-12-08"
+        "as_of": "2026-12-09"
       },
       "actual_path": [
         {
@@ -8961,168 +9011,96 @@
         {
           "date": "2026-12-08",
           "midpoint": 3.875
+        },
+        {
+          "date": "2026-12-09",
+          "midpoint": 3.875
         }
       ],
       "replication": {
         "available": true,
-        "source": "CME FedWatch End-of-Day API",
-        "method": "CME FedWatch EOD \u2014 binary-tree probabilities (authoritative source)",
-        "reporting_date": "2026-12-07",
-        "anchor_midpoint": 3.875,
-        "anchor_source": "FRED DFEDTARU/DFEDTARL (as of 2026-12-08)",
-        "current_range_bp": [
-          375,
-          400
-        ],
-        "anchor_effr": 3.875,
+        "method": "Option A interim \u2014 ZQ futures, grid-constrained fit (CME FedWatch API to swap in)",
+        "anchor_effr": 3.89,
         "next_meeting": "2026-12-09",
         "next_meeting_outcomes": [
           {
             "outcome": "Hold",
             "moves": 0,
-            "prob": 0.0
+            "prob": 0.0044
           },
           {
             "outcome": "1 hike",
             "moves": 1,
-            "prob": 0.9559
-          },
-          {
-            "outcome": "2 hikes",
-            "moves": 2,
-            "prob": 0.0441
+            "prob": 0.9956
           }
         ],
         "checkpoints": [
           {
             "label": "Next meeting",
             "date": "2026-12-09",
-            "implied_rate": 4.125,
+            "implied_rate": 4.14,
             "net_moves": 1.0,
-            "expected_rate": 4.136,
-            "modal_rate": 4.125,
-            "modal_range_bp": [
-              400,
-              425
-            ],
-            "net_moves_expected": 1.04,
             "distribution": [
               {
                 "outcome": "1 hike",
                 "moves": 1,
-                "prob": 0.9559
-              },
-              {
-                "outcome": "2 hikes",
-                "moves": 2,
-                "prob": 0.0441
+                "prob": 0.9956
               }
-            ]
+            ],
+            "expected_rate": 4.136,
+            "modal_rate": 4.125,
+            "net_moves_expected": 1.04
           }
         ],
-        "year_end_implied": 4.125,
+        "year_end_implied": 4.14,
         "moves_priced_year_end": 1.0,
-        "year_end_expected": 4.136,
-        "year_end_modal": 4.125,
-        "year_end_sigma": 0.0513,
-        "moves_priced_year_end_expected": 1.04,
         "now_curve": [
           {
-            "date": "2026-12-08",
-            "rate": 3.875
+            "date": "2026-12-09",
+            "rate": 3.89
           },
           {
             "date": "2026-12-09",
-            "rate": 4.125
-          }
-        ],
-        "now_curve_modal": [
-          {
-            "date": "2026-12-08",
-            "rate": 3.875
-          },
-          {
-            "date": "2026-12-09",
-            "rate": 4.125
-          }
-        ],
-        "now_curve_expected": [
-          {
-            "date": "2026-12-08",
-            "rate": 3.875
-          },
-          {
-            "date": "2026-12-09",
-            "rate": 4.136
+            "rate": 4.14
           }
         ],
         "repricing_since_2025": {
           "reporting_date": "2025-12-31",
-          "end2025_year_end": 3.125,
+          "end2025_year_end": 3.14,
           "moves_added": 4.0,
-          "year_end_expected": 3.0412,
-          "year_end_modal": 3.125,
-          "moves_added_expected": 4.38,
           "curve": [
             {
-              "date": "2026-12-08",
-              "rate": 3.125
+              "date": "2026-12-09",
+              "rate": 3.64
             },
             {
               "date": "2026-12-09",
-              "rate": 3.125
+              "rate": 3.14
             }
           ],
-          "curve_expected": [
-            {
-              "date": "2026-12-08",
-              "rate": 3.0412
-            },
-            {
-              "date": "2026-12-09",
-              "rate": 3.0412
-            }
-          ]
+          "year_end_expected": 3.0412,
+          "year_end_modal": 3.125,
+          "moves_added_expected": 4.38
         },
-        "meetings": [
+        "best_path_moves": [
+          1
+        ],
+        "chain": [
           {
-            "date": "2026-12-09",
-            "reporting_date": "2026-12-07",
-            "modal_range_bp": [
-              400,
-              425
-            ],
-            "modal_rate": 4.125,
-            "expected_rate": 4.136,
-            "sigma": 0.0513,
-            "net_moves_expected": 1.04,
-            "distribution": [
-              {
-                "outcome": "1 hike",
-                "moves": 1,
-                "prob": 0.9559
-              },
-              {
-                "outcome": "2 hikes",
-                "moves": 2,
-                "prob": 0.0441
-              }
-            ],
-            "ranges": [
-              {
-                "lo": 400,
-                "hi": 425,
-                "prob": 0.95593
-              },
-              {
-                "lo": 425,
-                "hi": 450,
-                "prob": 0.04407
-              }
-            ]
+            "meeting": "2026-12-09",
+            "ticker": "ZQZ26.CBT",
+            "price": 95.92749786376953,
+            "implied_avg": 4.0725,
+            "best_level": 4.14
           }
         ],
-        "engine": "cme"
+        "engine": "zq",
+        "cme_fallback_reason": "no CME forecasts for run-date year",
+        "anchor_midpoint": 3.875,
+        "year_end_expected": 4.136,
+        "year_end_modal": 4.125,
+        "year_end_sigma": 0.0513,
+        "moves_priced_year_end_expected": 1.04
       },
       "next_meeting_odds": {
         "meeting": "2026-12-09",
@@ -9130,12 +9108,12 @@
         "label": "Chance of a rate hike at the Dec 9 meeting",
         "futures": {
           "source": "CME FedWatch (fed funds futures)",
-          "as_of": "2026-12-07",
-          "value": 1.0,
-          "p_hike": 1.0,
+          "as_of": null,
+          "value": 0.9956,
+          "p_hike": 0.9956,
           "p_cut": 0,
-          "p_hold": 0.0,
-          "p_move": 1.0
+          "p_hold": 0.0044,
+          "p_move": 0.9956
         },
         "kalshi": {
           "source": "Kalshi",
@@ -10055,7 +10033,7 @@
               "cpi": "2026-10-01",
               "core": "2026-10-01",
               "ten": "2026-12-08",
-              "pol": "2026-12-08"
+              "pol": "2026-12-09"
             },
             "pol_display": "3.75\u20134.00",
             "pol_range": {
@@ -10101,7 +10079,7 @@
               "cpi": "2026-10-01",
               "core": "2026-10-01",
               "ten": "2026-11-01",
-              "pol": "2026-12-07"
+              "pol": "2026-12-08"
             }
           },
           {
@@ -10111,7 +10089,7 @@
             "unemp": 8.3,
             "cpi": 3.2,
             "core": 1.7,
-            "ten": 4.89,
+            "ten": 4.82,
             "pol": 2.5,
             "asof": "Nov 2026",
             "dates": {
@@ -10120,7 +10098,7 @@
               "unemp": "2026-10-01",
               "cpi": "2026-11-01",
               "core": "2026-11-01",
-              "ten": "2026-10-01",
+              "ten": "2026-11-01",
               "pol": "2026-12-08"
             }
           },
@@ -10219,7 +10197,7 @@
               "gdp": "2026-07-01",
               "cpi": "2026-10-01",
               "ten": "2026-11-01",
-              "pol": "2026-12-08"
+              "pol": "2026-12-09"
             }
           },
           {
