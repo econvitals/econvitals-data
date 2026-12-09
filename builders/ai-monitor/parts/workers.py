@@ -3,10 +3,12 @@
 
 jobs.json has two layers, and this part owns only the second:
 
-  1. THE SURVEY MEASURES (meta, charts, young, young_summary, dated) — built from Current
+  1. THE SURVEY MEASURES (meta, charts, young, young_summary, base2019, dated) — built from Current
      Population Survey microdata on a Mac, monthly, by econvitals/site
      `lab/ai-monitor/pipeline/build_jobs.py` (it needs the IPUMS microdata cache and pandas, so it
      cannot run here). This part never changes them: it carries them forward byte for byte.
+     Since 2026-12-09 that layer holds the young-worker figures on both of the page's benchmarks:
+     November 2022 at the top level, as before, and the 2019 average under `base2019`.
   2. `postings` — Indeed Hiring Lab's AI tracker (the share of U.S. job postings that mention AI),
      read from Indeed's own public repository (CC BY 4.0), reduced to the last reading of each
      month, in the shape of the site's chart files. (The repository's README also describes a
