@@ -1,0 +1,356 @@
+{
+ "as_of": "2026-12-08",
+ "checked": "Every item was opened at its own address on December 8, 2026, and each quotation was matched by program against the saved text of the page. Items marked “via” quote a figure from a secondary source because the original could not be opened; items marked “bank” are public pages of financial firms, listed because Jason Furman’s published table lists them.",
+ "groups": [
+  {
+   "id": "productivity",
+   "title": "How much will AI add to productivity growth?",
+   "unit": "percentage points added to annual productivity growth",
+   "outcome": {
+    "label": "U.S. nonfarm business labor productivity has grown 2.3% a year since the business-cycle peak at the end of 2019, against 1.5% a year from 2007 to 2019 and 2.2% a year since 1947. That is all productivity growth, not the part due to AI; the Federal Reserve staff’s review judges AI’s part small so far.",
+    "value": 2.3,
+    "asof": "2026 Q3",
+    "source": "Bureau of Labor Statistics, Productivity and Costs",
+    "url": "https://www.bls.gov/productivity/",
+    "chart": "productivity-by-cycle",
+    "value_unit": "percent a year, total labor productivity growth, 2019 Q4 to 2026 Q3"
+   },
+   "items": [
+    {
+     "who": "Daron Acemoglu",
+     "org": "Massachusetts Institute of Technology",
+     "date": "2024-04",
+     "claim": "AI adds about 0.07 percentage point a year to total factor productivity growth over the next 10 years (no more than 0.71% in total).",
+     "value": 0.07,
+     "horizon": "next 10 years",
+     "measure": "total factor productivity, United States",
+     "quote": "no more than 0.71% in total—or approximately a 0.07% increase in TFP growth annually",
+     "url": "https://economics.mit.edu/sites/default/files/2024-04/The%20Simple%20Macroeconomics%20of%20AI.pdf",
+     "where": "Introduction, page 4 of the version dated April 5, 2024 (“The Simple Macroeconomics of AI”)."
+    },
+    {
+     "who": "Congressional Budget Office",
+     "org": "as reported by Jason Furman, Econvitals and PIIE",
+     "date": "2026-02",
+     "claim": "CBO’s February 2026 outlook adds 0.1 percentage point a year for AI. CBO’s own page could not be opened for this table, so the figure is quoted from Furman’s post.",
+     "value": 0.1,
+     "horizon": "2026–2036",
+     "measure": "total factor productivity, nonfarm business, United States",
+     "quote": "The U.S. Congressional Budget Office (CBO) added 0.1 percentage point to its forecast of annual productivity growth.",
+     "url": "https://www.piie.com/blogs/realtime-economics/2026/ai-will-help-budgets-unlikely-save-them",
+     "where": "Paragraph beginning “A few countries do explicitly include an AI boost”.",
+     "via": true,
+     "furman": true
+    },
+    {
+     "who": "Penn Wharton Budget Model",
+     "org": "University of Pennsylvania",
+     "date": "2025-09-08",
+     "claim": "AI raises the level of productivity and GDP 1.5% by 2035, about 0.15 percentage point a year, with the boost to growth peaking at 0.2 point in 2032.",
+     "value": 0.15,
+     "value_high": 0.2,
+     "horizon": "to 2035",
+     "measure": "total factor productivity, United States",
+     "quote": "AI’s boost to productivity growth is strongest in the early 2030s, with a peak annual contribution of 0.2 percentage points in 2032.",
+     "url": "https://budgetmodel.wharton.upenn.edu/issues/2025/9/8/projected-impact-of-generative-ai-on-future-productivity-growth",
+     "where": "Key points at the top of the brief; the 1.5% by 2035 is in the page’s summary line. The 0.15 a year is 1.5% spread over ten years, as in Furman’s table."
+    },
+    {
+     "who": "J.P. Morgan Asset Management",
+     "org": "Long-Term Capital Market Assumptions",
+     "date": "2026-11-10",
+     "claim": "AI adds about 0.4 percentage point a year to U.S. total factor productivity growth, and 0.5 point to labor productivity growth.",
+     "value": 0.4,
+     "value_high": 0.5,
+     "horizon": "next 10 to 15 years",
+     "measure": "total factor productivity, United States",
+     "quote": "AI will boost U.S. total factor productivity (TFP) growth by roughly 40 basis points (bps) above the pre-AI norm, to 1.2% annually",
+     "url": "https://privatebank.jpmorgan.com/apac/en/insights/markets-and-investing/a-brighter-productivity-outlook-for-the-ai-era",
+     "where": "“In brief” and the base-case paragraph.",
+     "bank": true
+    },
+    {
+     "who": "Francesco Filippucci, Peter Gal, Katharina Laengle and Matthias Schief",
+     "org": "OECD (SUERF Policy Brief 1283)",
+     "date": "2025-10",
+     "claim": "AI adds 0.4 to 1.3 percentage points a year to labor productivity growth in the most exposed economies, such as the United States and United Kingdom, depending on how fast it is adopted.",
+     "value": 0.4,
+     "value_high": 1.3,
+     "horizon": "next 10 years",
+     "measure": "labor productivity, United States and United Kingdom",
+     "quote": "the projected annual aggregate labour productivity growth ranges between 0.4-1.3 percentage points in countries with high AI exposure",
+     "url": "https://www.suerf.org/wp-content/uploads/2025/10/SUERF-Policy-Brief-1283_Filippucci-Gal-Laengle-Schief.pdf",
+     "where": "Summary on page 1."
+    },
+    {
+     "who": "Economists surveyed by Ezra Karger and coauthors",
+     "org": "Forecasting Research Institute; Federal Reserve Bank of Chicago Working Paper 2026-07",
+     "date": "2026-03",
+     "claim": "The median economist expects labor productivity growth in 2030 of 2.0% if AI progress is slow, 2.5% if moderate and 3.2% if rapid: 0.5 and 1.2 points more than in the slow case.",
+     "value": 0.5,
+     "value_high": 1.2,
+     "horizon": "2030",
+     "measure": "labor productivity, United States, relative to slow AI progress",
+     "quote": "For 2030, their median forecasts are 2.0% for the unconditional scenario, 2.0% for the slow, 2.5% for the moderate, and 3.2% for the rapid scenario",
+     "url": "https://www.chicagofed.org/-/media/publications/working-papers/2026/wp2026-07.pdf?sc_lang=en",
+     "where": "Section 3.5, “Key Results: Labor Productivity”."
+    },
+    {
+     "who": "Philippe Aghion and Simon Bunel",
+     "org": "published by the Federal Reserve Bank of San Francisco",
+     "date": "2024-06",
+     "claim": "A median of 0.68 percentage point a year from the task-based method (range 0.07 to 1.24), and 0.8 to 1.3 points by analogy with earlier technologies.",
+     "value": 0.68,
+     "value_low": 0.07,
+     "value_high": 1.24,
+     "horizon": "next 10 years",
+     "measure": "total factor productivity",
+     "quote": "between 0.07pp and 1.24pp, with a median estimate of 0.68pp",
+     "url": "https://www.frbsf.org/wp-content/uploads/AI-and-Growth-Aghion-Bunel.pdf",
+     "where": "Introduction, page 2; the abstract gives the 0.8 to 1.3 range."
+    },
+    {
+     "who": "Martin Baily, Erik Brynjolfsson and Anton Korinek",
+     "org": "Brookings Institution",
+     "date": "2023-05-10",
+     "claim": "An illustrative projection in which generative AI lifts the level of productivity and then adds one percentage point to its growth rate through faster innovation.",
+     "value": 1.0,
+     "horizon": "10 to 20 years",
+     "measure": "productivity, United States",
+     "quote": "a one percentage point boost in the rate of growth over the baseline rate",
+     "url": "https://www.brookings.edu/articles/machines-of-mind-the-case-for-an-ai-powered-productivity-boom/",
+     "where": "The paragraph describing the “Level+Growth” projection."
+    },
+    {
+     "who": "Joseph Briggs and Devesh Kodnani",
+     "org": "Goldman Sachs",
+     "date": "2023-04-05",
+     "claim": "Generative AI could lift labor productivity growth by about 1.5 percentage points a year over 10 years after wide adoption.",
+     "value": 1.5,
+     "horizon": "10 years after wide adoption",
+     "measure": "labor productivity, United States",
+     "quote": "lift productivity growth by 1.5 percentage points over a 10-year period",
+     "url": "https://www.goldmansachs.com/insights/articles/generative-ai-could-raise-global-gdp-by-7-percent",
+     "where": "First paragraph of the firm’s public article.",
+     "bank": true
+    },
+    {
+     "who": "Executives surveyed by Ivan Yotzov and coauthors",
+     "org": "Federal Reserve Bank of Atlanta Working Paper 2026-3",
+     "date": "2026-03-24",
+     "claim": "Executives in four countries expect AI to raise productivity at their firms by 1.4% in total over the next three years.",
+     "value": null,
+     "horizon": "next three years (a total, not an annual rate)",
+     "measure": "firms’ own productivity; United States, United Kingdom, Germany and Australia",
+     "quote": "forecasting AI will boost productivity by 1.4 percent, increase output by 0.8 percent, and cut employment by 0.7 percent",
+     "url": "https://www.atlantafed.org/research-and-data/publications/working-papers/2026/03/24/03-firm-data-on-ai",
+     "where": "Abstract."
+    },
+    {
+     "who": "Jason Furman",
+     "org": "Econvitals and PIIE",
+     "date": "2026-12-06",
+     "claim": "Official forecasters have not raised their numbers: of 16 advanced economies’ fiscal authorities, 13 project lower productivity growth than in 2019 and 3 the same.",
+     "value": null,
+     "horizon": "official long-term projections",
+     "measure": "official productivity assumptions, 16 advanced economies",
+     "quote": "13 are now projecting lower productivity growth than they did in 2019 and the other 3 are projecting the same productivity growth as they were back then",
+     "url": "https://www.piie.com/blogs/realtime-economics/2026/ai-will-help-budgets-unlikely-save-them",
+     "where": "First paragraph.",
+     "furman": true
+    }
+   ]
+  },
+  {
+   "id": "capex",
+   "title": "How much will be spent on the buildout?",
+   "unit": "billions of dollars a year",
+   "outcome": {
+    "label": "Microsoft, Alphabet, Amazon, Meta and Oracle together reported $566 billion of capital spending in the four quarters through the second quarter of 2026, up from $482 billion in the four quarters through the first. This is the five companies’ worldwide spending, a different measure from U.S. data-center investment in the national accounts.",
+    "value": 566.4,
+    "asof": "2026 Q2",
+    "source": "Company 10-K and 10-Q filings, Securities and Exchange Commission (EDGAR)",
+    "url": "https://www.sec.gov/edgar/search/",
+    "chart": "hyperscaler-cash-flow-capex",
+    "value_unit": "billions of dollars, four-quarter total"
+   },
+   "items": [
+    {
+     "who": "Eirik Brandsaas, Daniel Garcia, Robert Kurtzman, Joseph Nichols and Adelia Zytek",
+     "org": "Federal Reserve Board, FEDS 2025-109",
+     "date": "2025-12-22",
+     "claim": "U.S. data-center investment reaches $370 billion at an annual rate by the second quarter of 2026, and $360 billion to $930 billion in 2027 depending on how many new projects are announced.",
+     "value": 370,
+     "value_low": 360,
+     "value_high": 930,
+     "horizon": "2026 Q2; range for 2027",
+     "measure": "U.S. data-center investment, billions of dollars at an annual rate",
+     "quote": "the mean forecast indicating that investment will increase to $370 billion annualized by 2026:Q2",
+     "url": "https://www.federalreserve.gov/econres/feds/estimating-aggregate-data-center-investment-with-project-level-data.htm",
+     "where": "Abstract."
+    },
+    {
+     "who": "Nick Carollo, Leland D. Crane, Daniel Garcia Molina and Joseph Nichols",
+     "org": "Federal Reserve Board, FEDS 2026-074",
+     "date": "2026-11-12",
+     "claim": "On plans announced as of May 2026 and a steady flow of new ones, measured data-center investment rises from about $100 billion in 2024 to more than $880 billion by the end of 2027.",
+     "value": 880,
+     "horizon": "end of 2027",
+     "measure": "U.S. data-center investment including equipment, billions of dollars",
+     "quote": "from about $100 billion in 2024 to over $880 billion by the end of 2027, exceeding 2 percent of GDP",
+     "url": "https://www.federalreserve.gov/econres/feds/artificial-intelligence-and-the-us-economy-current-evidence.htm",
+     "where": "Section 3, PDF page 7."
+    },
+    {
+     "who": "Stijn Van Nieuwerburgh",
+     "org": "Brookings Papers on Economic Activity, fall 2026",
+     "date": "2026-09-24",
+     "claim": "Investment in data-center buildings, power, networking and chips totals $10.3 trillion from 2025 to 2032, an average of 3.63% of GDP a year.",
+     "value": null,
+     "horizon": "2025–2032 (a total, not an annual figure)",
+     "measure": "U.S. AI investment, $10.3 trillion in total",
+     "quote": "will total an enormous $10.3 trillion from 2025 to 2032, or an average of 3.63% of U.S. gross domestic product per year",
+     "url": "https://www.brookings.edu/articles/financing-the-ai-buildout/",
+     "where": "Brookings summary of the conference paper, third paragraph."
+    },
+    {
+     "who": "Wall Street analysts",
+     "org": "consensus estimates, by monthly vintage",
+     "date": "2024-02",
+     "claim": "What analysts expected the five largest spenders (Microsoft, Alphabet, Amazon, Meta and Oracle) to invest in 2028, as that forecast was revised each month from February 2024. The numbers are drawn from the Econvitals chart, not repeated here.",
+     "value": null,
+     "horizon": "2028",
+     "measure": "capital spending of five firms, billions of dollars",
+     "quote": null,
+     "url": null,
+     "chart": "ai-capex-2028-consensus",
+     "where": "Econvitals chart file ai-capex-2028-consensus (referenced, not retyped)."
+    }
+   ]
+  },
+  {
+   "id": "jobs",
+   "title": "What will AI do to jobs?",
+   "unit": null,
+   "outcome": {
+    "label": "The U.S. unemployment rate was 4.0% in November 2026. For recent college graduates it was 5.2% in the third quarter of 2026, according to the Federal Reserve Bank of New York.",
+    "value": 4.0,
+    "asof": "November 2026",
+    "source": "Bureau of Labor Statistics, Current Population Survey",
+    "url": "https://www.bls.gov/cps/",
+    "chart": "labor-underutilization-u3-u6",
+    "value_unit": "percent, unemployment rate",
+    "more": [
+     {
+      "label": "Unemployment rate of recent college graduates",
+      "value": 5.2,
+      "asof": "2026 Q3",
+      "source": "Federal Reserve Bank of New York, The Labor Market for Recent College Graduates",
+      "url": "https://www.newyorkfed.org/research/college-labor-market"
+     }
+    ]
+   },
+   "items": [
+    {
+     "who": "Dario Amodei",
+     "org": "Anthropic (chief executive), interviewed by Axios",
+     "date": "2025-05-28",
+     "claim": "AI could eliminate half of entry-level white-collar jobs and push unemployment to 10% to 20% within one to five years. The words are Axios’s report of the interview.",
+     "value": null,
+     "horizon": "by mid-2026 to mid-2030",
+     "measure": "U.S. unemployment rate of 10–20%",
+     "quote": "AI could wipe out half of all entry-level white-collar jobs — and spike unemployment to 10-20% in the next one to five years",
+     "url": "https://www.axios.com/2025/05/28/ai-jobs-white-collar-unemployment-anthropic",
+     "where": "First paragraph of the Axios column."
+    },
+    {
+     "who": "Andy Jassy",
+     "org": "Amazon (chief executive), message to employees",
+     "date": "2025-06-17",
+     "claim": "Amazon expects generative AI to reduce its corporate workforce over the next few years.",
+     "value": null,
+     "horizon": "next few years",
+     "measure": "Amazon’s corporate workforce",
+     "quote": "in the next few years, we expect that this will reduce our total corporate workforce as we get efficiency gains from using AI extensively across the company",
+     "url": "https://www.aboutamazon.com/news/company-news/amazon-ceo-andy-jassy-on-generative-ai",
+     "where": "The paragraph beginning “As we roll out more Generative AI and agents”."
+    },
+    {
+     "who": "World Economic Forum",
+     "org": "Future of Jobs Report 2025",
+     "date": "2025-01-08",
+     "claim": "All the trends the report covers, technology among them, create 170 million jobs worldwide by 2030 and displace 92 million, a net gain of 78 million.",
+     "value": null,
+     "horizon": "2030",
+     "measure": "jobs worldwide",
+     "quote": "projected to generate 170 million new jobs by 2030, while displacing 92 million others",
+     "url": "https://www.weforum.org/press/2025/01/future-of-jobs-report-2025-78-million-new-job-opportunities-by-2030-but-urgent-upskilling-needed-to-prepare-workforces/",
+     "where": "First bullet of the press release."
+    },
+    {
+     "who": "Kristalina Georgieva",
+     "org": "International Monetary Fund (managing director), IMF Blog",
+     "date": "2024-01-14",
+     "claim": "Almost 40% of jobs worldwide, and about 60% in advanced economies, are exposed to AI; about half of the exposed jobs may benefit. This is a statement of exposure, not a forecast of job losses.",
+     "value": null,
+     "horizon": "not dated",
+     "measure": "share of employment exposed to AI",
+     "quote": "almost 40 percent of global employment is exposed to AI",
+     "url": "https://www.imf.org/en/Blogs/Articles/2024/01/14/ai-will-transform-the-global-economy-lets-make-sure-it-benefits-humanity",
+     "where": "Section “Reshaping the Nature of Work”."
+    },
+    {
+     "who": "Joseph Briggs and Devesh Kodnani",
+     "org": "Goldman Sachs",
+     "date": "2023-04-05",
+     "claim": "Generative AI could expose the equivalent of 300 million full-time jobs worldwide to automation; most jobs are only partly exposed and more likely to be complemented than replaced.",
+     "value": null,
+     "horizon": "not dated",
+     "measure": "full-time-equivalent jobs exposed worldwide",
+     "quote": "could expose the equivalent of 300 million full-time jobs to automation",
+     "url": "https://www.goldmansachs.com/insights/articles/generative-ai-could-raise-global-gdp-by-7-percent",
+     "where": "Second paragraph of the firm’s public article.",
+     "bank": true
+    },
+    {
+     "who": "Economists surveyed by Ezra Karger and coauthors",
+     "org": "Forecasting Research Institute; Federal Reserve Bank of Chicago Working Paper 2026-07",
+     "date": "2026-03",
+     "claim": "The median economist expects the unemployment rate to stay about where it is, with the nature of work changing and labor’s share of income falling.",
+     "value": null,
+     "horizon": "2030 and 2050",
+     "measure": "U.S. unemployment rate",
+     "quote": "Overall, economists project that unemployment will remain remarkably stable",
+     "url": "https://www.chicagofed.org/-/media/publications/working-papers/2026/wp2026-07.pdf?sc_lang=en",
+     "where": "Section 3.5, “Other Outcomes”."
+    },
+    {
+     "who": "Executives surveyed by Ivan Yotzov and coauthors",
+     "org": "Federal Reserve Bank of Atlanta Working Paper 2026-3",
+     "date": "2026-03-24",
+     "claim": "Executives expect AI to cut employment at their firms by 0.7% over the next three years; their employees expect it to raise employment by 0.5%.",
+     "value": -0.7,
+     "horizon": "next three years",
+     "measure": "percent change in firms’ own employment",
+     "quote": "forecasting AI will boost productivity by 1.4 percent, increase output by 0.8 percent, and cut employment by 0.7 percent",
+     "url": "https://www.atlantafed.org/research-and-data/publications/working-papers/2026/03/24/03-firm-data-on-ai",
+     "where": "Abstract."
+    },
+    {
+     "who": "Service firms in the New York Fed’s regional survey",
+     "org": "Federal Reserve Bank of New York, Liberty Street Economics",
+     "date": "2025-09-04",
+     "claim": "In August 2025, 13% of service firms expected to lay workers off because of AI within six months. A year later 4% reported having done so in the previous six months.",
+     "value": 13,
+     "horizon": "six months",
+     "measure": "percent of service firms expecting AI layoffs",
+     "quote": "13 percent of service firms anticipate layoffs over the next six months",
+     "url": "https://libertystreeteconomics.newyorkfed.org/2025/09/are-businesses-scaling-back-hiring-due-to-ai/",
+     "where": "The paragraph beginning “Only 1 percent of service firms”. The 4% a year later: “Businesses Are Using AI to Transform Work, Not Cut Jobs”, September 1, 2026, the paragraph beginning “As in past years”.",
+     "outcome_note": "4% of service firms reported layoffs because of AI in the August 2026 survey.",
+     "outcome_url": "https://libertystreeteconomics.newyorkfed.org/2026/09/businesses-are-using-ai-to-transform-work-not-cut-jobs/"
+    }
+   ]
+  }
+ ]
+}
