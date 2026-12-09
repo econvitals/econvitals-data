@@ -21,12 +21,12 @@ Where each row comes from
     data centers   chart file office-data-center-construction (Census C30) over BEA GDP
     imports        chart file data-center-imports-monthly (Census/BEA) over BEA GDP
     stocks         chart file us-stock-market-value-gdp (Federal Reserve Z.1 over BEA GDP)
-    seven firms    lab/ai-monitor/markets.json, if another part has built it (left out if not)
+    seven firms    lab/ai-monitor/markets.json `seven.share`, if the Markets part has built it (left out if not)
     electricity    BLS CPI flat files (download.bls.gov; never api.bls.gov)
     productivity   BLS productivity flat file (download.bls.gov)
     unemployment   chart files unemployment-rate-10yr-ma (history) + unemployment-rate (latest)
     jobs vs trend  tools/trend-gaps/industries.json (this repo; the Industries data file)
-    survey rows    lab/ai-monitor/jobs.json, if another part has built it (left out if not)
+    survey rows    lab/ai-monitor/jobs.json `charts.recent_grad_gap` and `charts.share_losing`, if the Jobs part has built it
 
 A source that fails tonight: the row is carried forward from the file already published and
 `meta.warnings` says so; with no earlier file the build raises. Standard library only.
@@ -318,49 +318,58 @@ def row_stocks() -> dict:
         points=pts)
 
 
-def row_seven() -> dict | None:
-    """The seven largest AI companies' share of U.S. stock-market value, from the Markets part's file,
-    if it is there and carries the series in the agreed place: a chart-file-shaped object under
-    `overview.seven_share` (or top-level `seven_share`) with a `share` (or first) column."""
-    f = REPO / "lab" / "ai-monitor" / "markets.json"
-    if not f.exists():
-        return None
+def _part_file(name: str) -> dict | None:
+    """Another part's built file, if it is in this checkout (the lead re-runs this builder after
+    merging the parts). Never fatal: a row that depends on it is simply left out."""
+    f = REPO / "lab" / "ai-monitor" / name
     try:
-        m = json.loads(f.read_text())
-        c = (m.get("overview") or {}).get("seven_share") or m.get("seven_share")
-        if not c or not c.get("data"):
-            return None
-        col = "share" if "share" in c.get("columns", []) else c["columns"][0]
-        pts = col_points(c, col)
-        if len(pts) < 12:
+        return json.loads(f.read_text()) if f.exists() else None
+    except Exception:                                # noqa: BLE001
+        return None
+
+
+def row_seven() -> dict | None:
+    """The seven largest AI companies' share of U.S. stock-market value: `seven.share` in the Markets
+    part's markets.json (a chart-file-shaped daily series from November 30, 2022). The board reads
+    the last reading of each month, so a year is twelve readings like the other monthly rows."""
+    m = _part_file("markets.json")
+    try:
+        c = m["seven"]["share"]
+        col = "share" if "share" in c["columns"] else c["columns"][0]
+        last = {}
+        for d, v in col_points(c, col):
+            last[d[:7]] = (d, v)                     # ascending dates: the month's last reading wins
+        pts = [last[k] for k in sorted(last)]
+        if len(pts) < 13 or not c.get("sourceUrl"):
             return None
         return dict(
             id="seven", label="Seven AI companies", what="The seven largest AI companies’ share of U.S. stock-market value",
-            units=c.get("units", "Percent"), unit="%", decimals=1, freq=c.get("freq", "monthly"), tab="mkt", tab_label="Markets",
-            source=c.get("source", "Company filings and market prices"), source_url=c.get("source_url") or c.get("sourceUrl") or "",
-            note=c.get("note", ""), points=pts)
+            units="Percent of U.S. stock-market value", unit="%", decimals=1, freq="monthly", date_fmt="day", tab="mkt", tab_label="Markets",
+            source=c["source"].replace("; Econvitals calculations.", "").rstrip("."), source_url=c["sourceUrl"],
+            note="The last reading of each month, from November 30, 2022. " + c.get("note", ""), points=pts)
     except Exception:                                # noqa: BLE001 — another part's file; never fatal
         return None
 
 
 def survey_rows() -> list[dict]:
-    """Rows another part offers the board: `overview_rows` in lab/ai-monitor/jobs.json, a list of
-    {id, label, what, units, unit, decimals, freq, source, source_url, note, points: [[date, value]]}."""
-    f = REPO / "lab" / "ai-monitor" / "jobs.json"
+    """Two survey measures from the Jobs part's jobs.json (`charts.recent_grad_gap`, `charts.share_losing`)."""
+    j = _part_file("jobs.json")
     out = []
-    if not f.exists():
-        return out
-    try:
-        for r in json.loads(f.read_text()).get("overview_rows") or []:
-            pts = [(str(d), float(v)) for d, v in r["points"] if v is not None]
-            if len(pts) < 12 or not r.get("source_url"):
+    spec = [("recent_grad_gap", "gap", "jobs-grad-gap", "Recent-graduate unemployment gap",
+             "Unemployment rate of recent college graduates minus the rate for all workers", "Percentage points, 12-month average", "pp", 1),
+            ("share_losing", "top", "jobs-share-losing", "Exposed occupations losing jobs",
+             "Share of heavily exposed occupations losing jobs", "Percent of occupations", "%", 1)]
+    for key, col, rid, label, what, units, unit, dec in spec:
+        try:
+            c = j["charts"][key]
+            pts = col_points(c, col)
+            if len(pts) < 24 or not c.get("sourceUrl"):
                 continue
-            out.append(dict(id="jobs-" + re.sub(r"[^a-z0-9]+", "-", str(r["id"]).lower()), label=r["label"], what=r["what"],
-                            units=r["units"], unit=r.get("unit", "%"), decimals=int(r.get("decimals", 1)),
-                            freq=r.get("freq", "monthly"), tab="jobs", tab_label="Jobs", source=r["source"],
-                            source_url=r["source_url"], note=r.get("note", ""), points=sorted(pts)))
-    except Exception:                                # noqa: BLE001
-        return []
+            out.append(dict(id=rid, label=label, what=what, units=units, unit=unit, decimals=dec, freq="monthly",
+                            tab="jobs", tab_label="Jobs", source=c["source"].replace("; Econvitals calculations.", "").rstrip("."),
+                            source_url=c["sourceUrl"], note=c.get("note", ""), points=pts))
+        except Exception:                            # noqa: BLE001
+            continue
     return out
 
 
@@ -527,6 +536,8 @@ def read_by_rule(row: dict) -> dict:
     same_span = [vals[i] - vals[i - k] for i in range(k, len(vals))] if k > 0 else []
     out = {key: row[key] for key in ("id", "label", "what", "units", "unit", "decimals", "freq", "tab", "tab_label",
                                      "source", "source_url", "note")}
+    if row.get("date_fmt"):
+        out["date_fmt"] = row["date_fmt"]
     out.update(
         latest=round(v_last, 4), date=d_last,
         record_start=rec[0][0], n=len(rec),
@@ -557,6 +568,7 @@ def read_by_rule(row: dict) -> dict:
     out["chart"] = dict(
         title=row["what"], type="line", freq="monthly" if row["freq"] == "biweekly" else row["freq"],
         units=row["units"], source=row["source"] + ("." if row["id"] in ("use", "unemployment") else "; Econvitals calculations."),
+        source_url=row["source_url"],
         note=row["note"], series=[dict(col="value", label=row["label"])], columns=["value"],
         data=[dict(date=d, value=round(v, dec)) for d, v in rec],
         latest=dict(value=dict(date=d_last, value=round(v_last, dec))))
