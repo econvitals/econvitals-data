@@ -656,7 +656,7 @@ def build_predictions(warnings: list) -> dict:
     picks = [p for p in d.get("picks", []) if p.get("bucket") == "science_ai" and isinstance(p.get("prob"), (int, float))]
     if not picks:
         raise RuntimeError("predictions-spotlight.json: no AI contracts")
-    urls = {"Polymarket": "https://polymarket.com/event/{t}", "Kalshi": "https://kalshi.com/markets/{t}"}
+    urls = {"Polymarket": "https://polymarket.com/market/{t}", "Kalshi": "https://kalshi.com/markets/{t}"}
     return {"updated": d.get("updated"),
             "picks": [{"question": p["question"], "venue": p["venue"], "prob": p["prob"], "close": p.get("close"),
                        "why": p.get("why"),
