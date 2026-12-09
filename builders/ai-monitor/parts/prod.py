@@ -23,9 +23,16 @@ adoption and usage sources, each from its publisher:
   openai     OpenAI Signals (cdn.openai.com/signals/data-download-csv.zip, CC BY 4.0): the
              work-related share of consumer ChatGPT messages, United States and all countries,
              monthly; and the topics of U.S. messages, quarterly.
+             The index begins in July 2023 on Ramp's page; FRED's copy is dated from January
+             2023 with six empty rows. Ramp's four size groups keep Ramp's names, and the note
+             under the chart says which FRED names correspond (`RAMP_SIZES`).
   dated      Survey figures quoted from named public pages with their dates (the page marks these
              with a diamond): the Real-Time Population Survey tracker, Gallup, Pew. Typed in below
              from the pages as read on the `checked` date; nothing here scrapes them.
+
+NO 2019 VALUE IS EVER INVENTED. The page's benchmark is the 2019 average (November 2022 as the
+option), and none of these series reaches back that far: `benchmark.series` lists each one's first
+reading, which is what the page measures it from under either setting, and says so.
 
 A FAILED SOURCE IS CARRIED FORWARD AND SAID SO. Each block is fetched on its own; when one fails
 its last published block is kept from the existing output and the failure is written to
@@ -67,6 +74,15 @@ def _get(url, headers=UA, timeout=90, stream=False):
     r = requests.get(url, headers=headers, timeout=timeout, stream=stream)
     r.raise_for_status()
     return r
+
+
+_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
+           "October", "November", "December"]
+
+
+def _month_name(iso):
+    """'2023-07-01' → 'July 2023'."""
+    return f"{_MONTHS[int(iso[5:7]) - 1]} {iso[:4]}"
 
 
 def _pct(v):
@@ -280,8 +296,18 @@ def build_btos() -> dict:
 
 # ── Ramp AI Index ───────────────────────────────────────────────────────────────────────────────
 RAMP_PAGE = "https://ramp.com/data/ai-index"
-RAMP_SIZES = [("1. Micro-SMB (MIC)", "micro", "Micro"), ("2. SMB", "small", "Small"),
-              ("3. Mid-Market (MM)", "mid", "Mid-market"), ("4. Enterprise (ENT)", "ent", "Enterprise")]
+# Ramp's own four size groups, in Ramp's order, with the plain label this page prints. FRED carries
+# three of them under other names (checked value by value on 2026-12-09): its "Small Businesses"
+# (RAMPAISMB) is Ramp's Micro-SMB, its "Medium-Sized Businesses" (RAMPAIMIDMARKET) is Ramp's SMB and
+# its "Large Businesses" (RAMPAIENTERPRISE) is Ramp's Mid-Market; Ramp's Enterprise group is not on
+# FRED. The fourth field is FRED's name for the same series, for the note a reader sees.
+RAMP_SIZES = [("1. Micro-SMB (MIC)", "micro", "Micro businesses", "Small Businesses"),
+              ("2. SMB", "small", "Small businesses", "Medium-Sized Businesses"),
+              ("3. Mid-Market (MM)", "mid", "Mid-market businesses", "Large Businesses"),
+              ("4. Enterprise (ENT)", "ent", "Enterprise businesses", None)]
+# Ramp's page carries the index from July 2023. FRED dates its copy from January 2023, but its rows
+# for January to June 2023 are empty (read 2026-12-09), so there is no first half of 2023 to add.
+# If Ramp's page ever starts earlier, the series here starts earlier by itself.
 
 
 def build_ramp() -> dict:
@@ -300,7 +326,7 @@ def build_ramp() -> dict:
     by_size = {}
     for r in block("adoptionSize"):
         by_size.setdefault(r["business_size"], {})[r["date_month"]] = round(float(r["adoption_rate_pct"]), 2)
-    if len(overall) < 24 or not all(k in by_size for k, _, _ in RAMP_SIZES):
+    if len(overall) < 24 or not all(g[0] in by_size for g in RAMP_SIZES):
         raise RuntimeError("Ramp series came back short or with new size classes")
     if not all(0 < v < 100 for v in overall.values()):
         raise RuntimeError("Ramp adoption rate out of range")
@@ -308,21 +334,34 @@ def build_ramp() -> dict:
     data = []
     for d in dates:
         row = {"date": d, "all": overall[d]}
-        for k, col, _ in RAMP_SIZES:
+        for k, col, _, _ in RAMP_SIZES:
             row[col] = by_size[k].get(d)
         data.append(row)
+    first = dates[0]
+    fred = [(l, f) for _, _, l, f in RAMP_SIZES if f]
+    not_fred = [l for _, _, l, f in RAMP_SIZES if not f]
     ch = _chart(
         "aim-ramp-ai-index", "Businesses Paying for AI, Ramp AI Index", "Percent of businesses on Ramp",
         "Ramp AI Index.", RAMP_PAGE,
         "Share of U.S. businesses using Ramp’s corporate cards and bill payment that paid for an AI model, "
         "platform or tool in the month. Ramp’s customers are not a representative sample of U.S. firms, and "
         "the measure counts paid subscriptions and contracts only, not free tools or employees’ own accounts. "
-        "Size classes are Ramp’s.",
-        [{"col": "all", "label": "All businesses"}] + [{"col": c, "label": l} for _, c, l in RAMP_SIZES],
+        f"The index has no reading before {_month_name(first)}, its first month. "
+        "The four size groups are Ramp’s own: micro, small, mid-market and enterprise. "
+        "FRED’s copy of the index names three of them differently: "
+        + ", ".join(f"its “{f}” is Ramp’s {l.split()[0].lower()} group" for l, f in fred[:-1])
+        + f" and its “{fred[-1][1]}” is Ramp’s {fred[-1][0].split()[0].lower()} group; "
+        + f"Ramp’s {not_fred[0].split()[0].lower()} group is not on FRED. "
+        "FRED’s chart is dated from January 2023, but it holds no values before "
+        f"{_month_name(first)} either.",
+        [{"col": "all", "label": "All businesses"}] + [{"col": c, "label": l} for _, c, l, _ in RAMP_SIZES],
         data, "monthly")
     prev12 = overall.get(f"{int(dates[-1][:4]) - 1}{dates[-1][4:]}")
     return {"asof": dates[-1], "page": RAMP_PAGE, "chart": ch, "latest": overall[dates[-1]],
-            "change_12m": round(overall[dates[-1]] - prev12, 2) if prev12 is not None else None}
+            "change_12m": round(overall[dates[-1]] - prev12, 2) if prev12 is not None else None,
+            "first": {"date": first, "value": overall[first]},
+            "change_since_first": round(overall[dates[-1]] - overall[first], 2),
+            "sizes": [{"col": c, "label": l, "ramp_name": k, "fred_name": f} for k, c, l, f in RAMP_SIZES]}
 
 
 # ── Anthropic Economic Index ────────────────────────────────────────────────────────────────────
@@ -427,7 +466,10 @@ def build_openai() -> dict:
                "share_first": round(f[r["topic"]], 1) if r["topic"] in f else None}
               for r in tq if r["quarter"] == last]
     topics.sort(key=lambda t: -t["share"])
+    first_us = min(us)
+    ch["note"] += f" The series has no reading before {_month_name(first_us)}, the first month OpenAI publishes."
     return {"asof": dates[-1], "page": OAI_PAGE, "chart": ch,
+            "first": {"date": first_us, "value": round(us[first_us], 1)},
             "topics": {"quarter": last, "first_quarter": first, "rows": topics}}
 
 
@@ -477,6 +519,23 @@ def build() -> dict:
             out[name] = prev[name]
             warnings.append(f"{name}: not refreshed ({type(e).__name__}: {e}); showing the block published earlier")
     out["dated"] = DATED
+    # The page's benchmark is the 2019 average, with November 2022 as the option (Jason, 2026-12-09).
+    # None of these sources reaches back to either date for its current measure, so each is measured
+    # from its own first reading under both settings; the page prints these dates and never a 2019 value.
+    nat = out["btos"]["national"]["table"][0]
+    out["benchmark"] = {
+        "rule": "first reading",
+        "series": [
+            {"id": "btos", "name": "Census Bureau, firms using AI (widened question)", "first": nat["new_first_date"],
+             "earlier": {"name": "original question", "first": nat["old_first_date"], "last": nat["old_last_date"]}},
+            {"id": "ramp", "name": "Ramp AI Index", "first": out["ramp"].get("first", {}).get("date")
+                or out["ramp"]["chart"]["data"][0]["date"]},
+            {"id": "openai", "name": "OpenAI Signals, work-related share", "first": out["openai"].get("first", {}).get("date")
+                or next(r["date"] for r in out["openai"]["chart"]["data"] if r.get("us") is not None)},
+            {"id": "anthropic", "name": "Anthropic Economic Index", "first": None,
+             "note": "one month, " + out["anthropic"]["month"] + "; shown as a level, never a change"},
+        ],
+    }
     out["meta"] = {
         "built": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "warnings": warnings,
