@@ -10,8 +10,15 @@ daily Action (the lead wires it in; this file never edits a workflow).
 FOUR SECTIONS, each built on its own. A section whose source fails is carried forward from the published
 file and named in meta.warnings; the run fails only when a section fails AND there is nothing to carry.
 
-1. seven        Seven AI companies against the rest of the U.S. market, daily since November 30, 2022,
-                defined exactly as Jason Furman's post of 2026-11-09 ("The AI boom's two engines") and its
+1. seven        Seven AI companies against the rest of the U.S. market, daily since the first trading day
+                of 2019, on TWO bases (Jason, 2026-12-09: pre-COVID is the page's standard benchmark, with
+                November 2022 as the option): `bases["2019"]`, the average of 2019's trading days = 100,
+                and `bases["2022"]`, November 30, 2022 = 100. Each base carries its own index, the seven's
+                share of market value then and now, each company's market value then and now, and the
+                "extra gain" arithmetic. `daily` holds the dollar values behind both. The older keys
+                (`index`, `share`, `companies`, `totals`: November 30, 2022 only, starting that day) are
+                kept exactly as they were for the Overview part and for any copy of the page that
+                predates the two bases. Defined exactly as Jason Furman's post of 2026-11-09 ("The AI boom's two engines") and its
                 replication folder (econvitals/replication, posts/2026-11-09-ai-boom-two-engines,
                 data/SOURCES.md "stock_gain.csv") define them:
                   the seven   Nvidia, Microsoft, Alphabet, Amazon, Meta, Broadcom, Oracle
@@ -43,6 +50,7 @@ file and named in meta.warnings; the run fails only when a section fails AND the
 """
 from __future__ import annotations
 
+import bisect
 import csv
 import datetime as dt
 import io
@@ -61,6 +69,8 @@ OUT = "lab/ai-monitor/markets.json"
 UA = "Econvitals/1.0 (+https://econvitals.org; feedback@econvitals.org)"   # the SEC requires a contact
 BROWSER_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36"
 BASE = "2022-11-30"                                   # the day ChatGPT was released
+START = "2019-01-02"                                  # the first trading day of 2019: the daily series begins here
+PRICES_FROM = "2018-12-01"                            # a month of margin, so the market total has its 2018 Q4 anchor
 
 
 def http_get(url: str, *, headers: dict | None = None, timeout: float = 90, retries: int = 2) -> bytes:
@@ -109,9 +119,14 @@ SEVEN = {
     "AVGO": {"name": "Broadcom", "cik": 1730168, "shares": ("dei", "EntityCommonStockSharesOutstanding")},
     "ORCL": {"name": "Oracle", "cik": 1341439, "shares": ("dei", "EntityCommonStockSharesOutstanding")},
 }
-# Stock splits since 2022: Nasdaq's closes are already split-adjusted, so a share count dated before
-# the split is multiplied by the ratio. A jump in a share count that is not listed here stops the run.
-SPLITS = {"NVDA": [("2024-06-10", 10.0)], "AVGO": [("2024-07-15", 10.0)]}
+# Stock splits since 2018: Nasdaq's closes are already split-adjusted, so a share count from before
+# the split is multiplied by the ratio. "Before" is by the count's own date for a cover-page count
+# (reported once, as of a day just ahead of the filing) and by the FILING date for a balance-sheet
+# count, because a later filing restates earlier balance sheets on the new basis and the filing made
+# last wins (Alphabet's December 31, 2021 count is the one its 2022 annual report restated).
+# A jump in a share count that is not listed here stops the run.
+SPLITS = {"NVDA": [("2021-07-20", 4.0), ("2024-06-10", 10.0)], "AVGO": [("2024-07-15", 10.0)],
+          "AMZN": [("2022-06-06", 20.0)], "GOOGL": [("2022-07-18", 20.0)]}
 # The seven's market values as published with the post (replication data/stock_gain.csv), $ billions.
 POST_CHECK = {
     "2022-11-30": {"NVDA": 416.6, "MSFT": 1900.7, "GOOGL": 1301.2, "AMZN": 986.8, "META": 310.3, "AVGO": 230.2, "ORCL": 223.9, "M": 42649.7},
@@ -125,7 +140,14 @@ Z1_ZIP = "https://www.federalreserve.gov/releases/z1/current/z1_csv_files.zip"
 Z1_PAGE = "https://www.federalreserve.gov/releases/z1/"
 
 
-def nasdaq_closes(sym: str, cls: str = "stocks", start: str = "2022-06-01") -> dict:
+def _covers(out: dict, what: str) -> dict:
+    """A price history is usable only if it reaches back to the start of 2019 and is not thin."""
+    if not out or min(out) > START or len(out) < 1900:
+        raise RuntimeError(f"{what}: {len(out)} days from {min(out) if out else 'nothing'}; the series needs every trading day since {START}")
+    return out
+
+
+def nasdaq_closes(sym: str, cls: str = "stocks", start: str = PRICES_FROM) -> dict:
     """{ISO day: close} from Nasdaq's historical quotes (split-adjusted, not dividend-adjusted)."""
     url = NASDAQ_API.format(sym=sym, cls=cls, a=start, b=dt.date.today().isoformat())
     j = json.loads(http_get(url, headers={"User-Agent": BROWSER_UA, "Accept": "application/json"}, timeout=60))
@@ -137,14 +159,13 @@ def nasdaq_closes(sym: str, cls: str = "stocks", start: str = "2022-06-01") -> d
             out[f"{y}-{m}-{d}"] = float(r["close"].replace("$", "").replace(",", ""))
         except ValueError:
             continue
-    if len(out) < 900:
-        raise RuntimeError(f"Nasdaq historical quotes for {sym}: only {len(out)} days")
-    return out
+    return _covers(out, f"Nasdaq historical quotes for {sym}")
 
 
 def yahoo_closes(sym: str) -> dict:
     """The failure-only second rung: Yahoo's chart file (closes adjusted for splits, not dividends)."""
-    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=5y&interval=1d"
+    p1 = int(dt.datetime.fromisoformat(PRICES_FROM).replace(tzinfo=dt.timezone.utc).timestamp())
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?period1={p1}&period2={int(time.time()) + 86400}&interval=1d"
     # Yahoo answers HTTP 429 to the long browser User-Agent Nasdaq needs (seen 2026-12-08, from a Mac);
     # it accepts the plain Econvitals one http_get sends by default.
     r = json.loads(http_get(url))["chart"]["result"][0]
@@ -152,9 +173,11 @@ def yahoo_closes(sym: str) -> dict:
     for t, c in zip(r["timestamp"], r["indicators"]["quote"][0]["close"]):
         if c is not None:
             out[dt.datetime.fromtimestamp(t, dt.timezone.utc).date().isoformat()] = float(c)
-    if len(out) < 900:
-        raise RuntimeError(f"Yahoo chart for {sym}: only {len(out)} days")
-    return out
+    # While the market is open the last row is the price so far today, not a close: leave it out.
+    end = ((r.get("meta") or {}).get("currentTradingPeriod") or {}).get("regular", {}).get("end")
+    if end and time.time() < end:
+        out.pop(dt.datetime.fromtimestamp(end, dt.timezone.utc).date().isoformat(), None)
+    return _covers(out, f"Yahoo chart for {sym}")
 
 
 _NASDAQ_FAILED: list = []      # set by the first failure: the rest of this run goes straight to the second source
@@ -194,13 +217,13 @@ def share_points(tk: str) -> list:
             if r.get("start"):
                 continue
             day = r["end"]
-        if day >= "2022-07-16" and r["val"]:      # after Alphabet's 20-for-1 split of July 15, 2022
-            pts[day] = float(r["val"])
+        if day >= "2018-06-01" and r["val"]:      # two reporting dates ahead of the first day of the series
+            pts[day] = (float(r["val"]), day if kind != "gaap" else r.get("filed") or day)
     out = []
     for day in sorted(pts):
-        v = pts[day]
+        v, basis_day = pts[day]
         for when, ratio in SPLITS.get(tk, []):
-            if day < when:
+            if basis_day < when:
                 v *= ratio
         out.append((day, v))
     if len(out) < 8:
@@ -251,10 +274,10 @@ def z1_market() -> list:
             continue
         y, q = int(m.group(1)), int(m.group(2))
         end = dt.date(y + (q == 4), (3 * q) % 12 + 1, 1) - dt.timedelta(days=1)
-        if end.isoformat() >= "2021-12-31":
+        if end.isoformat() >= "2018-12-31":
             out.append((end.isoformat(), (pub - cef - etf) / 1e3))
-    if len(out) < 8:
-        raise RuntimeError("Z.1: fewer than 8 quarters of market value since 2021")
+    if len(out) < 20 or out[0][0] != "2018-12-31":
+        raise RuntimeError(f"Z.1: {len(out)} quarters of market value from {out[0][0] if out else 'nothing'}; needed from 2018 Q4")
     return out
 
 
@@ -263,27 +286,27 @@ def daily_market(z1: list, vti: dict, days: list) -> dict:
     value times VTI's change, bent by a constant daily factor so it lands on the later one; after the
     last one, the last value times VTI's change."""
     vdays = sorted(vti)
+    pos = {d: i for i, d in enumerate(vdays)}
 
     def on_or_before(day):
-        c = [d for d in vdays if d <= day]
-        if not c:
+        i = bisect.bisect_right(vdays, day)
+        if not i:
             raise RuntimeError(f"no VTI close on or before {day}")
-        return c[-1]
+        return vdays[i - 1]
 
     anchors = [(on_or_before(d), v) for d, v in z1 if d >= vdays[0]]
+    adays = [a[0] for a in anchors]
     out = {}
     for day in days:
-        prev = [a for a in anchors if a[0] <= day]
-        nxt = [a for a in anchors if a[0] > day]
-        if not prev:
+        i = bisect.bisect_right(adays, day)
+        if not i:
             raise RuntimeError(f"no Z.1 quarter end on or before {day}")
-        d0, m0 = prev[-1]
+        d0, m0 = anchors[i - 1]
         val = m0 * vti[day] / vti[d0]
-        if nxt:
-            d1, m1 = nxt[0]
+        if i < len(anchors):
+            d1, m1 = anchors[i]
             k = (m1 / m0) / (vti[d1] / vti[d0])
-            span = [d for d in vdays if d0 <= d <= d1]
-            val *= k ** (span.index(day) / max(len(span) - 1, 1))
+            val *= k ** ((pos[day] - pos[d0]) / max(pos[d1] - pos[d0], 1))
         out[day] = val
     return out
 
@@ -293,13 +316,19 @@ def build_seven(warnings: list) -> dict:
     vti = closes("VTI", "etf", warnings)
     shares = {tk: share_points(tk) for tk in SEVEN}
     z1 = z1_market()
-    days = sorted(d for d in vti if d >= BASE and all(d in px[tk] for tk in SEVEN))
-    if not days or days[0] != BASE:
-        raise RuntimeError(f"daily series does not start on {BASE} (starts {days[:1]})")
-    mkt = daily_market(z1, vti, days)
-    mv = {tk: {d: interp(shares[tk], d) * px[tk][d] / 1e9 for d in days} for tk in SEVEN}
-    s7 = {d: sum(mv[tk][d] for tk in SEVEN) for d in days}
-    rest = {d: mkt[d] - s7[d] for d in days}
+    all_days = sorted(d for d in vti if d >= START and all(d in px[tk] for tk in SEVEN))
+    if not all_days or all_days[0] != START or BASE not in all_days:
+        raise RuntimeError(f"daily series does not start on {START} or has no {BASE} (starts {all_days[:1]})")
+    y2019 = [d for d in all_days if d[:4] == "2019"]
+    if len(y2019) != 252:
+        raise RuntimeError(f"2019 has {len(y2019)} trading days in the series, not 252")
+    days = [d for d in all_days if d >= BASE]             # the November 30, 2022 series, as first published
+    mkt = daily_market(z1, vti, all_days)
+    mv = {tk: {d: interp(shares[tk], d) * px[tk][d] / 1e9 for d in all_days} for tk in SEVEN}
+    s7 = {d: sum(mv[tk][d] for tk in SEVEN) for d in all_days}
+    rest = {d: mkt[d] - s7[d] for d in all_days}
+    if min(rest.values()) <= 0 or min(s7.values()) <= 0:
+        raise RuntimeError("a market value is not positive")
 
     checks = []
     for day, ref in POST_CHECK.items():
@@ -332,8 +361,41 @@ def build_seven(warnings: list) -> dict:
     companies = [{"ticker": tk, "name": SEVEN[tk]["name"], "mv_base": round(mv[tk][BASE], 1), "mv": round(mv[tk][last], 1),
                   "index": round(100 * mv[tk][last] / mv[tk][BASE], 1),
                   "shares_asof": shares[tk][-1][0], "url": SEC_PAGE.format(cik=SEVEN[tk]["cik"])} for tk in SEVEN]
+
+    # The two bases. "2019" is the average of 2019's 252 trading days; "2022" is the single day BASE.
+    def mean(series, over):
+        return sum(series[d] for d in over) / len(over)
+
+    def one_base(key, over):
+        c7, cm, cr = mean(s7, over), mean(mkt, over), mean(rest, over)
+        kept = c7 * rest[last] / cr                       # the seven, had they only kept pace with the rest
+        return {
+            "key": key, "from": over[0], "to": over[-1], "days": len(over),
+            "index": {"seven": [round(100 * s7[d] / c7, 1) for d in all_days],
+                      "rest": [round(100 * rest[d] / cr, 1) for d in all_days]},
+            "companies": [{"ticker": tk, "name": SEVEN[tk]["name"], "mv_base": round(mean(mv[tk], over), 1),
+                           "mv": round(mv[tk][last], 1), "index": round(100 * mv[tk][last] / mean(mv[tk], over), 1)}
+                          for tk in SEVEN],
+            "totals": {"seven_base": round(c7, 1), "seven": round(s7[last], 1), "market_base": round(cm, 1),
+                       "market": round(mkt[last], 1), "rest_base": round(cr, 1), "rest": round(rest[last], 1),
+                       "share_base": round(100 * c7 / cm, 2), "share": round(100 * s7[last] / mkt[last], 2),
+                       "index_seven": round(100 * s7[last] / c7, 1), "index_rest": round(100 * rest[last] / cr, 1),
+                       "kept_pace": round(kept, 1), "extra_gain": round(s7[last] - kept, 1)},
+        }
+
+    bases = {"2019": one_base("2019", y2019), "2022": one_base("2022", [BASE])}
+    b22 = bases["2022"]
+    i0 = all_days.index(BASE)
+    if (b22["index"]["seven"][i0:] != [r["seven"] for r in data] or b22["index"]["rest"][i0:] != [r["rest"] for r in data]
+            or b22["totals"]["extra_gain"] != round(gain, 1) or b22["totals"]["share_base"] != share[0]["share"]):
+        raise RuntimeError("the November 30, 2022 base does not agree with the series first published")
+    daily = {"dates": all_days,
+             "seven": [round(s7[d], 1) for d in all_days], "rest": [round(rest[d], 1) for d in all_days],
+             "market": [round(mkt[d], 1) for d in all_days],
+             "share": [round(100 * s7[d] / mkt[d], 2) for d in all_days]}
     return {
-        "as_of": last, "base": BASE, "z1_through": z1_last,
+        "as_of": last, "base": BASE, "start": START, "z1_through": z1_last,
+        "daily": daily, "bases": bases,
         "index": {
             "slug": "aim-seven-vs-rest", "title": "Seven AI Companies and the Rest of the U.S. Stock Market",
             "type": "line", "freq": "daily", "start_date": BASE, "units": "Market value, November 30, 2022 = 100",
@@ -710,6 +772,9 @@ def main() -> int:
         print("check", c)
     t = obj["seven"]["totals"]
     print(f"seven {obj['seven']['as_of']}: index {obj['seven']['index']['data'][-1]} share {t['share']}% extra gain ${t['extra_gain']:,.0f}bn")
+    for k, b in obj["seven"].get("bases", {}).items():
+        print(f"base {k} ({b['from']} to {b['to']}, {b['days']} days): {b['totals']}")
+        print("   ", [(c["ticker"], c["mv_base"], c["mv"]) for c in b["companies"]])
     f = obj["financing"]
     print(f"financing {f['as_of']}: {f['flows']['data'][-1]} totals {f['totals']}")
     print(f"revenue: {[(c['name'], c['latest']['value'], c['latest']['date']) for c in obj['revenue']['companies']]} total {obj['revenue']['total']['value']}")
