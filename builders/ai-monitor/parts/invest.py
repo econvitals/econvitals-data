@@ -19,6 +19,15 @@ file carries:
 
 Both are packed in the shape of the site's chart files, so the page's one renderer draws them.
 
+BOTH BENCHMARKS ARE IN THE FILE (Jason, 2026-12-09: pre-COVID is the standard benchmark, November
+2022 the option). Each chart carries `bases`, keyed "2019" and "2022": the level every series is
+indexed to, and the change from it to the latest reading, so the page switches without a rebuild.
+  cpi_electricity   "2019" = the average of the twelve monthly indexes of 2019; "2022" = November
+                    2022. `since` also gives the change in electricity relative to all items.
+  commercial_sales  the series is a 12-month total, so "2019" = the total for calendar 2019 (the
+                    row dated December 2019, which is twelve times the 2019 monthly average) and
+                    "2022" = the 12 months through November 2022.
+
 A source that fails is carried forward from the file already published (lab/ai-monitor/invest.json
 in this repo) and named in meta.warnings; if there is nothing to carry forward, build() raises.
 A fetch that comes back shorter than what is published, or with a hole, counts as a failure.
@@ -85,6 +94,45 @@ def _env_key(name: str) -> str | None:
     return None
 
 
+# ── the two benchmarks ──────────────────────────────────────────────────────────────────────────
+def _pct(now: float, then: float) -> float:
+    return round((now / then - 1) * 100, 2)
+
+
+def _cpi_bases(data: list[dict]) -> dict:
+    """The level each index is measured from under each benchmark, and the change since."""
+    cols = ["electricity", "all_items"]
+    y19 = [r for r in data if r["date"].startswith("2019-")]
+    nov = [r for r in data if r["date"] == "2022-11-01"]
+    if len(y19) != 12 or len(nov) != 1:
+        raise RuntimeError("BLS consumer price files: 2019 or November 2022 is incomplete")
+    last = data[-1]
+    lv = {"2019": {c: round(sum(r[c] for r in y19) / 12, 4) for c in cols},
+          "2022": {c: nov[0][c] for c in cols}}
+    out = {}
+    for b, label in (("2019", "2019 average"), ("2022", "November 2022")):
+        ch = {c: _pct(last[c], lv[b][c]) for c in cols}
+        ch["relative"] = _pct(last["electricity"] / lv[b]["electricity"],
+                              last["all_items"] / lv[b]["all_items"])
+        out[b] = {"label": label, "level": lv[b], "since": ch, "through": last["date"]}
+    out["2019"]["months"] = 12
+    out["2022"]["date"] = "2022-11-01"
+    return out
+
+
+def _sales_bases(data: list[dict], cols: list[str]) -> dict:
+    by = {r["date"]: r for r in data}
+    if "2019-12-01" not in by or "2022-11-01" not in by:
+        raise RuntimeError("EIA retail sales: the 2019 or November 2022 total is missing")
+    last = data[-1]
+    out = {}
+    for b, d, label in (("2019", "2019-12-01", "the year 2019"),
+                        ("2022", "2022-11-01", "the 12 months through November 2022")):
+        out[b] = {"label": label, "date": d, "level": {c: by[d][c] for c in cols},
+                  "since": {c: _pct(last[c], by[d][c]) for c in cols}, "through": last["date"]}
+    return out
+
+
 # ── BLS: the consumer price of electricity and all items ─────────────────────────────────────────
 def _bls_series(text: str, sid: str) -> dict[str, float]:
     out = {}
@@ -127,6 +175,7 @@ def build_cpi() -> dict:
         "latest": {"electricity": {"date": last["date"], "value": last["electricity"]},
                    "all_items": {"date": last["date"], "value": last["all_items"]}},
         "through": _month_label(months[-1]),
+        "bases": _cpi_bases(data),
     }
 
 
@@ -202,6 +251,7 @@ def build_sales() -> dict:
         "data": data,
         "latest": {c: {"date": last["date"], "value": last[c]} for c in cols},
         "through": _month_label(months[-1]),
+        "bases": _sales_bases(data, cols),
         "states_named_by": {"publisher": "U.S. Energy Information Administration",
                             "title": "Commercial electricity demand grew fastest in states with "
                                      "rapid computing facility growth",
@@ -231,6 +281,10 @@ def build() -> dict:
         except Exception as e:  # noqa: BLE001 — carried forward and reported, or raised below
             if name in prev:
                 charts[name] = prev[name]
+                if "bases" not in charts[name]:      # a block published before the benchmarks were added
+                    d = charts[name]["data"]
+                    charts[name]["bases"] = _cpi_bases(d) if name == "cpi_electricity" \
+                        else _sales_bases(d, charts[name]["columns"])
                 warnings.append(f"{name}: not refreshed ({e}); showing data through "
                                 f"{prev[name].get('through', 'the last good run')}.")
             else:
