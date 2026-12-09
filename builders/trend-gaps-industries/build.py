@@ -2,8 +2,8 @@
 """build.py — the data behind the Industries tab of Economy vs. Trend (econvitals.org/tools/trend-gaps).
 
 Writes `tools/trend-gaps/industries.json` in this repo: monthly jobs, not seasonally adjusted, for
-the 546 most detailed private industries BLS publishes in the Current Employment Statistics (CES)
-and for total private (series 05000000), from January 1990; each industry's two AI-exposure
+the 542 most detailed private industries BLS publishes in the Current Employment Statistics (CES)
+that do not overlap, and for total private (series 05000000), from January 1990; each industry's two AI-exposure
 scores; and the membership of the groups the tab offers. The page (econvitals/site,
 `tools/trend-gaps/industries.js` on `industries-engine.js`) reads that file and fits every trend
 itself, in the browser.
@@ -18,17 +18,28 @@ November carries them through October.
 The method and the groups are the ones behind Jason Furman's Occasional Post on job dispersion
 (December 2026), ported from the research code behind it.
 
+NO JOB COUNTS TWICE. Four BLS series that pass the leaf rule are subtotals whose pieces are also on
+the list (`OVERLAP_DROP` below, each with its reason). They are dropped, as the post does; no
+"subtotal minus pieces" remainder is built. And the rule is general as well as listed:
+`overlaps()` reads EVERY NAICS code in every kept industry's label and fails the run when two kept
+industries share ground, so a fifth overlap at a future BLS reclassification stops the build
+instead of being published.
+
 TWO INPUTS, beside this file:
-  ces-nsa-through-2026-09.csv.gz   the post's vintage of the BLS data (the CES flat files as
-        downloaded for the post, detailed industries through September 2026). FROZEN. The same
-        file is the fixture of econvitals/site `scripts/test-trend-industries.mjs`.
-  exposure.csv                     the 546 industries with their two exposure scores (`gpt_beta`:
+  ces-nsa-through-2026-09.csv.gz   the September 2026 vintage of the BLS data (the CES flat files
+        as first downloaded for the post, detailed industries through September 2026). FROZEN,
+        byte for byte: it still carries the four dropped series as columns, which this file and the
+        test simply do not read. The same file is the fixture of econvitals/site
+        `scripts/test-trend-industries.mjs`.
+  exposure.csv                     the 542 industries with their two exposure scores (`gpt_beta`:
         Eloundou, Manning, Mishkin and Rock 2023 task ratings aggregated with the OEWS May 2024
         staffing patterns; `lm_aiie`: Felten, Raj and Seamans language-model industry exposure,
         crosswalked to NAICS 2022).
 
-THE POST'S NUMBERS ARE ASSERTED ON EVERY RUN (`POST` below), always on the frozen file, so a
-change to the method that breaks them fails the run whatever month BLS is on. The page's own
+THE POST'S METHOD IS ASSERTED ON EVERY RUN (`POST` below: the post's method and groups, on the
+frozen September vintage), so a change to the method that moves a number fails the run whatever
+month BLS is on. (The post itself now prints October 2026; those numbers are in the README of the
+page and were checked against this builder's output when the four series were dropped.) The page's own
 arithmetic is held to the same numbers by the site's test.
 
 A FAILED FETCH IS A FAILED RUN. A download error, a list of industries that no longer matches
@@ -62,9 +73,25 @@ FROZEN = HERE / "ces-nsa-through-2026-09.csv.gz"
 EXPOSURE = HERE / "exposure.csv"
 OUT = REPO / "tools" / "trend-gaps" / "industries.json"
 TOTAL = "05000000"          # total private
-FIRST = "1990-01"           # every one of the 546 has data from here
+FIRST = "1990-01"           # every one of the industries has data from here
 BLS = "https://download.bls.gov/pub/time.series/ce/"
 UA = "Econvitals (econvitals.org) feedback@econvitals.org"
+
+# BLS subtotals that pass the leaf rule although their pieces are also on the list: the leaf rule reads
+# only the FIRST NAICS code of a label, and each of these lists several. All four are dropped, as in the
+# post and its public replication code (code/frozen.py OVERLAP_DROP), so that no job counts twice. No
+# "subtotal minus pieces" remainder is built: those are small, noisy and not published by BLS.
+# (Jason, 2026-12-09.)  A NEW overlap is not added here quietly: overlaps() stops the build on it.
+OVERLAP_DROP = {     # CES code: (BLS's NAICS label, BLS's name)
+    # 3361, 3362 and every 3363x parts series are leaves too — a pure duplicate
+    "31336001": ("3361,2,3", "Motor vehicles and parts"),
+    # holds 42459991 (459991)
+    "42459990": ("45993,9", "Manufactured (mobile) home dealers and all other miscellaneous retailers"),
+    # holds 60561499 (561499)
+    "60561490": ("56145,9", "Repossession, court reporting, stenotype, and other business support services and credit bureaus"),
+    # holds 65611691 (611691) and 65611699 (611699)
+    "65611690": ("61163,9", "Private language schools and all other private schools and instruction"),
+}
 
 # BLS supersectors (the first two digits of a CES industry code), private only.
 SECTORS = [
@@ -76,16 +103,19 @@ SECTORS = [
     ("80", "Other services"),
 ]
 
-# ── the post's numbers (July–September 2026; trend March 2015–February 2020; relative to total
-#    private; 3-month average; weights = 12-month average employment to September 2026) ──────────
+# ── the post's method on the frozen September vintage (July–September 2026; trend March 2015–February
+#    2020; relative to total private; 3-month average; weights = 12-month average employment to
+#    September 2026), on the 542 industries that do not overlap. These moved once, on 2026-12-09, when
+#    the four subtotals of OVERLAP_DROP left the list (the 546-industry numbers were -3.8/+4.0 for the
+#    heavily exposed, 58 Felten industries and 46 "other" at -1.6/+2.6). ─────────────────────────────
 POST = {
     "asof": "2026-09", "ref": "2022-11", "fit": ["2015-03", "2020-02"],
     # group: [gap now, gap in November 2022, industries, jobs (thousands)]
     "groups": {
-        "gpt10": [-3.8, 4.0, 55, 13602], "gpt5": [-10.6, 6.3, 5, 3028], "fel10": [-1.8, 2.9, 58, 16942],
-        "goldman": [-7.7, 6.1, 14, 3013], "tech": [-9.4, 7.9, 9, 3745], "rest": [-1.6, 2.6, 46, 9857],
+        "gpt10": [-3.9, 4.1, 55, 13489], "gpt5": [-10.6, 6.3, 5, 3028], "fel10": [-1.8, 2.9, 57, 16811],
+        "goldman": [-7.7, 6.1, 14, 3013], "tech": [-9.4, 7.9, 9, 3745], "rest": [-1.7, 2.7, 46, 9744],
     },
-    "booms": 33, "busts": 24, "cutoff": 25, "n": 546,
+    "booms": 33, "busts": 24, "cutoff": 25, "n": 542,
     # the count chart: [at least 25% above, at least 25% below], all industries and the 55
     "count_peak": {"2026-09": [33, 24], "2026-09/gpt10": [6, 4]},
     # the rolling trend (the five years ending 81 months before each date)
@@ -181,14 +211,56 @@ def panel_from_flat(d: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
     return panel, ind
 
 
-def leaf_codes(ind: pd.DataFrame) -> list[str]:
+def leaf_candidates(ind: pd.DataFrame) -> list[str]:
     """The LEAF rule: an industry with a clean NAICS code that no other published industry refines.
+    It reads only the first code of a label, which is why OVERLAP_DROP and overlaps() follow it.
     Plain lists on purpose: what pandas hands a function for a missing value differs by version."""
     toks = [_tok(c) for c in ind.naics_code.tolist()]
     known = [t for t in toks if t]
     aggregate = ("90", "00", "05", "06", "07", "08")
     return [code for code, t, ss in zip(ind.industry_code.tolist(), toks, ind.supersector.tolist())
             if t and ss not in aggregate and not any(o != t and o.startswith(t) for o in known)]
+
+
+def overlaps(codes: list[str], labels: list[str]) -> list[str]:
+    """Every pair of industries on a list that share ground, in words: one whose NAICS label names a
+    code that another's label names too, or that another refines ('45993,9' covers 45999, which
+    459991 refines). Every code of every label is read (naics_codes), not just the first. An empty
+    list is the only acceptable answer for the industries the page shows."""
+    covers = [(c, lab.strip(), naics_codes(lab.strip())) for c, lab in zip(codes, labels)]
+    out = []
+    for i, (ca, la, xa) in enumerate(covers):
+        for cb, lb, xb in covers[i + 1:]:
+            hit = sorted({f"{a} ⊇ {b}" for a in xa for b in xb if b.startswith(a)}
+                         | {f"{b} ⊇ {a}" for a in xa for b in xb if a.startswith(b)})
+            if hit:
+                out.append(f"{ca} ({la}) and {cb} ({lb}): {', '.join(hit)}")
+    return out
+
+
+def leaf_codes(ind: pd.DataFrame) -> list[str]:
+    """The industries the page shows: the leaf rule, less the four listed subtotals — and a hard stop
+    if anything else on the list overlaps (a fifth subtotal, or a listed one BLS has since changed)."""
+    cand = leaf_candidates(ind)
+    label = dict(zip(ind.industry_code.tolist(), ind.naics_code.tolist()))
+    name = dict(zip(ind.industry_code.tolist(), ind.industry_name.tolist()))
+    for code, (lab, _) in OVERLAP_DROP.items():
+        if code not in cand:
+            raise SystemExit(f"build: {code}, on the list of subtotals to drop, is no longer among BLS's detailed industries. "
+                             "BLS reclassified something: review OVERLAP_DROP before this can publish.")
+        if label[code].strip() != lab:
+            raise SystemExit(f"build: {code} ({name[code]}) now carries the NAICS label {label[code].strip()!r}, not {lab!r}. "
+                             "Review OVERLAP_DROP before this can publish.")
+        if not overlaps([code] + [c for c in cand if c not in OVERLAP_DROP], [lab] + [label[c] for c in cand if c not in OVERLAP_DROP]):
+            raise SystemExit(f"build: {code} ({name[code]}) no longer overlaps any other detailed industry, so dropping it "
+                             "would lose jobs. Review OVERLAP_DROP before this can publish.")
+    leaves = [c for c in cand if c not in OVERLAP_DROP]
+    both = overlaps(leaves, [label[c] for c in leaves])
+    if both:
+        raise SystemExit("build: detailed industries that overlap, so some jobs would count twice —\n  " + "\n  ".join(both)
+                         + "\nBLS publishes a subtotal beside its pieces here. Decide which series to drop, add it to "
+                           "OVERLAP_DROP with its reason, rebuild exposure.csv, and tell Jason: nothing is published until then.")
+    return leaves
 
 
 # ── the method (code/gaps.py) ───────────────────────────────────────────────────────────────────
@@ -233,6 +305,7 @@ def make_groups(exp: pd.DataFrame) -> list[dict]:
     exp = exp.set_index("industry_code")
     tok = exp.naics_code.map(_tok).astype(str)
     g55 = exp.index[exp.gpt_beta >= exp.gpt_beta.quantile(0.9)].tolist()
+    fel = exp.index[exp.lm_aiie >= exp.lm_aiie.quantile(0.9)].tolist()
     tech = [c for c in g55 if tok[c].startswith(("5132", "5415", "518", "51929", "3341"))]
     groups = [
         ("gpt10", "Heavily AI exposed",
@@ -243,8 +316,9 @@ def make_groups(exp: pd.DataFrame) -> list[dict]:
          # from one pandas version to the next (the same five either way, but a different file)
          exp.gpt_beta.sort_values(ascending=False, kind="mergesort").index[:5].tolist()),
         ("fel10", "Heavily AI exposed, Felten measure",
-         "The 10 percent of industries most exposed on the Felten, Raj and Seamans measure; ties at the cutoff make it 58.",
-         exp.index[exp.lm_aiie >= exp.lm_aiie.quantile(0.9)].tolist()),
+         "The 10 percent of industries most exposed on the Felten, Raj and Seamans measure" + (
+             f"; ties at the cutoff make it {len(fel)}." if len(fel) > len(g55) else "."),
+         fel),
         ("goldman", "Goldman Sachs’s 14 industries",
          "Every detailed industry in the four industry types Goldman Sachs named — call centers, software publishing, management consulting and advertising — taken as NAICS 56142, 5132, 54161 and 5418.",
          [c for c in exp.index if tok[c].startswith(("56142", "5132", "54161", "5418"))]),
@@ -307,7 +381,7 @@ def assert_post(got: dict) -> None:
                 bad.append(f"{k} {key}: post {want}, build {got[k][key]}")
     if bad:
         raise SystemExit("build: the frozen data no longer reproduce the post —\n  " + "\n  ".join(bad)
-                         + "\nA change to the method did this. Fix the method; do not edit POST.")
+                         + "\nA change to the method or to the list of industries did this. Fix that; do not edit POST.")
 
 
 # ── pack ────────────────────────────────────────────────────────────────────────────────────────
@@ -327,15 +401,26 @@ def main() -> int:
 
     exp = pd.read_csv(EXPOSURE, dtype={"industry_code": str, "naics_code": str, "supersector": str, "oews_naics": str})
     codes = exp.industry_code.tolist()
+    listed = sorted(set(codes) & set(OVERLAP_DROP))
+    if listed:
+        raise SystemExit(f"build: exposure.csv still lists dropped subtotals {listed}")
+    both = overlaps(codes, exp.naics_code.tolist())
+    if both:
+        raise SystemExit("build: exposure.csv lists industries that overlap, so some jobs would count twice —\n  " + "\n  ".join(both))
+    if len(codes) != POST["n"]:
+        raise SystemExit(f"build: exposure.csv lists {len(codes)} industries, expected {POST['n']}")
     groups = make_groups(exp)
     sizes = {G["id"]: len(G["members"]) for G in groups}
-    want = {"gpt10": 55, "gpt5": 5, "fel10": 58, "goldman": 14, "tech": 9, "rest": 46, "low10": 57}
+    want = {"gpt10": 55, "gpt5": 5, "fel10": 57, "goldman": 14, "tech": 9, "rest": 46, "low10": 57}
     if sizes != want:
         raise SystemExit(f"build: group sizes {sizes}, expected {want}")
 
     # the post's numbers, always on the frozen vintage
     frozen = load_frozen()
-    assert list(frozen.columns) == [TOTAL] + codes, "the frozen file and exposure.csv list different industries"
+    # the frozen file is never rewritten: it holds the industries of exposure.csv plus the four dropped subtotals
+    if sorted(frozen.columns) != sorted([TOTAL] + codes + list(OVERLAP_DROP)):
+        raise SystemExit("build: the frozen file does not hold exactly the industries of exposure.csv and the four dropped subtotals")
+    frozen = frozen[[TOTAL] + codes]
     got = post_numbers(Panel(frozen, codes), groups)
     assert_post(got)
     print("post numbers reproduce on the frozen vintage:", json.dumps(got["groups"]), got["booms"], "booms,", got["busts"], "busts")
@@ -387,7 +472,11 @@ def main() -> int:
     doc = {
         "meta": {
             "built": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "frozen": is_frozen, "vintage": vintage, "bls_files": stamp, "share_private": round(share, 4),
+            "frozen": is_frozen, "vintage": vintage, "bls_files": stamp,
+            # for the pages' own words, so no count or share is typed there: how many industries, the share of
+            # private jobs they hold (12-month average), and the BLS subtotals left out because their pieces are in
+            "n": len(codes), "share_private": round(share, 4),
+            "dropped": [{"c": c, "n": n.replace("'", "’"), "k": k} for c, (k, n) in OVERLAP_DROP.items()],
             "units": "hundreds of jobs (BLS publishes thousands with one decimal)",
         },
         "first": months[0], "last": months[-1], "months": len(months),

@@ -71,8 +71,10 @@ is what the Action runs:
   `inhouse.json` and `app.json`.
 
 **trend-gaps-industries (2026-12-06)** is the data behind the Industries tab of Economy vs. Trend:
-monthly jobs, not seasonally adjusted, in the 546 most detailed private industries of BLS's payroll
-survey, with two AI-exposure scores and the groups of Jason's Occasional Post on job dispersion. It
+monthly jobs, not seasonally adjusted, in the 542 most detailed private industries of BLS's payroll
+survey that do not overlap (four BLS subtotals whose pieces are also listed are dropped —
+`OVERLAP_DROP` — and the build stops if any two kept industries share a NAICS code), with two
+AI-exposure scores and the groups of Jason's Occasional Post on job dispersion. It
 reads BLS's CES flat files (download.bls.gov, about 80 MB a release; never api.bls.gov), and BLS
 republishes them with each monthly jobs report, so most runs stop at BLS's file listing
 (`meta.bls_files` in the output is the stamp the published data were built from). It commits only

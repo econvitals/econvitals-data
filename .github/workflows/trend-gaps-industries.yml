@@ -1,7 +1,7 @@
 name: Economy vs. Trend industries refresh
 
-# Rebuilds tools/trend-gaps/industries.json — monthly jobs in the 546 most detailed private
-# industries BLS publishes, behind the Industries tab of econvitals.org/tools/trend-gaps — from
+# Rebuilds tools/trend-gaps/industries.json — monthly jobs in the 542 most detailed private
+# industries BLS publishes that do not overlap, behind the Industries tab of econvitals.org/tools/trend-gaps — from
 # BLS's CES flat files (download.bls.gov; never api.bls.gov), committing only on change.
 # BLS republishes those files with each monthly jobs report (8:30am ET, usually the first Friday),
 # so this runs twice a day and the builder stops at BLS's file listing unless something there is
