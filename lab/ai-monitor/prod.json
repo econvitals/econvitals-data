@@ -1,2676 +1,1560 @@
 {
- "btos": {
-  "asof": "2026-11-29",
-  "break": "2025-11-17",
-  "page": "https://www.census.gov/hfp/btos/data",
-  "wording_note": "https://www.census.gov/hfp/btos/downloads/AI%20Question%20Wording%20Updates.pdf",
-  "old_question": "In the last two weeks, did this business use Artificial Intelligence (AI) in producing goods or services?",
-  "new_question": "In the last two weeks, did this business use Artificial Intelligence (AI) in any of its business functions?",
-  "national": {
-   "chart": {
-    "slug": "aim-btos-ai-use",
-    "title": "Firms Using AI, Census Business Survey",
-    "type": "line",
-    "freq": "biweekly",
-    "units": "Percent of firms",
-    "source": "U.S. Census Bureau, Business Trends and Outlook Survey.",
-    "sourceUrl": "https://www.census.gov/hfp/btos/data",
-    "note": "Share of firms answering yes, every two weeks, dated by the last day of collection. From November 17, 2025 the Census Bureau widened the question from AI use “in producing goods or services” to use “in any of its business functions” and started a new series; the two are not comparable and are drawn separately. No survey was collected from October 6 to November 16, 2025, during the lapse in federal funding.",
-    "series": [
-     {
-      "style": "solid",
-      "color": null,
-      "label_at": null,
-      "col": "old",
-      "label": "Used AI in the last two weeks: original question"
-     },
-     {
-      "style": "solid",
-      "color": null,
-      "label_at": null,
-      "col": "new",
-      "label": "Used AI in the last two weeks: widened question"
-     },
-     {
-      "style": "dashed",
-      "color": null,
-      "label_at": null,
-      "col": "old_next",
-      "label": "Expect to use AI in the next six months: original question"
-     },
-     {
-      "style": "dashed",
-      "color": null,
-      "label_at": null,
-      "col": "new_next",
-      "label": "Expect to use AI in the next six months: widened question"
-     }
-    ],
-    "refs": [],
-    "date_col": "date",
-    "columns": [
-     "old",
-     "new",
-     "old_next",
-     "new_next"
-    ],
-    "data": [
-     {
-      "date": "2023-09-24",
-      "old": 3.7,
-      "new": null,
-      "old_next": 6.3,
-      "new_next": null
-     },
-     {
-      "date": "2023-10-08",
-      "old": 3.7,
-      "new": null,
-      "old_next": 6.3,
-      "new_next": null
-     },
-     {
-      "date": "2023-10-22",
-      "old": 3.8,
-      "new": null,
-      "old_next": 6.5,
-      "new_next": null
-     },
-     {
-      "date": "2023-11-05",
-      "old": 3.9,
-      "new": null,
-      "old_next": 6.5,
-      "new_next": null
-     },
-     {
-      "date": "2023-11-19",
-      "old": 4.4,
-      "new": null,
-      "old_next": 6.9,
-      "new_next": null
-     },
-     {
-      "date": "2023-12-03",
-      "old": 4.6,
-      "new": null,
-      "old_next": 7.3,
-      "new_next": null
-     },
-     {
-      "date": "2023-12-17",
-      "old": 4.9,
-      "new": null,
-      "old_next": 6.5,
-      "new_next": null
-     },
-     {
-      "date": "2023-12-31",
-      "old": 4.9,
-      "new": null,
-      "old_next": 6.7,
-      "new_next": null
-     },
-     {
-      "date": "2024-01-14",
-      "old": 4.6,
-      "new": null,
-      "old_next": 6.4,
-      "new_next": null
-     },
-     {
-      "date": "2024-01-28",
-      "old": 5.3,
-      "new": null,
-      "old_next": 6.5,
-      "new_next": null
-     },
-     {
-      "date": "2024-02-11",
-      "old": 5.0,
-      "new": null,
-      "old_next": 6.6,
-      "new_next": null
-     },
-     {
-      "date": "2024-02-25",
-      "old": 5.4,
-      "new": null,
-      "old_next": 6.6,
-      "new_next": null
-     },
-     {
-      "date": "2024-03-10",
-      "old": 4.3,
-      "new": null,
-      "old_next": 6.4,
-      "new_next": null
-     },
-     {
-      "date": "2024-03-24",
-      "old": 4.4,
-      "new": null,
-      "old_next": 6.7,
-      "new_next": null
-     },
-     {
-      "date": "2024-04-07",
-      "old": 4.2,
-      "new": null,
-      "old_next": 6.6,
-      "new_next": null
-     },
-     {
-      "date": "2024-04-21",
-      "old": 4.8,
-      "new": null,
-      "old_next": 6.8,
-      "new_next": null
-     },
-     {
-      "date": "2024-05-05",
-      "old": 4.7,
-      "new": null,
-      "old_next": 7.0,
-      "new_next": null
-     },
-     {
-      "date": "2024-05-19",
-      "old": 4.8,
-      "new": null,
-      "old_next": 6.9,
-      "new_next": null
-     },
-     {
-      "date": "2024-06-02",
-      "old": 4.6,
-      "new": null,
-      "old_next": 6.6,
-      "new_next": null
-     },
-     {
-      "date": "2024-06-16",
-      "old": 5.0,
-      "new": null,
-      "old_next": 6.8,
-      "new_next": null
-     },
-     {
-      "date": "2024-06-30",
-      "old": 4.7,
-      "new": null,
-      "old_next": 6.9,
-      "new_next": null
-     },
-     {
-      "date": "2024-07-14",
-      "old": 5.0,
-      "new": null,
-      "old_next": 6.9,
-      "new_next": null
-     },
-     {
-      "date": "2024-07-28",
-      "old": 5.1,
-      "new": null,
-      "old_next": 7.2,
-      "new_next": null
-     },
-     {
-      "date": "2024-08-11",
-      "old": 5.1,
-      "new": null,
-      "old_next": 7.0,
-      "new_next": null
-     },
-     {
-      "date": "2024-08-25",
-      "old": 5.5,
-      "new": null,
-      "old_next": 8.1,
-      "new_next": null
-     },
-     {
-      "date": "2024-09-08",
-      "old": 5.7,
-      "new": null,
-      "old_next": 8.5,
-      "new_next": null
-     },
-     {
-      "date": "2024-09-22",
-      "old": 5.9,
-      "new": null,
-      "old_next": 8.7,
-      "new_next": null
-     },
-     {
-      "date": "2024-10-06",
-      "old": 6.0,
-      "new": null,
-      "old_next": 9.1,
-      "new_next": null
-     },
-     {
-      "date": "2024-10-20",
-      "old": 6.0,
-      "new": null,
-      "old_next": 9.0,
-      "new_next": null
-     },
-     {
-      "date": "2024-11-03",
-      "old": 6.0,
-      "new": null,
-      "old_next": 9.3,
-      "new_next": null
-     },
-     {
-      "date": "2024-11-17",
-      "old": 6.1,
-      "new": null,
-      "old_next": 8.7,
-      "new_next": null
-     },
-     {
-      "date": "2024-12-01",
-      "old": 6.1,
-      "new": null,
-      "old_next": 8.9,
-      "new_next": null
-     },
-     {
-      "date": "2024-12-15",
-      "old": 6.1,
-      "new": null,
-      "old_next": 8.8,
-      "new_next": null
-     },
-     {
-      "date": "2024-12-29",
-      "old": 6.3,
-      "new": null,
-      "old_next": 9.2,
-      "new_next": null
-     },
-     {
-      "date": "2025-01-12",
-      "old": 6.0,
-      "new": null,
-      "old_next": 9.5,
-      "new_next": null
-     },
-     {
-      "date": "2025-01-26",
-      "old": 6.7,
-      "new": null,
-      "old_next": 9.4,
-      "new_next": null
-     },
-     {
-      "date": "2025-02-09",
-      "old": 6.8,
-      "new": null,
-      "old_next": 9.3,
-      "new_next": null
-     },
-     {
-      "date": "2025-02-23",
-      "old": 7.3,
-      "new": null,
-      "old_next": 9.8,
-      "new_next": null
-     },
-     {
-      "date": "2025-03-09",
-      "old": 7.4,
-      "new": null,
-      "old_next": 9.9,
-      "new_next": null
-     },
-     {
-      "date": "2025-03-23",
-      "old": 7.8,
-      "new": null,
-      "old_next": 10.5,
-      "new_next": null
-     },
-     {
-      "date": "2025-04-06",
-      "old": 8.0,
-      "new": null,
-      "old_next": 10.5,
-      "new_next": null
-     },
-     {
-      "date": "2025-04-20",
-      "old": 8.3,
-      "new": null,
-      "old_next": 10.9,
-      "new_next": null
-     },
-     {
-      "date": "2025-05-04",
-      "old": 8.7,
-      "new": null,
-      "old_next": 11.0,
-      "new_next": null
-     },
-     {
-      "date": "2025-05-18",
-      "old": 8.7,
-      "new": null,
-      "old_next": 11.0,
-      "new_next": null
-     },
-     {
-      "date": "2025-06-01",
-      "old": 9.2,
-      "new": null,
-      "old_next": 11.6,
-      "new_next": null
-     },
-     {
-      "date": "2025-06-15",
-      "old": 9.2,
-      "new": null,
-      "old_next": 11.6,
-      "new_next": null
-     },
-     {
-      "date": "2025-06-29",
-      "old": 9.3,
-      "new": null,
-      "old_next": 11.7,
-      "new_next": null
-     },
-     {
-      "date": "2025-07-13",
-      "old": 9.3,
-      "new": null,
-      "old_next": 12.3,
-      "new_next": null
-     },
-     {
-      "date": "2025-07-27",
-      "old": 9.4,
-      "new": null,
-      "old_next": 13.5,
-      "new_next": null
-     },
-     {
-      "date": "2025-08-10",
-      "old": 8.8,
-      "new": null,
-      "old_next": 13.0,
-      "new_next": null
-     },
-     {
-      "date": "2025-08-24",
-      "old": 9.7,
-      "new": null,
-      "old_next": 13.7,
-      "new_next": null
-     },
-     {
-      "date": "2025-09-07",
-      "old": 9.1,
-      "new": null,
-      "old_next": 13.8,
-      "new_next": null
-     },
-     {
-      "date": "2025-09-21",
-      "old": 9.9,
-      "new": null,
-      "old_next": 14.0,
-      "new_next": null
-     },
-     {
-      "date": "2025-10-05",
-      "old": 10.0,
-      "new": null,
-      "old_next": 14.0,
-      "new_next": null
-     },
-     {
-      "date": "2025-11-30",
-      "old": null,
-      "new": 17.3,
-      "old_next": null,
-      "new_next": 21.1
-     },
-     {
-      "date": "2025-12-14",
-      "old": null,
-      "new": 17.2,
-      "old_next": null,
-      "new_next": 20.9
-     },
-     {
-      "date": "2025-12-28",
-      "old": null,
-      "new": 17.8,
-      "old_next": null,
-      "new_next": 21.3
-     },
-     {
-      "date": "2026-01-11",
-      "old": null,
-      "new": 17.7,
-      "old_next": null,
-      "new_next": 22.4
-     },
-     {
-      "date": "2026-01-25",
-      "old": null,
-      "new": 18.2,
-      "old_next": null,
-      "new_next": 22.1
-     },
-     {
-      "date": "2026-02-08",
-      "old": null,
-      "new": 18.9,
-      "old_next": null,
-      "new_next": 22.1
-     },
-     {
-      "date": "2026-02-22",
-      "old": null,
-      "new": 17.5,
-      "old_next": null,
-      "new_next": 21.0
-     },
-     {
-      "date": "2026-03-08",
-      "old": null,
-      "new": 18.2,
-      "old_next": null,
-      "new_next": 21.8
-     },
-     {
-      "date": "2026-03-22",
-      "old": null,
-      "new": 18.9,
-      "old_next": null,
-      "new_next": 22.3
-     },
-     {
-      "date": "2026-04-05",
-      "old": null,
-      "new": 19.1,
-      "old_next": null,
-      "new_next": 22.5
-     },
-     {
-      "date": "2026-04-19",
-      "old": null,
-      "new": 19.8,
-      "old_next": null,
-      "new_next": 23.0
-     },
-     {
-      "date": "2026-05-03",
-      "old": null,
-      "new": 19.8,
-      "old_next": null,
-      "new_next": 22.8
-     },
-     {
-      "date": "2026-05-17",
-      "old": null,
-      "new": 19.5,
-      "old_next": null,
-      "new_next": 22.7
-     },
-     {
-      "date": "2026-05-31",
-      "old": null,
-      "new": 20.6,
-      "old_next": null,
-      "new_next": 23.7
-     },
-     {
-      "date": "2026-06-14",
-      "old": null,
-      "new": 20.6,
-      "old_next": null,
-      "new_next": 23.9
-     },
-     {
-      "date": "2026-06-28",
-      "old": null,
-      "new": 20.6,
-      "old_next": null,
-      "new_next": 23.7
-     },
-     {
-      "date": "2026-07-12",
-      "old": null,
-      "new": 21.7,
-      "old_next": null,
-      "new_next": 24.5
-     },
-     {
-      "date": "2026-07-26",
-      "old": null,
-      "new": 21.5,
-      "old_next": null,
-      "new_next": 24.3
-     },
-     {
-      "date": "2026-08-09",
-      "old": null,
-      "new": 21.8,
-      "old_next": null,
-      "new_next": 25.9
-     },
-     {
-      "date": "2026-08-23",
-      "old": null,
-      "new": 22.4,
-      "old_next": null,
-      "new_next": 25.9
-     },
-     {
-      "date": "2026-09-06",
-      "old": null,
-      "new": 23.2,
-      "old_next": null,
-      "new_next": 27.3
-     },
-     {
-      "date": "2026-09-20",
-      "old": null,
-      "new": 23.8,
-      "old_next": null,
-      "new_next": 27.6
-     },
-     {
-      "date": "2026-10-04",
-      "old": null,
-      "new": 23.8,
-      "old_next": null,
-      "new_next": 27.7
-     },
-     {
-      "date": "2026-10-18",
-      "old": null,
-      "new": 24.6,
-      "old_next": null,
-      "new_next": 28.6
-     },
-     {
-      "date": "2026-11-01",
-      "old": null,
-      "new": 24.2,
-      "old_next": null,
-      "new_next": 27.6
-     },
-     {
-      "date": "2026-11-15",
-      "old": null,
-      "new": 25.0,
-      "old_next": null,
-      "new_next": 28.2
-     },
-     {
-      "date": "2026-11-29",
-      "old": null,
-      "new": 24.6,
-      "old_next": null,
-      "new_next": 28.3
-     }
-    ],
-    "latest": {
-     "old": {
-      "date": "2025-10-05",
-      "value": 10.0
-     },
-     "new": {
-      "date": "2026-11-29",
-      "value": 24.6
-     },
-     "old_next": {
-      "date": "2025-10-05",
-      "value": 14.0
-     },
-     "new_next": {
-      "date": "2026-11-29",
-      "value": 28.3
-     }
-    },
-    "vrefs": [
-     {
-      "x": "2025-11-17"
-     }
-    ]
-   },
-   "table": [
-    {
-     "group": "All firms",
-     "old_first": 3.7,
-     "old_first_date": "2023-09-24",
-     "old_last": 10.0,
-     "old_last_date": "2025-10-05",
-     "new_first": 17.3,
-     "new_first_date": "2025-11-30",
-     "latest": 24.6,
-     "latest_date": "2026-11-29"
-    }
-   ],
-   "expect_latest": 28.3
-  },
-  "size": {
-   "chart": {
-    "slug": "aim-btos-ai-use-size",
-    "title": "Firms Using AI, by Number of Employees",
-    "type": "line",
-    "freq": "biweekly",
-    "units": "Percent of firms",
-    "source": "U.S. Census Bureau, Business Trends and Outlook Survey.",
-    "sourceUrl": "https://www.census.gov/hfp/btos/data",
-    "note": "Share of firms that used AI in any business function in the last two weeks: the widened question, asked since November 17, 2025. Readings under the original, narrower question are in the table below and are not comparable.",
-    "series": [
-     {
-      "style": "solid",
-      "color": null,
-      "label_at": null,
-      "col": "g0",
-      "label": "1–4 employees"
-     },
-     {
-      "style": "solid",
-      "color": null,
-      "label_at": null,
-      "col": "g1",
-      "label": "5–9 employees"
-     },
-     {
-      "style": "solid",
-      "color": null,
-      "label_at": null,
-      "col": "g2",
-      "label": "10–19 employees"
-     },
-     {
-      "style": "solid",
-      "color": null,
-      "label_at": null,
-      "col": "g3",
-      "label": "20–49 employees"
-     },
-     {
-      "style": "solid",
-      "color": null,
-      "label_at": null,
-      "col": "g4",
-      "label": "50–99 employees"
-     },
-     {
-      "style": "solid",
-      "color": null,
-      "label_at": null,
-      "col": "g5",
-      "label": "100–249 employees"
-     },
-     {
-      "style": "solid",
-      "color": null,
-      "label_at": null,
-      "col": "g6",
-      "label": "250 or more employees"
-     }
-    ],
-    "refs": [],
-    "date_col": "date",
-    "columns": [
-     "g0",
-     "g1",
-     "g2",
-     "g3",
-     "g4",
-     "g5",
-     "g6"
-    ],
-    "data": [
-     {
-      "date": "2025-11-30",
-      "g0": 17.0,
-      "g1": 15.5,
-      "g2": 17.8,
-      "g3": 18.7,
-      "g4": 20.7,
-      "g5": 23.7,
-      "g6": 30.5
-     },
-     {
-      "date": "2025-12-14",
-      "g0": 16.9,
-      "g1": 16.3,
-      "g2": 17.9,
-      "g3": 18.1,
-      "g4": 20.1,
-      "g5": 24.7,
-      "g6": 25.6
-     },
-     {
-      "date": "2025-12-28",
-      "g0": 17.7,
-      "g1": 18.3,
-      "g2": 16.0,
-      "g3": 18.5,
-      "g4": 17.5,
-      "g5": 25.4,
-      "g6": 32.7
-     },
-     {
-      "date": "2026-01-11",
-      "g0": 17.6,
-      "g1": 16.8,
-      "g2": 16.2,
-      "g3": 18.1,
-      "g4": 20.9,
-      "g5": 28.2,
-      "g6": 32.5
-     },
-     {
-      "date": "2026-01-25",
-      "g0": 18.2,
-      "g1": 17.5,
-      "g2": 16.6,
-      "g3": 18.3,
-      "g4": 23.8,
-      "g5": 25.6,
-      "g6": 27.1
-     },
-     {
-      "date": "2026-02-08",
-      "g0": 18.5,
-      "g1": 17.9,
-      "g2": 18.9,
-      "g3": 19.4,
-      "g4": 25.1,
-      "g5": 24.6,
-      "g6": 34.8
-     },
-     {
-      "date": "2026-02-22",
-      "g0": 17.5,
-      "g1": 15.7,
-      "g2": 17.2,
-      "g3": 17.4,
-      "g4": 20.6,
-      "g5": 24.3,
-      "g6": 31.9
-     },
-     {
-      "date": "2026-03-08",
-      "g0": 18.2,
-      "g1": 17.1,
-      "g2": 17.4,
-      "g3": 18.6,
-      "g4": 20.3,
-      "g5": 25.0,
-      "g6": 33.5
-     },
-     {
-      "date": "2026-03-22",
-      "g0": 18.5,
-      "g1": 18.6,
-      "g2": 17.4,
-      "g3": 21.5,
-      "g4": 22.3,
-      "g5": 26.0,
-      "g6": 35.3
-     },
-     {
-      "date": "2026-04-05",
-      "g0": 19.0,
-      "g1": 17.5,
-      "g2": 18.2,
-      "g3": 19.4,
-      "g4": 21.8,
-      "g5": 28.8,
-      "g6": 37.0
-     },
-     {
-      "date": "2026-04-19",
-      "g0": 19.2,
-      "g1": 18.5,
-      "g2": 19.9,
-      "g3": 22.4,
-      "g4": 25.6,
-      "g5": 30.6,
-      "g6": 31.2
-     },
-     {
-      "date": "2026-05-03",
-      "g0": 19.0,
-      "g1": 19.5,
-      "g2": 19.4,
-      "g3": 21.3,
-      "g4": 25.8,
-      "g5": 32.0,
-      "g6": 37.3
-     },
-     {
-      "date": "2026-05-17",
-      "g0": 19.1,
-      "g1": 18.5,
-      "g2": 19.1,
-      "g3": 19.5,
-      "g4": 25.5,
-      "g5": 30.6,
-      "g6": 36.1
-     },
-     {
-      "date": "2026-05-31",
-      "g0": 20.0,
-      "g1": 19.0,
-      "g2": 21.6,
-      "g3": 21.5,
-      "g4": 24.4,
-      "g5": 31.1,
-      "g6": 36.8
-     },
-     {
-      "date": "2026-06-14",
-      "g0": 20.1,
-      "g1": 20.7,
-      "g2": 19.2,
-      "g3": 22.7,
-      "g4": 24.7,
-      "g5": 29.7,
-      "g6": 40.7
-     },
-     {
-      "date": "2026-06-28",
-      "g0": 20.0,
-      "g1": 19.7,
-      "g2": 20.0,
-      "g3": 22.6,
-      "g4": 25.5,
-      "g5": 34.2,
-      "g6": 40.3
-     },
-     {
-      "date": "2026-07-12",
-      "g0": 20.8,
-      "g1": 20.5,
-      "g2": 22.5,
-      "g3": 25.1,
-      "g4": 27.6,
-      "g5": 30.5,
-      "g6": 38.8
-     },
-     {
-      "date": "2026-07-26",
-      "g0": 20.8,
-      "g1": 21.3,
-      "g2": 21.3,
-      "g3": 22.7,
-      "g4": 28.4,
-      "g5": 33.6,
-      "g6": 36.8
-     },
-     {
-      "date": "2026-08-09",
-      "g0": 21.9,
-      "g1": 20.0,
-      "g2": 20.2,
-      "g3": 22.4,
-      "g4": 27.8,
-      "g5": 30.3,
-      "g6": 41.5
-     },
-     {
-      "date": "2026-08-23",
-      "g0": 22.5,
-      "g1": 20.4,
-      "g2": 21.8,
-      "g3": 21.8,
-      "g4": 26.2,
-      "g5": 30.3,
-      "g6": 39.9
-     },
-     {
-      "date": "2026-09-06",
-      "g0": 23.6,
-      "g1": 21.0,
-      "g2": 20.8,
-      "g3": 23.3,
-      "g4": 25.8,
-      "g5": 34.5,
-      "g6": 38.4
-     },
-     {
-      "date": "2026-09-20",
-      "g0": 23.8,
-      "g1": 21.1,
-      "g2": 23.0,
-      "g3": 24.5,
-      "g4": 29.4,
-      "g5": 34.1,
-      "g6": 44.0
-     },
-     {
-      "date": "2026-10-04",
-      "g0": 23.9,
-      "g1": 21.5,
-      "g2": 22.4,
-      "g3": 24.8,
-      "g4": 29.2,
-      "g5": 36.4,
-      "g6": 36.5
-     },
-     {
-      "date": "2026-10-18",
-      "g0": 24.3,
-      "g1": 22.6,
-      "g2": 24.6,
-      "g3": 26.0,
-      "g4": 29.0,
-      "g5": 35.3,
-      "g6": 43.6
-     },
-     {
-      "date": "2026-11-01",
-      "g0": 22.8,
-      "g1": 23.4,
-      "g2": 25.3,
-      "g3": 29.2,
-      "g4": 33.2,
-      "g5": 40.0,
-      "g6": 44.1
-     },
-     {
-      "date": "2026-11-15",
-      "g0": 23.4,
-      "g1": 25.3,
-      "g2": 27.8,
-      "g3": 28.1,
-      "g4": 33.1,
-      "g5": 35.3,
-      "g6": 44.0
-     },
-     {
-      "date": "2026-11-29",
-      "g0": 23.2,
-      "g1": 24.6,
-      "g2": 25.5,
-      "g3": 28.7,
-      "g4": 31.9,
-      "g5": 39.0,
-      "g6": 38.7
-     }
-    ],
-    "latest": {
-     "g0": {
-      "date": "2026-11-29",
-      "value": 23.2
-     },
-     "g1": {
-      "date": "2026-11-29",
-      "value": 24.6
-     },
-     "g2": {
-      "date": "2026-11-29",
-      "value": 25.5
-     },
-     "g3": {
-      "date": "2026-11-29",
-      "value": 28.7
-     },
-     "g4": {
-      "date": "2026-11-29",
-      "value": 31.9
-     },
-     "g5": {
-      "date": "2026-11-29",
-      "value": 39.0
-     },
-     "g6": {
-      "date": "2026-11-29",
-      "value": 38.7
-     }
-    }
-   },
-   "table": [
-    {
-     "group": "1–4 employees",
-     "old_first": 4.3,
-     "old_first_date": "2023-09-24",
-     "old_last": 11.0,
-     "old_last_date": "2025-10-05",
-     "new_first": 17.0,
-     "new_first_date": "2025-11-30",
-     "latest": 23.2,
-     "latest_date": "2026-11-29"
-    },
-    {
-     "group": "5–9 employees",
-     "old_first": 3.0,
-     "old_first_date": "2023-09-24",
-     "old_last": 8.6,
-     "old_last_date": "2025-10-05",
-     "new_first": 15.5,
-     "new_first_date": "2025-11-30",
-     "latest": 24.6,
-     "latest_date": "2026-11-29"
-    },
-    {
-     "group": "10–19 employees",
-     "old_first": 2.6,
-     "old_first_date": "2023-09-24",
-     "old_last": 8.1,
-     "old_last_date": "2025-10-05",
-     "new_first": 17.8,
-     "new_first_date": "2025-11-30",
-     "latest": 25.5,
-     "latest_date": "2026-11-29"
-    },
-    {
-     "group": "20–49 employees",
-     "old_first": 2.6,
-     "old_first_date": "2023-09-24",
-     "old_last": 7.0,
-     "old_last_date": "2025-10-05",
-     "new_first": 18.7,
-     "new_first_date": "2025-11-30",
-     "latest": 28.7,
-     "latest_date": "2026-11-29"
-    },
-    {
-     "group": "50–99 employees",
-     "old_first": 2.4,
-     "old_first_date": "2023-09-24",
-     "old_last": 9.7,
-     "old_last_date": "2025-10-05",
-     "new_first": 20.7,
-     "new_first_date": "2025-11-30",
-     "latest": 31.9,
-     "latest_date": "2026-11-29"
-    },
-    {
-     "group": "100–249 employees",
-     "old_first": 2.5,
-     "old_first_date": "2023-09-24",
-     "old_last": 8.8,
-     "old_last_date": "2025-10-05",
-     "new_first": 23.7,
-     "new_first_date": "2025-11-30",
-     "latest": 39.0,
-     "latest_date": "2026-11-29"
-    },
-    {
-     "group": "250 or more employees",
-     "old_first": 3.1,
-     "old_first_date": "2023-09-24",
-     "old_last": 13.0,
-     "old_last_date": "2025-10-05",
-     "new_first": 30.5,
-     "new_first_date": "2025-11-30",
-     "latest": 38.7,
-     "latest_date": "2026-11-29"
-    }
-   ]
-  },
-  "sector": {
-   "chart": {
-    "slug": "aim-btos-ai-use-sector",
-    "title": "Firms Using AI, Selected Sectors",
-    "type": "line",
-    "freq": "biweekly",
-    "units": "Percent of firms",
-    "source": "U.S. Census Bureau, Business Trends and Outlook Survey.",
-    "sourceUrl": "https://www.census.gov/hfp/btos/data",
-    "note": "Share of firms that used AI in any business function in the last two weeks: the widened question, asked since November 17, 2025. Readings under the original, narrower question are in the table below and are not comparable.",
-    "series": [
-     {
-      "style": "solid",
-      "color": null,
-      "label_at": null,
-      "col": "g0",
-      "label": "Information"
-     },
-     {
-      "style": "solid",
-      "color": null,
-      "label_at": null,
-      "col": "g1",
-      "label": "Professional, scientific and technical services"
-     },
-     {
-      "style": "solid",
-      "color": null,
-      "label_at": null,
-      "col": "g2",
-      "label": "Finance and insurance"
-     },
-     {
-      "style": "solid",
-      "color": null,
-      "label_at": null,
-      "col": "g3",
-      "label": "Educational services"
-     },
-     {
-      "style": "solid",
-      "color": null,
-      "label_at": null,
-      "col": "g4",
-      "label": "Manufacturing"
-     },
-     {
-      "style": "solid",
-      "color": null,
-      "label_at": null,
-      "col": "g5",
-      "label": "Retail trade"
-     }
-    ],
-    "refs": [],
-    "date_col": "date",
-    "columns": [
-     "g0",
-     "g1",
-     "g2",
-     "g3",
-     "g4",
-     "g5"
-    ],
-    "data": [
-     {
-      "date": "2025-11-30",
-      "g0": 41.0,
-      "g1": 34.7,
-      "g2": 29.9,
-      "g3": 31.9,
-      "g4": 12.7,
-      "g5": 12.5
-     },
-     {
-      "date": "2025-12-14",
-      "g0": 32.1,
-      "g1": 32.0,
-      "g2": 29.4,
-      "g3": 23.6,
-      "g4": 10.5,
-      "g5": 13.1
-     },
-     {
-      "date": "2025-12-28",
-      "g0": 36.5,
-      "g1": 33.0,
-      "g2": 30.5,
-      "g3": 34.0,
-      "g4": 13.7,
-      "g5": 11.3
-     },
-     {
-      "date": "2026-01-11",
-      "g0": 37.7,
-      "g1": 34.1,
-      "g2": 30.7,
-      "g3": 28.9,
-      "g4": 11.7,
-      "g5": 12.6
-     },
-     {
-      "date": "2026-01-25",
-      "g0": 37.5,
-      "g1": 34.9,
-      "g2": 30.3,
-      "g3": 30.0,
-      "g4": 13.3,
-      "g5": 13.8
-     },
-     {
-      "date": "2026-02-08",
-      "g0": 41.2,
-      "g1": 36.3,
-      "g2": 31.7,
-      "g3": 35.3,
-      "g4": 12.7,
-      "g5": 12.5
-     },
-     {
-      "date": "2026-02-22",
-      "g0": 40.8,
-      "g1": 34.4,
-      "g2": 30.4,
-      "g3": 29.9,
-      "g4": 13.9,
-      "g5": 12.4
-     },
-     {
-      "date": "2026-03-08",
-      "g0": 30.3,
-      "g1": 34.4,
-      "g2": 29.6,
-      "g3": 28.6,
-      "g4": 13.5,
-      "g5": 11.1
-     },
-     {
-      "date": "2026-03-22",
-      "g0": 35.9,
-      "g1": 36.0,
-      "g2": 31.1,
-      "g3": 33.7,
-      "g4": 16.9,
-      "g5": 13.2
-     },
-     {
-      "date": "2026-04-05",
-      "g0": 41.5,
-      "g1": 36.9,
-      "g2": 34.1,
-      "g3": 27.6,
-      "g4": 16.9,
-      "g5": 13.8
-     },
-     {
-      "date": "2026-04-19",
-      "g0": 41.8,
-      "g1": 36.3,
-      "g2": 33.0,
-      "g3": 32.3,
-      "g4": 16.9,
-      "g5": 15.4
-     },
-     {
-      "date": "2026-05-03",
-      "g0": 39.7,
-      "g1": 37.0,
-      "g2": 33.9,
-      "g3": 34.7,
-      "g4": 16.4,
-      "g5": 14.3
-     },
-     {
-      "date": "2026-05-17",
-      "g0": 42.9,
-      "g1": 38.8,
-      "g2": 31.3,
-      "g3": 31.3,
-      "g4": 15.5,
-      "g5": 15.3
-     },
-     {
-      "date": "2026-05-31",
-      "g0": 38.8,
-      "g1": 36.7,
-      "g2": 35.7,
-      "g3": 32.1,
-      "g4": 16.1,
-      "g5": 15.9
-     },
-     {
-      "date": "2026-06-14",
-      "g0": 41.9,
-      "g1": 37.6,
-      "g2": 34.9,
-      "g3": 35.4,
-      "g4": 17.4,
-      "g5": 15.1
-     },
-     {
-      "date": "2026-06-28",
-      "g0": 43.5,
-      "g1": 38.2,
-      "g2": 34.3,
-      "g3": 34.3,
-      "g4": 19.2,
-      "g5": 16.3
-     },
-     {
-      "date": "2026-07-12",
-      "g0": 43.7,
-      "g1": 37.6,
-      "g2": 36.0,
-      "g3": 30.9,
-      "g4": 19.7,
-      "g5": 17.4
-     },
-     {
-      "date": "2026-07-26",
-      "g0": 41.9,
-      "g1": 40.0,
-      "g2": 35.5,
-      "g3": 36.2,
-      "g4": 20.3,
-      "g5": 15.5
-     },
-     {
-      "date": "2026-08-09",
-      "g0": 45.0,
-      "g1": 39.3,
-      "g2": 36.8,
-      "g3": 36.7,
-      "g4": 19.3,
-      "g5": 15.5
-     },
-     {
-      "date": "2026-08-23",
-      "g0": 46.0,
-      "g1": 41.9,
-      "g2": 40.0,
-      "g3": 33.8,
-      "g4": 20.3,
-      "g5": 15.2
-     },
-     {
-      "date": "2026-09-06",
-      "g0": 43.5,
-      "g1": 43.3,
-      "g2": 36.5,
-      "g3": 35.5,
-      "g4": 23.4,
-      "g5": 15.5
-     },
-     {
-      "date": "2026-09-20",
-      "g0": 49.0,
-      "g1": 43.9,
-      "g2": 41.0,
-      "g3": 30.0,
-      "g4": 19.5,
-      "g5": 16.5
-     },
-     {
-      "date": "2026-10-04",
-      "g0": 50.2,
-      "g1": 42.7,
-      "g2": 40.1,
-      "g3": 39.9,
-      "g4": 20.8,
-      "g5": 16.8
-     },
-     {
-      "date": "2026-10-18",
-      "g0": 46.4,
-      "g1": 43.8,
-      "g2": 40.5,
-      "g3": 33.4,
-      "g4": 22.9,
-      "g5": 18.5
-     },
-     {
-      "date": "2026-11-01",
-      "g0": 45.0,
-      "g1": 41.6,
-      "g2": 39.2,
-      "g3": 39.5,
-      "g4": 21.4,
-      "g5": 19.1
-     },
-     {
-      "date": "2026-11-15",
-      "g0": 49.6,
-      "g1": 40.8,
-      "g2": 42.7,
-      "g3": 44.0,
-      "g4": 22.4,
-      "g5": 21.6
-     },
-     {
-      "date": "2026-11-29",
-      "g0": 45.9,
-      "g1": 41.4,
-      "g2": 37.5,
-      "g3": 44.4,
-      "g4": 27.7,
-      "g5": 19.0
-     }
-    ],
-    "latest": {
-     "g0": {
-      "date": "2026-11-29",
-      "value": 45.9
-     },
-     "g1": {
-      "date": "2026-11-29",
-      "value": 41.4
-     },
-     "g2": {
-      "date": "2026-11-29",
-      "value": 37.5
-     },
-     "g3": {
-      "date": "2026-11-29",
-      "value": 44.4
-     },
-     "g4": {
-      "date": "2026-11-29",
-      "value": 27.7
-     },
-     "g5": {
-      "date": "2026-11-29",
-      "value": 19.0
-     }
-    }
-   },
-   "table": [
-    {
-     "group": "Information",
-     "old_first": 13.9,
-     "old_first_date": "2023-09-24",
-     "old_last": 29.3,
-     "old_last_date": "2025-10-05",
-     "new_first": 41.0,
-     "new_first_date": "2025-11-30",
-     "latest": 45.9,
-     "latest_date": "2026-11-29"
-    },
-    {
-     "group": "Professional, scientific and technical services",
-     "old_first": 8.9,
-     "old_first_date": "2023-09-24",
-     "old_last": 23.9,
-     "old_last_date": "2025-10-05",
-     "new_first": 34.7,
-     "new_first_date": "2025-11-30",
-     "latest": 41.4,
-     "latest_date": "2026-11-29"
-    },
-    {
-     "group": "Finance and insurance",
-     "old_first": 4.7,
-     "old_first_date": "2023-09-24",
-     "old_last": 17.1,
-     "old_last_date": "2025-10-05",
-     "new_first": 29.9,
-     "new_first_date": "2025-11-30",
-     "latest": 37.5,
-     "latest_date": "2026-11-29"
-    },
-    {
-     "group": "Educational services",
-     "old_first": 5.9,
-     "old_first_date": "2023-09-24",
-     "old_last": 17.3,
-     "old_last_date": "2025-10-05",
-     "new_first": 31.9,
-     "new_first_date": "2025-11-30",
-     "latest": 44.4,
-     "latest_date": "2026-11-29"
-    },
-    {
-     "group": "Manufacturing",
-     "old_first": 1.8,
-     "old_first_date": "2023-09-24",
-     "old_last": 4.6,
-     "old_last_date": "2025-10-05",
-     "new_first": 12.7,
-     "new_first_date": "2025-11-30",
-     "latest": 27.7,
-     "latest_date": "2026-11-29"
-    },
-    {
-     "group": "Retail trade",
-     "old_first": 2.6,
-     "old_first_date": "2023-09-24",
-     "old_last": 6.3,
-     "old_last_date": "2025-10-05",
-     "new_first": 12.5,
-     "new_first_date": "2025-11-30",
-     "latest": 19.0,
-     "latest_date": "2026-11-29"
-    }
-   ]
-  }
- },
- "ramp": {
-  "asof": "2026-11-01",
-  "page": "https://ramp.com/data/ai-index",
-  "chart": {
-   "slug": "aim-ramp-ai-index",
-   "title": "Businesses Paying for AI, Ramp AI Index",
-   "type": "line",
-   "freq": "monthly",
-   "units": "Percent of businesses on Ramp",
-   "source": "Ramp AI Index.",
-   "sourceUrl": "https://ramp.com/data/ai-index",
-   "note": "Share of U.S. businesses using Ramp’s corporate cards and bill payment that paid for an AI model, platform or tool in the month. Ramp’s customers are not a representative sample of U.S. firms, and the measure counts paid subscriptions and contracts only, not free tools or employees’ own accounts. The index has no reading before July 2023, its first month. The four size groups are Ramp’s own: micro, small, mid-market and enterprise. FRED’s copy of the index names three of them differently: its “Small Businesses” is Ramp’s micro group, its “Medium-Sized Businesses” is Ramp’s small group and its “Large Businesses” is Ramp’s mid-market group; Ramp’s enterprise group is not on FRED. FRED’s chart is dated from January 2023, but it holds no values before July 2023 either.",
-   "series": [
-    {
-     "style": "solid",
-     "color": null,
-     "label_at": null,
-     "col": "all",
-     "label": "All businesses"
-    },
-    {
-     "style": "solid",
-     "color": null,
-     "label_at": null,
-     "col": "micro",
-     "label": "Micro businesses"
-    },
-    {
-     "style": "solid",
-     "color": null,
-     "label_at": null,
-     "col": "small",
-     "label": "Small businesses"
-    },
-    {
-     "style": "solid",
-     "color": null,
-     "label_at": null,
-     "col": "mid",
-     "label": "Mid-market businesses"
-    },
-    {
-     "style": "solid",
-     "color": null,
-     "label_at": null,
-     "col": "ent",
-     "label": "Enterprise businesses"
-    }
-   ],
-   "refs": [],
-   "date_col": "date",
-   "columns": [
-    "all",
-    "micro",
-    "small",
-    "mid",
-    "ent"
-   ],
-   "data": [
-    {
-     "date": "2023-07-01",
-     "all": 24.46,
-     "micro": 23.61,
-     "small": 24.6,
-     "mid": 26.86,
-     "ent": 23.04
-    },
-    {
-     "date": "2023-08-01",
-     "all": 25.28,
-     "micro": 24.44,
-     "small": 25.05,
-     "mid": 28.37,
-     "ent": 24.07
-    },
-    {
-     "date": "2023-09-01",
-     "all": 26.38,
-     "micro": 25.18,
-     "small": 26.4,
-     "mid": 29.73,
-     "ent": 27.51
-    },
-    {
-     "date": "2023-10-01",
-     "all": 27.13,
-     "micro": 25.84,
-     "small": 26.88,
-     "mid": 31.11,
-     "ent": 29.8
-    },
-    {
-     "date": "2023-11-01",
-     "all": 28.04,
-     "micro": 26.93,
-     "small": 27.77,
-     "mid": 31.62,
-     "ent": 29.67
-    },
-    {
-     "date": "2023-12-01",
-     "all": 29.3,
-     "micro": 28.16,
-     "small": 29.08,
-     "mid": 32.89,
-     "ent": 30.08
-    },
-    {
-     "date": "2024-01-01",
-     "all": 30.25,
-     "micro": 28.92,
-     "small": 30.12,
-     "mid": 33.98,
-     "ent": 32.95
-    },
-    {
-     "date": "2024-02-01",
-     "all": 30.5,
-     "micro": 29.24,
-     "small": 29.91,
-     "mid": 34.96,
-     "ent": 33.46
-    },
-    {
-     "date": "2024-03-01",
-     "all": 31.02,
-     "micro": 29.81,
-     "small": 30.31,
-     "mid": 35.45,
-     "ent": 35.17
-    },
-    {
-     "date": "2024-04-01",
-     "all": 30.63,
-     "micro": 29.42,
-     "small": 30.08,
-     "mid": 34.51,
-     "ent": 36.45
-    },
-    {
-     "date": "2024-05-01",
-     "all": 31.0,
-     "micro": 29.6,
-     "small": 30.32,
-     "mid": 35.5,
-     "ent": 38.39
-    },
-    {
-     "date": "2024-06-01",
-     "all": 31.24,
-     "micro": 30.03,
-     "small": 30.61,
-     "mid": 35.26,
-     "ent": 36.81
-    },
-    {
-     "date": "2024-07-01",
-     "all": 31.71,
-     "micro": 30.62,
-     "small": 30.93,
-     "mid": 35.89,
-     "ent": 35.14
-    },
-    {
-     "date": "2024-08-01",
-     "all": 31.92,
-     "micro": 30.62,
-     "small": 31.35,
-     "mid": 36.23,
-     "ent": 35.26
-    },
-    {
-     "date": "2024-09-01",
-     "all": 32.78,
-     "micro": 31.17,
-     "small": 32.25,
-     "mid": 37.66,
-     "ent": 38.78
-    },
-    {
-     "date": "2024-10-01",
-     "all": 33.39,
-     "micro": 31.49,
-     "small": 33.21,
-     "mid": 38.61,
-     "ent": 36.03
-    },
-    {
-     "date": "2024-11-01",
-     "all": 34.05,
-     "micro": 31.89,
-     "small": 33.9,
-     "mid": 39.87,
-     "ent": 36.55
-    },
-    {
-     "date": "2024-12-01",
-     "all": 34.38,
-     "micro": 32.03,
-     "small": 34.38,
-     "mid": 40.44,
-     "ent": 36.86
-    },
-    {
-     "date": "2025-01-01",
-     "all": 35.44,
-     "micro": 32.69,
-     "small": 35.97,
-     "mid": 41.67,
-     "ent": 37.35
-    },
-    {
-     "date": "2025-02-01",
-     "all": 36.53,
-     "micro": 33.86,
-     "small": 37.21,
-     "mid": 42.55,
-     "ent": 35.68
-    },
-    {
-     "date": "2025-03-01",
-     "all": 37.35,
-     "micro": 34.36,
-     "small": 38.64,
-     "mid": 43.16,
-     "ent": 35.53
-    },
-    {
-     "date": "2025-04-01",
-     "all": 38.86,
-     "micro": 35.2,
-     "small": 40.77,
-     "mid": 45.25,
-     "ent": 38.55
-    },
-    {
-     "date": "2025-05-01",
-     "all": 40.17,
-     "micro": 36.18,
-     "small": 42.32,
-     "mid": 46.92,
-     "ent": 41.26
-    },
-    {
-     "date": "2025-06-01",
-     "all": 41.08,
-     "micro": 36.91,
-     "small": 43.67,
-     "mid": 47.72,
-     "ent": 41.18
-    },
-    {
-     "date": "2025-07-01",
-     "all": 42.41,
-     "micro": 37.94,
-     "small": 45.32,
-     "mid": 49.59,
-     "ent": 41.5
-    },
-    {
-     "date": "2025-08-01",
-     "all": 43.38,
-     "micro": 38.61,
-     "small": 46.8,
-     "mid": 50.62,
-     "ent": 41.87
-    },
-    {
-     "date": "2025-09-01",
-     "all": 43.66,
-     "micro": 38.43,
-     "small": 47.55,
-     "mid": 51.57,
-     "ent": 43.01
-    },
-    {
-     "date": "2025-10-01",
-     "all": 43.49,
-     "micro": 38.24,
-     "small": 47.31,
-     "mid": 51.75,
-     "ent": 44.41
-    },
-    {
-     "date": "2025-11-01",
-     "all": 44.3,
-     "micro": 39.03,
-     "small": 48.07,
-     "mid": 52.67,
-     "ent": 46.22
-    },
-    {
-     "date": "2025-12-01",
-     "all": 44.36,
-     "micro": 39.05,
-     "small": 48.07,
-     "mid": 53.22,
-     "ent": 47.63
-    },
-    {
-     "date": "2026-01-01",
-     "all": 45.38,
-     "micro": 39.97,
-     "small": 49.37,
-     "mid": 54.34,
-     "ent": 49.3
-    },
-    {
-     "date": "2026-02-01",
-     "all": 47.62,
-     "micro": 42.24,
-     "small": 51.81,
-     "mid": 56.44,
-     "ent": 53.21
-    },
-    {
-     "date": "2026-03-01",
-     "all": 50.03,
-     "micro": 44.24,
-     "small": 55.13,
-     "mid": 59.52,
-     "ent": 54.35
-    },
-    {
-     "date": "2026-04-01",
-     "all": 51.87,
-     "micro": 45.97,
-     "small": 57.2,
-     "mid": 62.14,
-     "ent": 54.79
-    },
-    {
-     "date": "2026-05-01",
-     "all": 53.12,
-     "micro": 47.24,
-     "small": 59.04,
-     "mid": 62.82,
-     "ent": 55.5
-    },
-    {
-     "date": "2026-06-01",
-     "all": 53.86,
-     "micro": 47.93,
-     "small": 60.05,
-     "mid": 63.5,
-     "ent": 56.99
-    },
-    {
-     "date": "2026-07-01",
-     "all": 54.71,
-     "micro": 48.84,
-     "small": 60.87,
-     "mid": 64.77,
-     "ent": 56.57
-    },
-    {
-     "date": "2026-08-01",
-     "all": 55.12,
-     "micro": 49.39,
-     "small": 61.32,
-     "mid": 64.98,
-     "ent": 57.56
-    },
-    {
-     "date": "2026-09-01",
-     "all": 55.76,
-     "micro": 49.96,
-     "small": 62.4,
-     "mid": 65.58,
-     "ent": 58.82
-    },
-    {
-     "date": "2026-10-01",
-     "all": 56.74,
-     "micro": 51.16,
-     "small": 63.17,
-     "mid": 66.66,
-     "ent": 58.8
-    },
-    {
-     "date": "2026-11-01",
-     "all": 57.76,
-     "micro": 52.46,
-     "small": 64.12,
-     "mid": 66.91,
-     "ent": 59.07
-    }
-   ],
-   "latest": {
-    "all": {
-     "date": "2026-11-01",
-     "value": 57.76
-    },
-    "micro": {
-     "date": "2026-11-01",
-     "value": 52.46
-    },
-    "small": {
-     "date": "2026-11-01",
-     "value": 64.12
-    },
-    "mid": {
-     "date": "2026-11-01",
-     "value": 66.91
-    },
-    "ent": {
-     "date": "2026-11-01",
-     "value": 59.07
-    }
-   }
-  },
-  "latest": 57.76,
-  "change_12m": 13.46,
-  "first": {
-   "date": "2023-07-01",
-   "value": 24.46
-  },
-  "change_since_first": 33.3,
-  "sizes": [
-   {
-    "col": "micro",
-    "label": "Micro businesses",
-    "ramp_name": "1. Micro-SMB (MIC)",
-    "fred_name": "Small Businesses"
-   },
-   {
-    "col": "small",
-    "label": "Small businesses",
-    "ramp_name": "2. SMB",
-    "fred_name": "Medium-Sized Businesses"
-   },
-   {
-    "col": "mid",
-    "label": "Mid-market businesses",
-    "ramp_name": "3. Mid-Market (MM)",
-    "fred_name": "Large Businesses"
-   },
-   {
-    "col": "ent",
-    "label": "Enterprise businesses",
-    "ramp_name": "4. Enterprise (ENT)",
-    "fred_name": null
-   }
-  ]
- },
- "anthropic": {
-  "release": "release_2026_06_26",
-  "release_date": "2026-06-26",
-  "month": "2026-05-01",
-  "months": [
-   "2026-04-01",
-   "2026-05-01"
-  ],
-  "page": "https://www.anthropic.com/economic-index",
-  "data_page": "https://huggingface.co/datasets/Anthropic/EconomicIndex",
-  "file": "release_2026_06_26/data/aei_claude_ai_2026-06-26.csv",
-  "us": {
-   "automation": 49.59,
-   "augmentation": 50.41,
-   "per_capita_index": 3.87,
-   "coursework": 8.94,
-   "work": 41.32,
-   "usage_share": 20.16,
-   "personal": 49.74
-  },
-  "global": {
-   "work": 43.36,
-   "usage_share": 100.0,
-   "automation": 48.62,
-   "coursework": 16.45,
-   "augmentation": 51.38,
-   "per_capita_index": 1.0,
-   "personal": 40.2
-  },
-  "occupations": [
-   {
-    "group": "Computer and Mathematical",
-    "us": 21.13,
-    "global": 23.8
-   },
-   {
-    "group": "Arts, Design, Entertainment, Sports, and Media",
-    "us": 12.91,
-    "global": 13.55
-   },
-   {
-    "group": "Educational Instruction and Library",
-    "us": 11.92,
-    "global": 12.79
-   },
-   {
-    "group": "Sales and Related",
-    "us": 11.6,
-    "global": 9.14
-   },
-   {
-    "group": "Office and Administrative Support",
-    "us": 7.64,
-    "global": 7.89
-   },
-   {
-    "group": "Business and Financial Operations",
-    "us": 6.27,
-    "global": 5.77
-   },
-   {
-    "group": "Management",
-    "us": 5.85,
-    "global": 5.9
-   },
-   {
-    "group": "Healthcare Practitioners and Technical",
-    "us": 4.33,
-    "global": 3.31
-   },
-   {
-    "group": "Life, Physical, and Social Science",
-    "us": 4.23,
-    "global": 4.51
-   },
-   {
-    "group": "Community and Social Service",
-    "us": 3.2,
-    "global": 2.57
-   },
-   {
-    "group": "Architecture and Engineering",
-    "us": 2.91,
-    "global": 3.56
-   },
-   {
-    "group": "Personal Care and Service",
-    "us": 1.27,
-    "global": 1.23
-   },
-   {
-    "group": "Production",
-    "us": 1.08,
-    "global": 1.04
-   },
-   {
-    "group": "Legal",
-    "us": 1.04,
-    "global": 1.02
-   },
-   {
-    "group": "Installation, Maintenance, and Repair",
-    "us": 0.81,
-    "global": 0.62
-   },
-   {
-    "group": "Healthcare Support",
-    "us": 0.68,
-    "global": 0.62
-   },
-   {
-    "group": "Food Preparation and Serving Related",
-    "us": 0.64,
-    "global": 0.48
-   },
-   {
-    "group": "Protective Service",
-    "us": 0.41,
-    "global": 0.33
-   },
-   {
-    "group": "Transportation and Material Moving",
-    "us": 0.39,
-    "global": 0.34
-   },
-   {
-    "group": "Building and Grounds Cleaning and Maintenance",
-    "us": 0.17,
-    "global": 0.13
-   },
-   {
-    "group": "Construction and Extraction",
-    "us": 0.14,
-    "global": 0.1
-   },
-   {
-    "group": "Farming, Fishing, and Forestry",
-    "us": 0.05,
-    "global": 0.04
-   }
-  ]
- },
- "openai": {
-  "asof": "2026-09-01",
-  "page": "https://openai.com/signals/data/",
-  "chart": {
-   "slug": "aim-openai-work-share",
-   "title": "Share of ChatGPT Messages That Are Work-Related",
-   "type": "line",
-   "freq": "monthly",
-   "units": "Percent of messages",
-   "source": "OpenAI Signals (CC BY 4.0).",
-   "sourceUrl": "https://openai.com/signals/data/",
-   "note": "Consumer ChatGPT plans only, adults, from a sample of one million messages a month classified by software, with statistical noise added to protect privacy. Business and enterprise plans are excluded, so the figures understate use at work. The series has no reading before July 2024, the first month OpenAI publishes.",
-   "series": [
-    {
-     "style": "solid",
-     "color": null,
-     "label_at": null,
-     "col": "us",
-     "label": "United States"
-    },
-    {
-     "style": "solid",
-     "color": null,
-     "label_at": null,
-     "col": "world",
-     "label": "All countries"
-    }
-   ],
-   "refs": [],
-   "date_col": "date",
-   "columns": [
-    "us",
-    "world"
-   ],
-   "data": [
-    {
-     "date": "2024-07-01",
-     "us": 51.4,
-     "world": 51.6
-    },
-    {
-     "date": "2024-08-01",
-     "us": 51.7,
-     "world": 48.4
-    },
-    {
-     "date": "2024-09-01",
-     "us": 47.0,
-     "world": 46.6
-    },
-    {
-     "date": "2024-10-01",
-     "us": 45.3,
-     "world": 45.3
-    },
-    {
-     "date": "2024-11-01",
-     "us": 44.2,
-     "world": 43.5
-    },
-    {
-     "date": "2024-12-01",
-     "us": 41.5,
-     "world": 40.1
-    },
-    {
-     "date": "2025-01-01",
-     "us": 41.2,
-     "world": 40.3
-    },
-    {
-     "date": "2025-02-01",
-     "us": 40.6,
-     "world": 38.7
-    },
-    {
-     "date": "2025-03-01",
-     "us": 39.6,
-     "world": 37.6
-    },
-    {
-     "date": "2025-04-01",
-     "us": 38.9,
-     "world": 35.3
-    },
-    {
-     "date": "2025-05-01",
-     "us": 36.5,
-     "world": 35.6
-    },
-    {
-     "date": "2025-06-01",
-     "us": 34.9,
-     "world": 33.3
-    },
-    {
-     "date": "2025-07-01",
-     "us": 32.9,
-     "world": 31.4
-    },
-    {
-     "date": "2025-08-01",
-     "us": 33.1,
-     "world": 30.9
-    },
-    {
-     "date": "2025-09-01",
-     "us": 35.1,
-     "world": 33.2
-    },
-    {
-     "date": "2025-10-01",
-     "us": 36.4,
-     "world": 34.2
-    },
-    {
-     "date": "2025-11-01",
-     "us": 35.1,
-     "world": 33.9
-    },
-    {
-     "date": "2025-12-01",
-     "us": 32.1,
-     "world": 30.8
-    },
-    {
-     "date": "2026-01-01",
-     "us": 33.3,
-     "world": 30.8
-    },
-    {
-     "date": "2026-02-01",
-     "us": 33.9,
-     "world": 31.1
-    },
-    {
-     "date": "2026-03-01",
-     "us": 34.2,
-     "world": 31.2
-    },
-    {
-     "date": "2026-04-01",
-     "us": 34.6,
-     "world": 31.7
-    },
-    {
-     "date": "2026-05-01",
-     "us": 32.0,
-     "world": 30.5
-    },
-    {
-     "date": "2026-06-01",
-     "us": 31.2,
-     "world": 30.4
-    },
-    {
-     "date": "2026-07-01",
-     "us": 31.2,
-     "world": 30.3
-    },
-    {
-     "date": "2026-08-01",
-     "us": 30.5,
-     "world": 29.5
-    },
-    {
-     "date": "2026-09-01",
-     "us": 33.1,
-     "world": 32.2
-    }
-   ],
-   "latest": {
-    "us": {
-     "date": "2026-09-01",
-     "value": 33.1
-    },
-    "world": {
-     "date": "2026-09-01",
-     "value": 32.2
-    }
-   }
-  },
-  "first": {
-   "date": "2024-07-01",
-   "value": 51.4
-  },
-  "topics": {
-   "quarter": "2026-07-01",
-   "first_quarter": "2025-01-01",
-   "rows": [
-    {
-     "topic": "Practical Guidance",
-     "share": 30.5,
-     "share_first": 29.8
-    },
-    {
-     "topic": "Writing",
-     "share": 21.1,
-     "share_first": 28.5
-    },
-    {
-     "topic": "Seeking information",
-     "share": 20.9,
-     "share_first": 19.0
-    },
-    {
-     "topic": "Self-expression",
-     "share": 9.5,
-     "share_first": 5.9
-    },
-    {
-     "topic": "Multimedia",
-     "share": 7.4,
-     "share_first": 3.5
-    },
-    {
-     "topic": "Other/Unknown",
-     "share": 6.3,
-     "share_first": 3.3
-    },
-    {
-     "topic": "Technical help",
-     "share": 4.2,
-     "share_first": 10.0
-    }
-   ]
-  }
- },
- "atlas": {
-  "version": "v1.0",
-  "credit": "Google, AI & Economy ATLAS v1.0",
-  "license": "CC BY 4.0",
-  "page": "https://ai.google/economy/atlas/",
-  "paper": "https://ai.google/static/documents/GoogleATLASv1.pdf",
-  "arxiv": "https://arxiv.org/abs/2608.00038",
-  "data": "https://ai.google/economy/atlas/embed-report-2026/atlas2026/data/atlas_v1_public_data.zip",
-  "paper_date": "2026-07-23",
-  "sample": "2026-04-01",
-  "file_date": "2026-09-12",
-  "surfaces": [
-   "Gemini App",
-   "Google AI Mode",
-   "Gemini API"
-  ],
-  "groups": [
-   {
-    "soc": "11-0000",
-    "group": "Management",
-    "full_automation": 1.68,
-    "non_routine_cognitive": 55.88,
-    "global_full_automation": 1.82,
-    "global_non_routine_cognitive": 57.46
-   },
-   {
-    "soc": "13-0000",
-    "group": "Business and Financial Operations",
-    "full_automation": 8.86,
-    "non_routine_cognitive": 84.31,
-    "global_full_automation": 7.37,
-    "global_non_routine_cognitive": 79.55
-   },
-   {
-    "soc": "15-0000",
-    "group": "Computer and Mathematical",
-    "full_automation": 20.43,
-    "non_routine_cognitive": 87.94,
-    "global_full_automation": 15.94,
-    "global_non_routine_cognitive": 89.45
-   },
-   {
-    "soc": "17-0000",
-    "group": "Architecture and Engineering",
-    "full_automation": 7.31,
-    "non_routine_cognitive": 90.42,
-    "global_full_automation": 5.83,
-    "global_non_routine_cognitive": 90.63
-   },
-   {
-    "soc": "19-0000",
-    "group": "Life, Physical, and Social Science",
-    "full_automation": 1.87,
-    "non_routine_cognitive": 91.7,
-    "global_full_automation": 2.2,
-    "global_non_routine_cognitive": 91.06
-   },
-   {
-    "soc": "21-0000",
-    "group": "Community and Social Service",
-    "full_automation": null,
-    "non_routine_cognitive": 27.95,
-    "global_full_automation": null,
-    "global_non_routine_cognitive": 29.71
-   },
-   {
-    "soc": "23-0000",
-    "group": "Legal",
-    "full_automation": 2.04,
-    "non_routine_cognitive": 94.35,
-    "global_full_automation": 4.42,
-    "global_non_routine_cognitive": 94.15
-   },
-   {
-    "soc": "25-0000",
-    "group": "Educational Instruction and Library",
-    "full_automation": 5.89,
-    "non_routine_cognitive": 60.16,
-    "global_full_automation": 4.56,
-    "global_non_routine_cognitive": 60.83
-   },
-   {
-    "soc": "27-0000",
-    "group": "Arts, Design, Entertainment, Sports, and Media",
-    "full_automation": 3.32,
-    "non_routine_cognitive": 85.81,
-    "global_full_automation": 3.45,
-    "global_non_routine_cognitive": 87.24
-   },
-   {
-    "soc": "29-0000",
-    "group": "Healthcare Practitioners and Technical",
-    "full_automation": 14.46,
-    "non_routine_cognitive": 37.38,
-    "global_full_automation": 7.63,
-    "global_non_routine_cognitive": 53.18
-   },
-   {
-    "soc": "31-0000",
-    "group": "Healthcare Support",
-    "full_automation": 6.49,
-    "non_routine_cognitive": 17.39,
-    "global_full_automation": 18.11,
-    "global_non_routine_cognitive": 8.12
-   },
-   {
-    "soc": "33-0000",
-    "group": "Protective Service",
-    "full_automation": 16.98,
-    "non_routine_cognitive": 53.59,
-    "global_full_automation": 9.46,
-    "global_non_routine_cognitive": 57.19
-   },
-   {
-    "soc": "35-0000",
-    "group": "Food Preparation and Serving Related",
-    "full_automation": 5.87,
-    "non_routine_cognitive": 48.74,
-    "global_full_automation": 7.36,
-    "global_non_routine_cognitive": 45.34
-   },
-   {
-    "soc": "37-0000",
-    "group": "Building and Grounds Cleaning and Maintenance",
-    "full_automation": null,
-    "non_routine_cognitive": 6.14,
-    "global_full_automation": 2.57,
-    "global_non_routine_cognitive": 9.31
-   },
-   {
-    "soc": "39-0000",
-    "group": "Personal Care and Service",
-    "full_automation": 2.75,
-    "non_routine_cognitive": 28.8,
-    "global_full_automation": 1.73,
-    "global_non_routine_cognitive": 29.51
-   },
-   {
-    "soc": "41-0000",
-    "group": "Sales and Related",
-    "full_automation": 9.18,
-    "non_routine_cognitive": 19.95,
-    "global_full_automation": 5.84,
-    "global_non_routine_cognitive": 23.12
-   },
-   {
-    "soc": "43-0000",
-    "group": "Office and Administrative Support",
-    "full_automation": 35.65,
-    "non_routine_cognitive": 6.26,
-    "global_full_automation": 30.3,
-    "global_non_routine_cognitive": 6.23
-   },
-   {
-    "soc": "45-0000",
-    "group": "Farming, Fishing, and Forestry",
-    "full_automation": null,
-    "non_routine_cognitive": 49.6,
-    "global_full_automation": 3.15,
-    "global_non_routine_cognitive": 43.71
-   },
-   {
-    "soc": "47-0000",
-    "group": "Construction and Extraction",
-    "full_automation": null,
-    "non_routine_cognitive": 25.36,
-    "global_full_automation": 2.02,
-    "global_non_routine_cognitive": 24.58
-   },
-   {
-    "soc": "49-0000",
-    "group": "Installation, Maintenance, and Repair",
-    "full_automation": null,
-    "non_routine_cognitive": 25.65,
-    "global_full_automation": 0.64,
-    "global_non_routine_cognitive": 30.61
-   },
-   {
-    "soc": "51-0000",
-    "group": "Production",
-    "full_automation": 9.59,
-    "non_routine_cognitive": 28.26,
-    "global_full_automation": 10.16,
-    "global_non_routine_cognitive": 28.11
-   },
-   {
-    "soc": "53-0000",
-    "group": "Transportation and Material Moving",
-    "full_automation": 23.17,
-    "non_routine_cognitive": 38.3,
-    "global_full_automation": 15.95,
-    "global_non_routine_cognitive": 33.17
-   }
-  ],
-  "not_published": [
-   "21-0000",
-   "37-0000",
-   "45-0000",
-   "47-0000",
-   "49-0000"
-  ],
-  "dated": {
-   "checked": "2026-12-10",
-   "items": [
-    {
-     "id": "atlas-employment",
-     "text": "Share of total U.S. employment in the occupations where Google observed AI use",
-     "value": "just above 88%",
-     "source": "Google, AI & Economy ATLAS v1.0",
-     "url": "https://ai.google/static/documents/GoogleATLASv1.pdf",
-     "date": "2026-07-23",
-     "note": "Those occupations are over 68% of all detailed occupations, counted across all countries."
-    },
-    {
-     "id": "atlas-tasks",
-     "text": "Share of an occupation’s tasks for which AI is used, in the median occupation with any AI use",
-     "value": "21%",
-     "source": "Google, AI & Economy ATLAS v1.0",
-     "url": "https://ai.google/static/documents/GoogleATLASv1.pdf",
-     "date": "2026-07-23",
-     "note": "Measured across all countries, not for the United States alone."
-    },
-    {
-     "id": "atlas-automation",
-     "text": "Share of AI conversations in non-routine cognitive work that try to automate a task end to end",
-     "value": "less than 10%",
-     "source": "Google, AI & Economy ATLAS v1.0",
-     "url": "https://ai.google/static/documents/GoogleATLASv1.pdf",
-     "date": "2026-07-23",
-     "note": "For routine cognitive work the paper puts it at more than a quarter."
-    }
-   ]
-  }
- },
  "productivity": {
   "pace_2007q4_2019q4": 1.5184,
+  "rate_since_2019q4": 2.2725,
+  "index_2019q4": 105.103,
+  "index_latest": 122.317,
   "series": "PRS85006093",
   "source": "Bureau of Labor Statistics, Productivity and Costs",
   "page": "https://www.bls.gov/productivity/",
   "through": "2026-07-01"
  },
- "dated": {
-  "checked": "2026-12-08",
-  "items": [
-   {
-    "id": "rps-any",
-    "text": "Share of U.S. adults ages 18 to 64 who used generative AI, at work or at home",
-    "value": "60.8%",
-    "source": "Real-Time Population Survey, GenAI Adoption Tracker (Bick, Blandin, Deming and McKittrick)",
-    "url": "https://www.genaiadoptiontracker.com/",
-    "date": "August 2026 survey"
+ "tfp": {
+  "fernald": {
+   "page": "https://www.frbsf.org/research-and-insights/data-and-indicators/total-factor-productivity-tfp/",
+   "file": "https://www.frbsf.org/wp-content/uploads/quarterly_tfp.xlsx",
+   "produced": "2026-11-06",
+   "citation": "John G. Fernald, “A Quarterly, Utilization-Adjusted Series on Total Factor Productivity,” Federal Reserve Bank of San Francisco Working Paper 2012-19",
+   "paper": "https://www.frbsf.org/wp-content/uploads/wp12-19bk.pdf",
+   "through": "2026-07-01",
+   "income_side_missing_latest": true,
+   "since_2019q4": {
+    "tfp": 1.1624,
+    "tfp_util": 0.8861,
+    "output_per_hour": 2.3802
    },
-   {
-    "id": "rps-work",
-    "text": "Share of employed respondents who used generative AI for work",
-    "value": "40.5%",
-    "source": "Real-Time Population Survey, GenAI Adoption Tracker",
-    "url": "https://www.genaiadoptiontracker.com/",
-    "date": "August 2026 survey"
+   "pace_2007q4_2019q4": {
+    "tfp": 0.5437,
+    "tfp_util": 0.6738,
+    "output_per_hour": 1.5474
    },
-   {
-    "id": "rps-hours",
-    "text": "Share of all work hours spent using generative AI",
-    "value": "5.3%",
-    "source": "Real-Time Population Survey, GenAI Adoption Tracker",
-    "url": "https://www.genaiadoptiontracker.com/",
-    "date": "August 2026 survey",
-    "note": "The same survey put the time saved at 2.1% of all work hours."
-   },
-   {
-    "id": "gallup-freq",
-    "text": "Share of U.S. employees who used AI at work a few times a week or more",
-    "value": "32%",
-    "source": "Gallup, “How AI Is Changing the Way Employees Spend Time at Work”",
-    "url": "https://www.gallup.com/workplace/716585/ai-changing-employees-spend-time-work.aspx",
-    "date": "2026-11-16",
-    "note": "Survey of August 5–19, 2026. In the same survey 16% used AI daily and 53% at least a few times a year."
-   },
-   {
-    "id": "pew-chatbots",
-    "text": "Share of U.S. adults who said they ever use AI chatbots such as ChatGPT, Gemini or Copilot",
-    "value": "49%",
-    "source": "Pew Research Center, “Why Don’t Some People Use Chatbots?”",
-    "url": "https://www.pewresearch.org/short-reads/2026/10/09/why-dont-some-people-use-chatbots/",
-    "date": "2026-10-09",
-    "note": "Survey of February 17–23, 2026; 51% said they never use one."
-   }
-  ]
- },
- "benchmark": {
-  "rule": "first reading",
-  "series": [
-   {
-    "id": "btos",
-    "name": "Census Bureau, firms using AI (widened question)",
-    "first": "2025-11-30",
-    "earlier": {
-     "name": "original question",
-     "first": "2023-09-24",
-     "last": "2025-10-05"
+   "chart": {
+    "slug": "aim-tfp-quarterly",
+    "title": "Total Factor Productivity",
+    "type": "line",
+    "freq": "quarterly",
+    "units": "Index, 2019 Q4 = 100",
+    "source": "Federal Reserve Bank of San Francisco, series produced by John Fernald; Econvitals calculations.",
+    "sourceUrl": "https://www.frbsf.org/research-and-insights/data-and-indicators/total-factor-productivity-tfp/",
+    "note": "Business sector, quarterly. Total factor productivity is growth in output less the contributions of capital and of hours worked adjusted for the skills of the workforce. The second line also takes out changes in how intensively workers and equipment are used, which rise and fall with the business cycle. The published quarterly growth rates are cumulated to an index.",
+    "series": [
+     {
+      "style": "solid",
+      "color": null,
+      "label_at": null,
+      "col": "tfp",
+      "label": "Total factor productivity"
+     },
+     {
+      "style": "solid",
+      "color": null,
+      "label_at": null,
+      "col": "tfp_util",
+      "label": "Adjusted for utilization"
+     }
+    ],
+    "refs": [],
+    "date_col": "date",
+    "columns": [
+     "tfp",
+     "tfp_util"
+    ],
+    "data": [
+     {
+      "date": "2007-10-01",
+      "tfp": 93.7,
+      "tfp_util": 92.258
+     },
+     {
+      "date": "2008-01-01",
+      "tfp": 92.551,
+      "tfp_util": 91.055
+     },
+     {
+      "date": "2008-04-01",
+      "tfp": 92.631,
+      "tfp_util": 91.244
+     },
+     {
+      "date": "2008-07-01",
+      "tfp": 92.386,
+      "tfp_util": 91.733
+     },
+     {
+      "date": "2008-10-01",
+      "tfp": 90.757,
+      "tfp_util": 91.602
+     },
+     {
+      "date": "2009-01-01",
+      "tfp": 90.192,
+      "tfp_util": 92.704
+     },
+     {
+      "date": "2009-04-01",
+      "tfp": 91.424,
+      "tfp_util": 95.225
+     },
+     {
+      "date": "2009-07-01",
+      "tfp": 92.43,
+      "tfp_util": 95.213
+     },
+     {
+      "date": "2009-10-01",
+      "tfp": 93.731,
+      "tfp_util": 95.618
+     },
+     {
+      "date": "2010-01-01",
+      "tfp": 93.709,
+      "tfp_util": 94.589
+     },
+     {
+      "date": "2010-04-01",
+      "tfp": 94.299,
+      "tfp_util": 94.001
+     },
+     {
+      "date": "2010-07-01",
+      "tfp": 95.348,
+      "tfp_util": 94.642
+     },
+     {
+      "date": "2010-10-01",
+      "tfp": 95.265,
+      "tfp_util": 94.156
+     },
+     {
+      "date": "2011-01-01",
+      "tfp": 94.849,
+      "tfp_util": 93.753
+     },
+     {
+      "date": "2011-04-01",
+      "tfp": 94.995,
+      "tfp_util": 93.408
+     },
+     {
+      "date": "2011-07-01",
+      "tfp": 94.517,
+      "tfp_util": 93.215
+     },
+     {
+      "date": "2011-10-01",
+      "tfp": 95.257,
+      "tfp_util": 93.708
+     },
+     {
+      "date": "2012-01-01",
+      "tfp": 96.314,
+      "tfp_util": 94.454
+     },
+     {
+      "date": "2012-04-01",
+      "tfp": 96.093,
+      "tfp_util": 94.476
+     },
+     {
+      "date": "2012-07-01",
+      "tfp": 95.313,
+      "tfp_util": 93.764
+     },
+     {
+      "date": "2012-10-01",
+      "tfp": 95.638,
+      "tfp_util": 93.749
+     },
+     {
+      "date": "2013-01-01",
+      "tfp": 95.734,
+      "tfp_util": 93.67
+     },
+     {
+      "date": "2013-04-01",
+      "tfp": 95.646,
+      "tfp_util": 93.556
+     },
+     {
+      "date": "2013-07-01",
+      "tfp": 95.845,
+      "tfp_util": 93.909
+     },
+     {
+      "date": "2013-10-01",
+      "tfp": 96.306,
+      "tfp_util": 94.378
+     },
+     {
+      "date": "2014-01-01",
+      "tfp": 95.622,
+      "tfp_util": 93.943
+     },
+     {
+      "date": "2014-04-01",
+      "tfp": 96.737,
+      "tfp_util": 94.572
+     },
+     {
+      "date": "2014-07-01",
+      "tfp": 97.225,
+      "tfp_util": 94.993
+     },
+     {
+      "date": "2014-10-01",
+      "tfp": 97.282,
+      "tfp_util": 94.674
+     },
+     {
+      "date": "2015-01-01",
+      "tfp": 97.575,
+      "tfp_util": 95.214
+     },
+     {
+      "date": "2015-04-01",
+      "tfp": 97.762,
+      "tfp_util": 95.806
+     },
+     {
+      "date": "2015-07-01",
+      "tfp": 97.421,
+      "tfp_util": 95.36
+     },
+     {
+      "date": "2015-10-01",
+      "tfp": 96.693,
+      "tfp_util": 94.712
+     },
+     {
+      "date": "2016-01-01",
+      "tfp": 97.177,
+      "tfp_util": 95.189
+     },
+     {
+      "date": "2016-04-01",
+      "tfp": 96.312,
+      "tfp_util": 94.416
+     },
+     {
+      "date": "2016-07-01",
+      "tfp": 96.704,
+      "tfp_util": 94.812
+     },
+     {
+      "date": "2016-10-01",
+      "tfp": 97.065,
+      "tfp_util": 95.121
+     },
+     {
+      "date": "2017-01-01",
+      "tfp": 97.188,
+      "tfp_util": 95.529
+     },
+     {
+      "date": "2017-04-01",
+      "tfp": 97.206,
+      "tfp_util": 95.161
+     },
+     {
+      "date": "2017-07-01",
+      "tfp": 97.523,
+      "tfp_util": 95.668
+     },
+     {
+      "date": "2017-10-01",
+      "tfp": 98.174,
+      "tfp_util": 96.045
+     },
+     {
+      "date": "2018-01-01",
+      "tfp": 98.188,
+      "tfp_util": 95.811
+     },
+     {
+      "date": "2018-04-01",
+      "tfp": 98.242,
+      "tfp_util": 95.52
+     },
+     {
+      "date": "2018-07-01",
+      "tfp": 98.455,
+      "tfp_util": 96.272
+     },
+     {
+      "date": "2018-10-01",
+      "tfp": 98.212,
+      "tfp_util": 96.261
+     },
+     {
+      "date": "2019-01-01",
+      "tfp": 98.996,
+      "tfp_util": 97.408
+     },
+     {
+      "date": "2019-04-01",
+      "tfp": 98.975,
+      "tfp_util": 97.844
+     },
+     {
+      "date": "2019-07-01",
+      "tfp": 99.448,
+      "tfp_util": 99.003
+     },
+     {
+      "date": "2019-10-01",
+      "tfp": 100.0,
+      "tfp_util": 100.0
+     },
+     {
+      "date": "2020-01-01",
+      "tfp": 98.801,
+      "tfp_util": 99.383
+     },
+     {
+      "date": "2020-04-01",
+      "tfp": 95.698,
+      "tfp_util": 100.659
+     },
+     {
+      "date": "2020-07-01",
+      "tfp": 99.922,
+      "tfp_util": 100.235
+     },
+     {
+      "date": "2020-10-01",
+      "tfp": 102.085,
+      "tfp_util": 101.234
+     },
+     {
+      "date": "2021-01-01",
+      "tfp": 102.59,
+      "tfp_util": 100.991
+     },
+     {
+      "date": "2021-04-01",
+      "tfp": 102.986,
+      "tfp_util": 101.15
+     },
+     {
+      "date": "2021-07-01",
+      "tfp": 103.343,
+      "tfp_util": 101.81
+     },
+     {
+      "date": "2021-10-01",
+      "tfp": 104.174,
+      "tfp_util": 102.739
+     },
+     {
+      "date": "2022-01-01",
+      "tfp": 103.142,
+      "tfp_util": 101.822
+     },
+     {
+      "date": "2022-04-01",
+      "tfp": 102.15,
+      "tfp_util": 100.994
+     },
+     {
+      "date": "2022-07-01",
+      "tfp": 102.119,
+      "tfp_util": 101.409
+     },
+     {
+      "date": "2022-10-01",
+      "tfp": 101.616,
+      "tfp_util": 101.398
+     },
+     {
+      "date": "2023-01-01",
+      "tfp": 102.308,
+      "tfp_util": 102.125
+     },
+     {
+      "date": "2023-04-01",
+      "tfp": 102.744,
+      "tfp_util": 102.8
+     },
+     {
+      "date": "2023-07-01",
+      "tfp": 103.255,
+      "tfp_util": 103.355
+     },
+     {
+      "date": "2023-10-01",
+      "tfp": 104.475,
+      "tfp_util": 105.336
+     },
+     {
+      "date": "2024-01-01",
+      "tfp": 104.326,
+      "tfp_util": 105.087
+     },
+     {
+      "date": "2024-04-01",
+      "tfp": 104.877,
+      "tfp_util": 105.094
+     },
+     {
+      "date": "2024-07-01",
+      "tfp": 105.035,
+      "tfp_util": 105.388
+     },
+     {
+      "date": "2024-10-01",
+      "tfp": 105.503,
+      "tfp_util": 105.904
+     },
+     {
+      "date": "2025-01-01",
+      "tfp": 105.262,
+      "tfp_util": 105.424
+     },
+     {
+      "date": "2025-04-01",
+      "tfp": 105.88,
+      "tfp_util": 105.79
+     },
+     {
+      "date": "2025-07-01",
+      "tfp": 106.751,
+      "tfp_util": 106.366
+     },
+     {
+      "date": "2025-10-01",
+      "tfp": 106.983,
+      "tfp_util": 106.424
+     },
+     {
+      "date": "2026-01-01",
+      "tfp": 107.22,
+      "tfp_util": 106.067
+     },
+     {
+      "date": "2026-04-01",
+      "tfp": 107.383,
+      "tfp_util": 105.791
+     },
+     {
+      "date": "2026-07-01",
+      "tfp": 108.113,
+      "tfp_util": 106.136
+     }
+    ],
+    "latest": {
+     "tfp": {
+      "date": "2026-07-01",
+      "value": 108.113
+     },
+     "tfp_util": {
+      "date": "2026-07-01",
+      "value": 106.136
+     }
     }
+   }
+  },
+  "bls": {
+   "page": "https://www.bls.gov/productivity/",
+   "series": {
+    "tfp": "MPU4910012",
+    "output_per_hour": "MPU4910062"
+   },
+   "through": 2025,
+   "file_date": "2026-11-20",
+   "since_2019": {
+    "tfp": 1.0997,
+    "output_per_hour": 2.3173
+   },
+   "pace_2007_2019": {
+    "tfp": 0.5612,
+    "output_per_hour": 1.5451
+   },
+   "chart": {
+    "slug": "aim-tfp-annual",
+    "title": "Total Factor Productivity, Official Annual Measure",
+    "type": "line",
+    "freq": "annual",
+    "units": "Index, 2019 = 100",
+    "source": "Bureau of Labor Statistics, Total Factor Productivity; Econvitals calculations.",
+    "sourceUrl": "https://www.bls.gov/productivity/",
+    "note": "Private nonfarm business sector, annual averages. Total factor productivity is output per unit of capital and labor combined, with labor adjusted for the skills of the workforce. Output per hour grows faster because it also rises when each worker has more capital to work with.",
+    "series": [
+     {
+      "style": "solid",
+      "color": null,
+      "label_at": null,
+      "col": "tfp",
+      "label": "Total factor productivity"
+     },
+     {
+      "style": "solid",
+      "color": null,
+      "label_at": null,
+      "col": "lp",
+      "label": "Output per hour"
+     }
+    ],
+    "refs": [],
+    "date_col": "date",
+    "columns": [
+     "tfp",
+     "lp"
+    ],
+    "data": [
+     {
+      "date": "2007-01-01",
+      "tfp": 93.505,
+      "lp": 83.194
+     },
+     {
+      "date": "2008-01-01",
+      "tfp": 92.583,
+      "lp": 84.403
+     },
+     {
+      "date": "2009-01-01",
+      "tfp": 92.821,
+      "lp": 88.127
+     },
+     {
+      "date": "2010-01-01",
+      "tfp": 95.189,
+      "lp": 91.025
+     },
+     {
+      "date": "2011-01-01",
+      "tfp": 94.884,
+      "lp": 90.829
+     },
+     {
+      "date": "2012-01-01",
+      "tfp": 95.657,
+      "lp": 91.586
+     },
+     {
+      "date": "2013-01-01",
+      "tfp": 95.997,
+      "lp": 92.255
+     },
+     {
+      "date": "2014-01-01",
+      "tfp": 96.666,
+      "lp": 93.098
+     },
+     {
+      "date": "2015-01-01",
+      "tfp": 97.502,
+      "lp": 94.414
+     },
+     {
+      "date": "2016-01-01",
+      "tfp": 97.449,
+      "lp": 95.178
+     },
+     {
+      "date": "2017-01-01",
+      "tfp": 98.097,
+      "lp": 96.43
+     },
+     {
+      "date": "2018-01-01",
+      "tfp": 98.724,
+      "lp": 97.743
+     },
+     {
+      "date": "2019-01-01",
+      "tfp": 100.0,
+      "lp": 100.0
+     },
+     {
+      "date": "2020-01-01",
+      "tfp": 99.436,
+      "lp": 105.418
+     },
+     {
+      "date": "2021-01-01",
+      "tfp": 103.561,
+      "lp": 107.903
+     },
+     {
+      "date": "2022-01-01",
+      "tfp": 102.425,
+      "lp": 106.179
+     },
+     {
+      "date": "2023-01-01",
+      "tfp": 104.037,
+      "lp": 108.604
+     },
+     {
+      "date": "2024-01-01",
+      "tfp": 105.822,
+      "lp": 112.133
+     },
+     {
+      "date": "2025-01-01",
+      "tfp": 106.782,
+      "lp": 114.735
+     }
+    ],
+    "latest": {
+     "tfp": {
+      "date": "2025-01-01",
+      "value": 106.782
+     },
+     "lp": {
+      "date": "2025-01-01",
+      "value": 114.735
+     }
+    }
+   }
+  }
+ },
+ "industry": {
+  "through": 2025,
+  "file_date": "2026-11-20",
+  "page": "https://www.bls.gov/productivity/",
+  "exposure_source": "Eloundou, Manning, Mishkin and Rock (2023)",
+  "exposure_url": "https://arxiv.org/abs/2303.10130",
+  "match": {
+   "payroll_industries": 542,
+   "assigned": 541,
+   "bls_industries": 59,
+   "share_of_jobs": 0.9991,
+   "unassigned": [
+    {
+     "naics": "49111,221",
+     "name": "Local messengers and delivery and private postal service",
+     "jobs_2019": 115.6
+    }
+   ],
+   "bls_without_payroll": [
+    "Crop & animal production (Farms)",
+    "Funds, trusts, and other financial vehicles"
+   ],
+   "industries_vintage": "BLS flat files of 2026-12-04 08:30 Eastern"
+  },
+  "computer": [
+   "Computer systems design",
+   "Data processing and information services",
+   "Publishing, including software",
+   "Computer and electronic products"
+  ],
+  "computer_share_of_jobs": 0.0361,
+  "stats": {
+   "all": {
+    "n": 59,
+    "r": 0.4568,
+    "slope": 12.0232,
+    "r_weighted": 0.3742,
+    "slope_weighted": 6.7878,
+    "r_change_in_pace": 0.2474
+   },
+   "without_computer": {
+    "n": 55,
+    "r": 0.2525,
+    "slope": 7.2306,
+    "r_weighted": 0.2211,
+    "slope_weighted": 4.0056,
+    "r_change_in_pace": 0.1387
+   }
+  },
+  "rows": [
+   {
+    "code": "5415",
+    "name": "Computer systems design",
+    "bls_name": "Computer systems design and related services (NAICS 5415)",
+    "naics": "5415",
+    "payroll_industries": 4,
+    "jobs_2019": 2194.6,
+    "exposure": 0.6583,
+    "felten": 1.751,
+    "growth": 6.996,
+    "through": 2025,
+    "pace_2007_2019": 3.767,
+    "tfp_growth": 5.969,
+    "computer": true
    },
    {
-    "id": "ramp",
-    "name": "Ramp AI Index",
-    "first": "2023-07-01"
+    "code": "0518",
+    "name": "Data processing and information services",
+    "bls_name": "Data processing, internet publishing, and other information services (NAICS 518,519)",
+    "naics": "518, 519",
+    "payroll_industries": 3,
+    "jobs_2019": 510.1,
+    "exposure": 0.645,
+    "felten": 1.6756,
+    "growth": 9.389,
+    "through": 2025,
+    "pace_2007_2019": 6.853,
+    "tfp_growth": 3.823,
+    "computer": true
    },
    {
-    "id": "openai",
-    "name": "OpenAI Signals, work-related share",
-    "first": "2024-07-01"
+    "code": "0511",
+    "name": "Publishing, including software",
+    "bls_name": "Publishing industries, except internet (includes software) (NAICS 511)",
+    "naics": "511",
+    "payroll_industries": 5,
+    "jobs_2019": 822.9,
+    "exposure": 0.6183,
+    "felten": 1.612,
+    "growth": 5.801,
+    "through": 2025,
+    "pace_2007_2019": 3.576,
+    "tfp_growth": 3.048,
+    "computer": true
    },
    {
-    "id": "anthropic",
-    "name": "Anthropic Economic Index",
-    "first": null,
-    "note": "one month, 2026-05-01; shown as a level, never a change"
+    "code": "0524",
+    "name": "Insurance carriers and related activities",
+    "bls_name": "Insurance carriers and related activities (NAICS 524)",
+    "naics": "524",
+    "payroll_industries": 8,
+    "jobs_2019": 2802.3,
+    "exposure": 0.5799,
+    "felten": 2.0232,
+    "growth": 1.805,
+    "through": 2025,
+    "pace_2007_2019": 1.193,
+    "tfp_growth": 0.364,
+    "computer": false
+   },
+   {
+    "code": "0521",
+    "name": "Federal reserve banks, credit intermediation, and related activities",
+    "bls_name": "Federal reserve banks, credit intermediation, and related activities (NAICS 521,522)",
+    "naics": "521, 522",
+    "payroll_industries": 12,
+    "jobs_2019": 2668.8,
+    "exposure": 0.5679,
+    "felten": 1.9509,
+    "growth": 0.725,
+    "through": 2025,
+    "pace_2007_2019": 1.772,
+    "tfp_growth": 1.175,
+    "computer": false
+   },
+   {
+    "code": "0523",
+    "name": "Securities, commodity contracts, and other financial investments and related activities",
+    "bls_name": "Securities, commodity contracts, and other financial investments and related activities (NAICS 523)",
+    "naics": "523",
+    "payroll_industries": 4,
+    "jobs_2019": 933.6,
+    "exposure": 0.5579,
+    "felten": 2.105,
+    "growth": 2.94,
+    "through": 2025,
+    "pace_2007_2019": -0.521,
+    "tfp_growth": 1.246,
+    "computer": false
+   },
+   {
+    "code": "0055",
+    "name": "Management of companies and enterprises",
+    "bls_name": "Management of companies and enterprises (NAICS 55)",
+    "naics": "55",
+    "payroll_industries": 2,
+    "jobs_2019": 2517.2,
+    "exposure": 0.5444,
+    "felten": 1.592,
+    "growth": 1.03,
+    "through": 2025,
+    "pace_2007_2019": 0.191,
+    "tfp_growth": -0.409,
+    "computer": false
+   },
+   {
+    "code": "5411",
+    "name": "Legal services",
+    "bls_name": "Legal services (NAICS 5411)",
+    "naics": "5411",
+    "payroll_industries": 2,
+    "jobs_2019": 1150.7,
+    "exposure": 0.5224,
+    "felten": 2.199,
+    "growth": 0.628,
+    "through": 2025,
+    "pace_2007_2019": -0.451,
+    "tfp_growth": 0.231,
+    "computer": false
+   },
+   {
+    "code": "5412",
+    "name": "Miscellaneous professional, scientific, and technical services",
+    "bls_name": "Miscellaneous professional, scientific, and technical services (NAICS 5412-5414,5416-5419)",
+    "naics": "5412–5419",
+    "payroll_industries": 32,
+    "jobs_2019": 6155.6,
+    "exposure": 0.5128,
+    "felten": 1.3752,
+    "growth": 2.815,
+    "through": 2025,
+    "pace_2007_2019": 1.407,
+    "tfp_growth": 1.65,
+    "computer": false
+   },
+   {
+    "code": "0515",
+    "name": "Broadcasting and telecommunications",
+    "bls_name": "Broadcasting and telecommunications (NAICS 515,517)",
+    "naics": "515, 517",
+    "payroll_industries": 7,
+    "jobs_2019": 1093.2,
+    "exposure": 0.5099,
+    "felten": 0.5016,
+    "growth": 2.209,
+    "through": 2025,
+    "pace_2007_2019": 6.903,
+    "tfp_growth": -0.038,
+    "computer": false
+   },
+   {
+    "code": "5250",
+    "name": "Computer and electronic products",
+    "bls_name": "Computer and electronic products (NAICS 334)",
+    "naics": "334",
+    "payroll_industries": 12,
+    "jobs_2019": 1002.1,
+    "exposure": 0.5096,
+    "felten": 0.7908,
+    "growth": 2.56,
+    "through": 2025,
+    "pace_2007_2019": 0.765,
+    "tfp_growth": 0.72,
+    "computer": true
+   },
+   {
+    "code": "0061",
+    "name": "Educational services",
+    "bls_name": "Educational services (NAICS 61)",
+    "naics": "61",
+    "payroll_industries": 12,
+    "jobs_2019": 3725.3,
+    "exposure": 0.4213,
+    "felten": 1.5584,
+    "growth": 1.057,
+    "through": 2025,
+    "pace_2007_2019": -0.41,
+    "tfp_growth": 0.074,
+    "computer": false
+   },
+   {
+    "code": "0042",
+    "name": "Wholesale trade",
+    "bls_name": "Wholesale trade (NAICS 42)",
+    "naics": "42",
+    "payroll_industries": 47,
+    "jobs_2019": 5807.1,
+    "exposure": 0.4202,
+    "felten": 0.3734,
+    "growth": 0.535,
+    "through": 2025,
+    "pace_2007_2019": 2.674,
+    "tfp_growth": -0.037,
+    "computer": false
+   },
+   {
+    "code": "0621",
+    "name": "Ambulatory health care services",
+    "bls_name": "Ambulatory health care services (NAICS 621)",
+    "naics": "621",
+    "payroll_industries": 20,
+    "jobs_2019": 7704.4,
+    "exposure": 0.3998,
+    "felten": 0.8765,
+    "growth": 2.405,
+    "through": 2025,
+    "pace_2007_2019": 0.147,
+    "tfp_growth": 1.117,
+    "computer": false
+   },
+   {
+    "code": "0531",
+    "name": "Real estate",
+    "bls_name": "Real estate (NAICS 531)",
+    "naics": "531",
+    "payroll_industries": 9,
+    "jobs_2019": 1717.7,
+    "exposure": 0.3965,
+    "felten": 0.494,
+    "growth": 0.55,
+    "through": 2025,
+    "pace_2007_2019": 0.816,
+    "tfp_growth": 0.872,
+    "computer": false
+   },
+   {
+    "code": "5300",
+    "name": "Electrical equipment, appliances, and components",
+    "bls_name": "Electrical equipment, appliances, and components (NAICS 335)",
+    "naics": "335",
+    "payroll_industries": 6,
+    "jobs_2019": 402.8,
+    "exposure": 0.3803,
+    "felten": 0.0339,
+    "growth": -1.346,
+    "through": 2025,
+    "pace_2007_2019": -0.687,
+    "tfp_growth": -1.845,
+    "computer": false
+   },
+   {
+    "code": "5370",
+    "name": "Other transportation equipment",
+    "bls_name": "Other transportation equipment (NAICS 3364-3369)",
+    "naics": "3364–3369",
+    "payroll_industries": 7,
+    "jobs_2019": 735.8,
+    "exposure": 0.3763,
+    "felten": -0.0199,
+    "growth": -1.427,
+    "through": 2025,
+    "pace_2007_2019": -0.564,
+    "tfp_growth": -0.898,
+    "computer": false
+   },
+   {
+    "code": "0532",
+    "name": "Rental and leasing services and lessors of nonfinancial and intangible assets",
+    "bls_name": "Rental and leasing services and lessors of nonfinancial and intangible assets (NAICS 532,533)",
+    "naics": "532, 533",
+    "payroll_industries": 7,
+    "jobs_2019": 494.2,
+    "exposure": 0.3738,
+    "felten": -0.0468,
+    "growth": 6.307,
+    "through": 2025,
+    "pace_2007_2019": 2.062,
+    "tfp_growth": 2.729,
+    "computer": false
+   },
+   {
+    "code": "5450",
+    "name": "Miscellaneous manufacturing",
+    "bls_name": "Miscellaneous manufacturing (NAICS 339)",
+    "naics": "339",
+    "payroll_industries": 6,
+    "jobs_2019": 576.3,
+    "exposure": 0.3581,
+    "felten": -0.0794,
+    "growth": -2.331,
+    "through": 2025,
+    "pace_2007_2019": -0.867,
+    "tfp_growth": -0.351,
+    "computer": false
+   },
+   {
+    "code": "5200",
+    "name": "Machinery",
+    "bls_name": "Machinery (NAICS 333)",
+    "naics": "333",
+    "payroll_industries": 13,
+    "jobs_2019": 1022.4,
+    "exposure": 0.3564,
+    "felten": -0.1821,
+    "growth": -0.925,
+    "through": 2025,
+    "pace_2007_2019": -0.482,
+    "tfp_growth": -0.046,
+    "computer": false
+   },
+   {
+    "code": "5700",
+    "name": "Printing and related support activities",
+    "bls_name": "Printing and related support activities (NAICS 323)",
+    "naics": "323",
+    "payroll_industries": 2,
+    "jobs_2019": 425.1,
+    "exposure": 0.356,
+    "felten": -0.323,
+    "growth": -0.501,
+    "through": 2025,
+    "pace_2007_2019": 0.471,
+    "tfp_growth": -2.795,
+    "computer": false
+   },
+   {
+    "code": "0624",
+    "name": "Social assistance",
+    "bls_name": "Social assistance (NAICS 624)",
+    "naics": "624",
+    "payroll_industries": 7,
+    "jobs_2019": 4152.0,
+    "exposure": 0.3462,
+    "felten": 1.0063,
+    "growth": -1.637,
+    "through": 2025,
+    "pace_2007_2019": 0.855,
+    "tfp_growth": 0.324,
+    "computer": false
+   },
+   {
+    "code": "0022",
+    "name": "Utilities",
+    "bls_name": "Utilities (NAICS 22)",
+    "naics": "22",
+    "payroll_industries": 6,
+    "jobs_2019": 549.3,
+    "exposure": 0.3446,
+    "felten": 0.0496,
+    "growth": -0.519,
+    "through": 2025,
+    "pace_2007_2019": 0.15,
+    "tfp_growth": 0.312,
+    "computer": false
+   },
+   {
+    "code": "0711",
+    "name": "Performing arts, spectator sports, museums, and related activities",
+    "bls_name": "Performing arts, spectator sports, museums, and related activities (NAICS 711,712)",
+    "naics": "711, 712",
+    "payroll_industries": 8,
+    "jobs_2019": 691.5,
+    "exposure": 0.3428,
+    "felten": 0.2438,
+    "growth": 0.769,
+    "through": 2025,
+    "pace_2007_2019": 1.596,
+    "tfp_growth": -1.613,
+    "computer": false
+   },
+   {
+    "code": "5800",
+    "name": "Chemical products",
+    "bls_name": "Chemical products (NAICS 325)",
+    "naics": "325",
+    "payroll_industries": 10,
+    "jobs_2019": 816.0,
+    "exposure": 0.3405,
+    "felten": 0.0295,
+    "growth": -0.239,
+    "through": 2025,
+    "pace_2007_2019": -1.419,
+    "tfp_growth": 0.334,
+    "computer": false
+   },
+   {
+    "code": "0211",
+    "name": "Oil and gas extraction",
+    "bls_name": "Oil and gas extraction (NAICS 211)",
+    "naics": "211",
+    "payroll_industries": 1,
+    "jobs_2019": 143.6,
+    "exposure": 0.3382,
+    "felten": 0.449,
+    "growth": 6.917,
+    "through": 2025,
+    "pace_2007_2019": 6.478,
+    "tfp_growth": 3.778,
+    "computer": false
+   },
+   {
+    "code": "0486",
+    "name": "Pipeline transportation",
+    "bls_name": "Pipeline transportation (NAICS 486)",
+    "naics": "486",
+    "payroll_industries": 1,
+    "jobs_2019": 51.5,
+    "exposure": 0.3185,
+    "felten": -0.358,
+    "growth": -0.996,
+    "through": 2025,
+    "pace_2007_2019": 2.184,
+    "tfp_growth": -0.014,
+    "computer": false
+   },
+   {
+    "code": "0622",
+    "name": "Hospitals and nursing and residential care facilities",
+    "bls_name": "Hospitals and nursing and residential care facilities (NAICS 622,623)",
+    "naics": "622, 623",
+    "payroll_industries": 9,
+    "jobs_2019": 8564.7,
+    "exposure": 0.3154,
+    "felten": 0.4422,
+    "growth": 2.886,
+    "through": 2025,
+    "pace_2007_2019": 0.86,
+    "tfp_growth": -0.117,
+    "computer": false
+   },
+   {
+    "code": "0483",
+    "name": "Water transportation",
+    "bls_name": "Water transportation (NAICS 483)",
+    "naics": "483",
+    "payroll_industries": 1,
+    "jobs_2019": 66.6,
+    "exposure": 0.3151,
+    "felten": -0.863,
+    "growth": -1.485,
+    "through": 2025,
+    "pace_2007_2019": 1.505,
+    "tfp_growth": 0.993,
+    "computer": false
+   },
+   {
+    "code": "0485",
+    "name": "Transit and ground passenger transportation",
+    "bls_name": "Transit and ground passenger transportation (NAICS 485)",
+    "naics": "485",
+    "payroll_industries": 4,
+    "jobs_2019": 493.9,
+    "exposure": 0.3125,
+    "felten": 0.3767,
+    "growth": 10.666,
+    "through": 2025,
+    "pace_2007_2019": 1.748,
+    "tfp_growth": 4.799,
+    "computer": false
+   },
+   {
+    "code": "0044",
+    "name": "Retail trade",
+    "bls_name": "Retail trade (NAICS 44,45)",
+    "naics": "44, 45",
+    "payroll_industries": 47,
+    "jobs_2019": 15334.2,
+    "exposure": 0.309,
+    "felten": 0.1799,
+    "growth": 3.626,
+    "through": 2025,
+    "pace_2007_2019": 2.73,
+    "tfp_growth": 0.249,
+    "computer": false
+   },
+   {
+    "code": "0484",
+    "name": "Truck transportation",
+    "bls_name": "Truck transportation (NAICS 484)",
+    "naics": "484",
+    "payroll_industries": 6,
+    "jobs_2019": 1528.8,
+    "exposure": 0.3084,
+    "felten": -1.539,
+    "growth": 1.344,
+    "through": 2025,
+    "pace_2007_2019": 0.944,
+    "tfp_growth": -0.309,
+    "computer": false
+   },
+   {
+    "code": "0512",
+    "name": "Motion picture and sound recording industries",
+    "bls_name": "Motion picture and sound recording industries (NAICS 512)",
+    "naics": "512",
+    "payroll_industries": 2,
+    "jobs_2019": 392.2,
+    "exposure": 0.3083,
+    "felten": 0.413,
+    "growth": 9.702,
+    "through": 2025,
+    "pace_2007_2019": -0.865,
+    "tfp_growth": 3.725,
+    "computer": false
+   },
+   {
+    "code": "5750",
+    "name": "Petroleum and coal products",
+    "bls_name": "Petroleum and coal products (NAICS 324)",
+    "naics": "324",
+    "payroll_industries": 2,
+    "jobs_2019": 114.3,
+    "exposure": 0.3072,
+    "felten": -0.435,
+    "growth": 0.443,
+    "through": 2025,
+    "pace_2007_2019": 0.64,
+    "tfp_growth": 2.147,
+    "computer": false
+   },
+   {
+    "code": "0561",
+    "name": "Administrative and support services",
+    "bls_name": "Administrative and support services (NAICS 561)",
+    "naics": "561",
+    "payroll_industries": 26,
+    "jobs_2019": 8846.1,
+    "exposure": 0.3043,
+    "felten": -0.389,
+    "growth": 1.705,
+    "through": 2025,
+    "pace_2007_2019": 2.588,
+    "tfp_growth": 0.495,
+    "computer": false
+   },
+   {
+    "code": "0081",
+    "name": "Other services, except government",
+    "bls_name": "Other services, except government (NAICS 81)",
+    "naics": "81",
+    "payroll_industries": 31,
+    "jobs_2019": 4169.8,
+    "exposure": 0.298,
+    "felten": -0.1776,
+    "growth": 0.6,
+    "through": 2025,
+    "pace_2007_2019": -0.215,
+    "tfp_growth": -1.833,
+    "computer": false
+   },
+   {
+    "code": "5360",
+    "name": "Motor vehicles, bodies and trailers, and parts",
+    "bls_name": "Motor vehicles, bodies and trailers, and parts (NAICS 3361-3363)",
+    "naics": "3361, 3362, 3363",
+    "payroll_industries": 7,
+    "jobs_2019": 993.5,
+    "exposure": 0.296,
+    "felten": -0.6921,
+    "growth": 2.159,
+    "through": 2025,
+    "pace_2007_2019": 0.714,
+    "tfp_growth": 1.451,
+    "computer": false
+   },
+   {
+    "code": "0487",
+    "name": "Other transportation and support activities",
+    "bls_name": "Other transportation and support activities (NAICS 487,488,492)",
+    "naics": "487, 488, 492",
+    "payroll_industries": 7,
+    "jobs_2019": 1469.2,
+    "exposure": 0.2942,
+    "felten": -0.7731,
+    "growth": -2.832,
+    "through": 2025,
+    "pace_2007_2019": -1.37,
+    "tfp_growth": -0.828,
+    "computer": false
+   },
+   {
+    "code": "0481",
+    "name": "Air transportation",
+    "bls_name": "Air transportation (NAICS 481)",
+    "naics": "481",
+    "payroll_industries": 2,
+    "jobs_2019": 504.9,
+    "exposure": 0.2897,
+    "felten": -0.3689,
+    "growth": -4.307,
+    "through": 2025,
+    "pace_2007_2019": 2.203,
+    "tfp_growth": -1.665,
+    "computer": false
+   },
+   {
+    "code": "5150",
+    "name": "Fabricated metal products",
+    "bls_name": "Fabricated metal products (NAICS 332)",
+    "naics": "332",
+    "payroll_industries": 15,
+    "jobs_2019": 1485.6,
+    "exposure": 0.2839,
+    "felten": -0.7567,
+    "growth": -1.841,
+    "through": 2025,
+    "pace_2007_2019": -0.446,
+    "tfp_growth": -1.657,
+    "computer": false
+   },
+   {
+    "code": "5600",
+    "name": "Apparel and leather and applied products",
+    "bls_name": "Apparel and leather and applied products (NAICS 315,316)",
+    "naics": "315, 316",
+    "payroll_industries": 1,
+    "jobs_2019": 56.1,
+    "exposure": 0.2834,
+    "felten": -0.894,
+    "growth": 1.793,
+    "through": 2025,
+    "pace_2007_2019": 0.687,
+    "tfp_growth": 1.645,
+    "computer": false
+   },
+   {
+    "code": "0562",
+    "name": "Waste management and remediation services",
+    "bls_name": "Waste management and remediation services (NAICS 562)",
+    "naics": "562",
+    "payroll_industries": 6,
+    "jobs_2019": 451.4,
+    "exposure": 0.2724,
+    "felten": -1.1104,
+    "growth": -1.0,
+    "through": 2025,
+    "pace_2007_2019": -0.317,
+    "tfp_growth": -0.389,
+    "computer": false
+   },
+   {
+    "code": "0482",
+    "name": "Rail transportation",
+    "bls_name": "Rail transportation (NAICS 482)",
+    "naics": "482",
+    "payroll_industries": 1,
+    "jobs_2019": 174.3,
+    "exposure": 0.2672,
+    "felten": -0.821,
+    "growth": 1.004,
+    "through": 2025,
+    "pace_2007_2019": 1.739,
+    "tfp_growth": -0.413,
+    "computer": false
+   },
+   {
+    "code": "5050",
+    "name": "Nonmetallic mineral products",
+    "bls_name": "Nonmetallic mineral products (NAICS 327)",
+    "naics": "327",
+    "payroll_industries": 5,
+    "jobs_2019": 419.0,
+    "exposure": 0.2666,
+    "felten": -1.085,
+    "growth": -2.034,
+    "through": 2025,
+    "pace_2007_2019": -0.358,
+    "tfp_growth": -1.765,
+    "computer": false
+   },
+   {
+    "code": "5400",
+    "name": "Furniture and related products",
+    "bls_name": "Furniture and related products (NAICS 337)",
+    "naics": "337",
+    "payroll_industries": 5,
+    "jobs_2019": 387.5,
+    "exposure": 0.2662,
+    "felten": -0.856,
+    "growth": -1.38,
+    "through": 2025,
+    "pace_2007_2019": -0.075,
+    "tfp_growth": -1.676,
+    "computer": false
+   },
+   {
+    "code": "5550",
+    "name": "Textile mills and textile product mills",
+    "bls_name": "Textile mills and textile product mills (NAICS 313,314)",
+    "naics": "313, 314",
+    "payroll_industries": 3,
+    "jobs_2019": 164.8,
+    "exposure": 0.2533,
+    "felten": -1.0232,
+    "growth": 0.655,
+    "through": 2025,
+    "pace_2007_2019": -0.766,
+    "tfp_growth": 0.137,
+    "computer": false
+   },
+   {
+    "code": "5850",
+    "name": "Plastics and rubber products",
+    "bls_name": "Plastics and rubber products (NAICS 326)",
+    "naics": "326",
+    "payroll_industries": 7,
+    "jobs_2019": 731.6,
+    "exposure": 0.2466,
+    "felten": -0.9504,
+    "growth": -1.636,
+    "through": 2025,
+    "pace_2007_2019": -0.339,
+    "tfp_growth": -1.946,
+    "computer": false
+   },
+   {
+    "code": "0113",
+    "name": "Forestry, fishing, and related activities",
+    "bls_name": "Forestry, fishing, and related activities (NAICS 113-115)",
+    "naics": "113, 114, 115",
+    "payroll_industries": 1,
+    "jobs_2019": 49.0,
+    "exposure": 0.2452,
+    "felten": -1.74,
+    "growth": 2.609,
+    "through": 2025,
+    "pace_2007_2019": -0.893,
+    "tfp_growth": 1.157,
+    "computer": false
+   },
+   {
+    "code": "0023",
+    "name": "Construction",
+    "bls_name": "Construction (NAICS 23)",
+    "naics": "23",
+    "payroll_industries": 31,
+    "jobs_2019": 7493.2,
+    "exposure": 0.2413,
+    "felten": -1.1086,
+    "growth": 0.295,
+    "through": 2025,
+    "pace_2007_2019": 0.022,
+    "tfp_growth": -0.815,
+    "computer": false
+   },
+   {
+    "code": "5100",
+    "name": "Primary metal products",
+    "bls_name": "Primary metal products (NAICS 331)",
+    "naics": "331",
+    "payroll_industries": 5,
+    "jobs_2019": 387.3,
+    "exposure": 0.2342,
+    "felten": -1.1231,
+    "growth": -1.538,
+    "through": 2025,
+    "pace_2007_2019": 0.028,
+    "tfp_growth": -0.879,
+    "computer": false
+   },
+   {
+    "code": "0713",
+    "name": "Amusements, gambling, and recreation industries",
+    "bls_name": "Amusements, gambling, and recreation industries (NAICS 713)",
+    "naics": "713",
+    "payroll_industries": 9,
+    "jobs_2019": 1745.4,
+    "exposure": 0.2335,
+    "felten": -0.4956,
+    "growth": 1.383,
+    "through": 2025,
+    "pace_2007_2019": 0.209,
+    "tfp_growth": -0.643,
+    "computer": false
+   },
+   {
+    "code": "0213",
+    "name": "Support activities for mining",
+    "bls_name": "Support activities for mining (NAICS 213)",
+    "naics": "213",
+    "payroll_industries": 3,
+    "jobs_2019": 344.1,
+    "exposure": 0.2319,
+    "felten": -1.104,
+    "growth": -0.432,
+    "through": 2025,
+    "pace_2007_2019": 1.902,
+    "tfp_growth": 0.537,
+    "computer": false
+   },
+   {
+    "code": "0721",
+    "name": "Accommodation",
+    "bls_name": "Accommodation (NAICS 721)",
+    "naics": "721",
+    "payroll_industries": 5,
+    "jobs_2019": 2082.4,
+    "exposure": 0.2243,
+    "felten": -0.5193,
+    "growth": 0.285,
+    "through": 2025,
+    "pace_2007_2019": 1.835,
+    "tfp_growth": 1.47,
+    "computer": false
+   },
+   {
+    "code": "5000",
+    "name": "Wood products",
+    "bls_name": "Wood products (NAICS 321)",
+    "naics": "321",
+    "payroll_industries": 6,
+    "jobs_2019": 408.7,
+    "exposure": 0.2178,
+    "felten": -1.2592,
+    "growth": 0.49,
+    "through": 2025,
+    "pace_2007_2019": 0.075,
+    "tfp_growth": -1.562,
+    "computer": false
+   },
+   {
+    "code": "5650",
+    "name": "Paper products",
+    "bls_name": "Paper products (NAICS 322)",
+    "naics": "322",
+    "payroll_industries": 4,
+    "jobs_2019": 365.3,
+    "exposure": 0.2086,
+    "felten": -0.9299,
+    "growth": -2.369,
+    "through": 2025,
+    "pace_2007_2019": 0.208,
+    "tfp_growth": -1.794,
+    "computer": false
+   },
+   {
+    "code": "5500",
+    "name": "Food and beverage and tobacco products",
+    "bls_name": "Food and beverage and tobacco products (NAICS 311,312)",
+    "naics": "311, 312",
+    "payroll_industries": 19,
+    "jobs_2019": 1799.5,
+    "exposure": 0.1993,
+    "felten": -1.0135,
+    "growth": -2.158,
+    "through": 2025,
+    "pace_2007_2019": -0.724,
+    "tfp_growth": 0.345,
+    "computer": false
+   },
+   {
+    "code": "0212",
+    "name": "Mining, except oil and gas",
+    "bls_name": "Mining, except oil and gas (NAICS 212)",
+    "naics": "212",
+    "payroll_industries": 8,
+    "jobs_2019": 177.0,
+    "exposure": 0.1985,
+    "felten": -1.2408,
+    "growth": -1.442,
+    "through": 2025,
+    "pace_2007_2019": -0.352,
+    "tfp_growth": -1.087,
+    "computer": false
+   },
+   {
+    "code": "0493",
+    "name": "Warehousing and storage",
+    "bls_name": "Warehousing and storage (NAICS 493)",
+    "naics": "493",
+    "payroll_industries": 3,
+    "jobs_2019": 1228.7,
+    "exposure": 0.1962,
+    "felten": -1.526,
+    "growth": -5.344,
+    "through": 2025,
+    "pace_2007_2019": 0.504,
+    "tfp_growth": -2.686,
+    "computer": false
+   },
+   {
+    "code": "0722",
+    "name": "Food services and drinking places",
+    "bls_name": "Food services and drinking places (NAICS 722)",
+    "naics": "722",
+    "payroll_industries": 7,
+    "jobs_2019": 12066.4,
+    "exposure": 0.1707,
+    "felten": -0.7663,
+    "growth": 0.739,
+    "through": 2025,
+    "pace_2007_2019": 0.099,
+    "tfp_growth": -0.914,
+    "computer": false
    }
   ]
  },
  "meta": {
-  "built": "2026-12-10T10:23:28Z",
+  "built": "2026-12-10T11:27:24Z",
   "warnings": [],
   "asof": {
-   "btos": "2026-11-29",
-   "ramp": "2026-11-01",
-   "anthropic": "2026-05-01",
-   "openai": "2026-09-01",
-   "dated": "2026-12-08",
-   "atlas": "2026-04-01"
-  },
-  "stamps": {
-   "anthropic": "release_2026_06_26"
+   "productivity": "2026-07-01",
+   "tfp_quarterly": "2026-07-01",
+   "tfp_annual": 2025,
+   "industry": 2025
   }
  }
 }
