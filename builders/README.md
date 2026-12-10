@@ -16,7 +16,7 @@ housing-monitor describe how it worked.
 | central-bank-stance | tools/central-bank-stance/data.json | every 3 hours (:10) | FRED_API_KEY (fallback only: the Fed's target range is read off the Board's own page) |
 | fed-dot-plot | tools/fed-dot-plot/data.json | Wed/Thu/Sun 20:30 UTC | FRED_API_KEY (fallback only: the realized rate is read from the Board's own pages) |
 | trend-gaps-industries | tools/trend-gaps/industries.json | twice a day (13:50, 18:50 UTC); rebuilds only when BLS's files are new | none (BLS's flat files are public) |
-| ai-monitor | lab/ai-monitor/markets.json, jobs.json, invest.json, prod.json, booms.json, overview.json | daily 23:00 UTC | BEA_API_KEY, EIA_API_KEY |
+| ai-monitor | lab/ai-monitor/markets.json, jobs.json, invest.json, prod.json, booms.json | daily 23:00 UTC | BEA_API_KEY, EIA_API_KEY |
 | how-americans-are-doing | lab/how-americans-are-doing/data.json | monthly, 1st 12:00 UTC | FRED_API_KEY |
 | poverty-safety-net | lab/poverty-safety-net/data.json | monthly, 3rd 08:30 UTC | CENSUS_API_KEY |
 
@@ -31,15 +31,16 @@ is what the Action runs:
 
 | Part | Writes | Reads | Needs |
 |:---:|:---:|:---:|:---:|
-| `markets` | `markets.json` | SEC EDGAR company facts, Nasdaq’s historical quotes (Yahoo’s chart file only if Nasdaq fails), the Federal Reserve’s Z.1 files, Epoch AI, this repo’s `data/predictions-spotlight.json` | `requests` |
+| `markets` | `markets.json` | SEC EDGAR company facts, Nasdaq’s historical quotes (Yahoo’s chart file only if Nasdaq fails), the Federal Reserve’s Z.1 files, BEA (API: GDP, for the stock-market-value series), Epoch AI, this repo’s `data/predictions-spotlight.json` | `requests`, `BEA_API_KEY` |
 | `workers` | `jobs.json` (only its `postings` block) | Indeed Hiring Lab’s AI tracker | nothing |
 | `invest` | `invest.json` | BLS CPI flat files, EIA retail electricity sales | `EIA_API_KEY` |
 | `prod` | `prod.json` | Census BTOS, Ramp AI Index, Anthropic Economic Index, OpenAI Signals | `requests` |
 | `booms` | `booms.json` | BEA’s NIPA flat file, BLS flat files, Robert Shiller’s workbook | `xlrd` |
-| `overview` | `overview.json` | Census BTOS, BEA (API), BLS flat files, this repo’s chart files and `tools/trend-gaps/industries.json`, and the `markets.json` and `jobs.json` the parts above just wrote | `BEA_API_KEY` |
 
-- **Order is fixed and `overview` is last**, because three of its rows are read from `markets.json`
-  and `jobs.json` (without them those rows are left out of the board).
+- **Five parts, and the Overview tab has none.** Since 2026-12-10 the Overview draws the other tabs’
+  own charts, so `overview.json` and `parts/overview.py` were retired (both are in git history); the
+  stock-market-value series it used to build is `markets.json` → `stock_value`. No part reads another
+  part’s file, so the fixed order is only for a steady log.
 - **One part failing never stops the others.** `build_all.py` prints one line per part: `built`
   (file rewritten), `unchanged` (ran, nothing moved, file not touched), `carried forward` (ran, but
   a source failed and its last published figures stand in; the reason is written to the file’s
@@ -50,11 +51,11 @@ is what the Action runs:
   failed fetch is a failed run” rule below**: with twenty-odd sources one of them is down often
   enough that a red run would be noise, so the dated last-good store is the published file itself,
   the per-section flag is `meta.warnings`, and the alarm is the fleet host’s watch on
-  `overview.json` going quiet.
+  `markets.json` going quiet (it moves every trading day).
 - **A file is rewritten only when its content changed apart from `meta.built`**, so a weekend
-  makes no commit. `markets.json` and `overview.json` move every trading day; the others move when
+  makes no commit. `markets.json` moves every trading day; the others move when
   their publisher does.
-- **The Action stages only those six files.** `evidence.json`, `forecasts.json`, `voices.json` and
+- **The Action stages only those five files.** `evidence.json`, `forecasts.json`, `voices.json` and
   `trackers.json` are hand-checked content with no part, and `roundup.json` / `roundup/` belong to
   a separate weekly job; nothing here may write them.
 - **`jobs.json` has two writers.** Its survey measures are built monthly on a Mac from Current
@@ -62,7 +63,7 @@ is what the Action runs:
   from there; the `workers` part only replaces the `postings` block and carries the rest through
   unchanged. It warns in the file when the survey part is more than about 75 days behind.
 - **By hand:** `python builders/ai-monitor/build_all.py --only markets` (one part; repeatable),
-  `--check` (build everything, write nothing), `--site ../site` (also copy the six files into a
+  `--check` (build everything, write nothing), `--site ../site` (also copy the five files into a
   site checkout’s `lab/ai-monitor/`, the copies the page falls back to). A part can also be run on
   its own (`python builders/ai-monitor/parts/markets.py`; each docstring lists its flags). Keys
   come from the environment, or on a Mac from `~/.config/macro-dashboard/.env`.

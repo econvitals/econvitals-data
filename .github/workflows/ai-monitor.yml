@@ -1,9 +1,10 @@
 name: AI Monitor refresh
 
 # Daily refresh of the AI Monitor's fetched data files (the page rebuilt on 2026-12-08):
-#   lab/ai-monitor/markets.json, jobs.json, invest.json, prod.json, booms.json, overview.json
+#   lab/ai-monitor/markets.json, jobs.json, invest.json, prod.json, booms.json
 # builders/ai-monitor/build_all.py runs one module per file (builders/ai-monitor/parts/) in a fixed
-# order with `overview` last, because it reads markets.json and jobs.json. One part failing never
+# order. (The Overview tab has had no file of its own since 2026-12-10: it draws the other tabs'
+# charts, and overview.json and its part were retired.) One part failing never
 # stops the others: its published file stays as it was and the run's summary says FAILED with the
 # reason. A part whose source fails carries its last published figures forward and writes the reason
 # into the file's meta.warnings. A file is rewritten only when its content changed apart from the
@@ -17,10 +18,10 @@ name: AI Monitor refresh
 #
 # Sources are the publishers' own files (BLS flat files, BEA, EIA, Census, SEC EDGAR, the Federal
 # Reserve, Nasdaq, Indeed, Ramp, Anthropic, OpenAI, Epoch, Shiller). Nothing reads FRED.
-# Secrets required: BEA_API_KEY (overview), EIA_API_KEY (invest). Without one, the rows that need it
+# Secrets required: BEA_API_KEY (markets: GDP under the stock-market-value series), EIA_API_KEY (invest). Without one, the rows that need it
 # are carried forward and the warning is published in the file — set both before this runs on main.
 # Packages: requests (markets, prod), xlrd (booms: Shiller's .xls).
-# Watched from the fleet host: jobhost-ops/ops_health.py, the lab/ai-monitor/overview.json row.
+# Watched from the fleet host: jobhost-ops/ops_health.py, the lab/ai-monitor/markets.json row.
 
 on:
   schedule:
@@ -45,7 +46,7 @@ jobs:
           python-version: "3.12"
       - name: Install the two packages the parts need
         run: pip install requests xlrd
-      - name: Build the six data files (overview last)
+      - name: Build the five data files
         env:
           BEA_API_KEY: ${{ secrets.BEA_API_KEY }}
           EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
@@ -54,9 +55,9 @@ jobs:
         run: |
           git config user.name "ai-monitor-bot"
           git config user.email "actions@users.noreply.github.com"
-          # ONLY the six files the parts write — never the hand-checked content or the roundup
+          # ONLY the five files the parts write — never the hand-checked content or the roundup
           git add lab/ai-monitor/markets.json lab/ai-monitor/jobs.json lab/ai-monitor/invest.json \
-                  lab/ai-monitor/prod.json lab/ai-monitor/booms.json lab/ai-monitor/overview.json
+                  lab/ai-monitor/prod.json lab/ai-monitor/booms.json
           git diff --cached --quiet && { echo "no changes"; exit 0; }
           git commit -m "ai-monitor: refresh data"
           # push can race with the other refresh jobs / fleet-host auto-pushes;
