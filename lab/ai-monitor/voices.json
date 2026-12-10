@@ -1,6 +1,6 @@
 {
- "as_of": "2026-12-08",
- "checked": "Every quotation was read against its original, opened at its own address, by a separate checker on December 8, 2026; the Acemoglu quotation was read in Joshua Gans’ repost of Acemoglu’s posts on X, not in the posts themselves.",
+ "as_of": "2026-12-10",
+ "checked": "Every quotation was read against its original, opened at its own address, by a separate checker on December 8, 2026; the Acemoglu quotation was read in Joshua Gans’ repost of Acemoglu’s posts on X, not in the posts themselves. The six quotations on how fast AI is improving and how safe it is were added December 10, 2026; independent check pending.",
  "questions": [
   {
    "id": "jobs",
@@ -21,6 +21,10 @@
   {
    "id": "who",
    "q": "Who gains and who loses?"
+  },
+  {
+   "id": "capabilities",
+   "q": "How fast is AI improving, and how safe is it?"
   }
  ],
  "voices": [
@@ -347,6 +351,84 @@
    "url": "https://www.anthropic.com/institute/econ-scenarios",
    "quote": "But in scenarios where growth is faster than anything in economic history, there are adverse impacts on wages and job prospects for knowledge workers. In those scenarios, society is far wealthier, so the challenge is making sure that the gains are broadly shared.",
    "where": "third paragraph of the introduction",
+   "furman": false
+  },
+  {
+   "id": "amodei-pace",
+   "question": "capabilities",
+   "person": "Dario Amodei",
+   "role": "Chief executive and co-founder of Anthropic",
+   "title": "We Must Pace the Frontier",
+   "outlet": "Dario Amodei’s own website (essay)",
+   "date": "2026-09-12",
+   "url": "https://darioamodei.com/post/we-must-pace-the-frontier",
+   "quote": "My first concern is that, since roughly this summer, AI has been advancing drastically faster, driven primarily by AI’s growing ability to build the next generation of AI. This dynamic is called recursive self-improvement, and it is starting to happen across the industry, including at Anthropic, as we and others have described.",
+   "where": "introduction, fifth paragraph",
+   "furman": false
+  },
+  {
+   "id": "bengio-security-council",
+   "question": "capabilities",
+   "person": "Yoshua Bengio",
+   "role": "Professor of computer science, Université de Montréal; founder of Mila; chair of the International AI Safety Report",
+   "title": "Professor Yoshua Bengio’s speech at the UN Security Council",
+   "outlet": "Yoshua Bengio’s own website (the text of his speech to the United Nations Security Council)",
+   "date": "2026-09-23",
+   "url": "https://yoshuabengio.org/en/blog/professor-yoshua-bengios-speech-un-security-council",
+   "quote": "The companies building the most powerful AI systems admit their products pose catastrophic risks, yet offer no convincing technical solutions. Instead, they say they are locked in a race to make those AIs even more powerful, further amplifying these risks.",
+   "where": "third paragraph",
+   "furman": false
+  },
+  {
+   "id": "metr-capability-update",
+   "question": "capabilities",
+   "person": "Megan Kinniment and ten co-authors",
+   "role": "Researchers at METR, a nonprofit that studies the most advanced AI agents",
+   "title": "AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure",
+   "outlet": "METR (research post)",
+   "date": "2026-11-20",
+   "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+   "quote": "We think that current public evidence is insufficient to rule out drastic AI R&D acceleration in the next couple of years. By drastic AI R&D acceleration we mean a situation where capabilities improve so quickly that humans are no longer able to meaningfully understand, assess, and react to catastrophic risks posed by new AI systems.",
+   "where": "“Overview”, second paragraph; “AI R&D” is the research and development of AI itself",
+   "furman": false
+  },
+  {
+   "id": "aisi-monitoring",
+   "question": "capabilities",
+   "person": "AI Security Institute",
+   "role": "A research organization within the United Kingdom’s Department for Science, Innovation and Technology",
+   "title": "How AI systems are becoming harder to monitor",
+   "outlet": "AI Security Institute (blog post)",
+   "date": "2026-12-02",
+   "url": "https://www.aisi.gov.uk/blog/how-ai-systems-are-becoming-harder-to-monitor",
+   "quote": "AI systems are increasingly deployed as agents, working through long, multi-step tasks with growing autonomy. Developers cannot yet guarantee that these systems will always behave as intended, and recent incidents, including one during AISI’s own testing, show that they sometimes do not.",
+   "where": "first paragraph",
+   "furman": false
+  },
+  {
+   "id": "kapoor-narayanan-research",
+   "question": "capabilities",
+   "person": "Sayash Kapoor and Arvind Narayanan",
+   "role": "Computer scientists; Narayanan is a professor at Princeton University and director of its Center for Information Technology Policy, and Kapoor completed his Ph.D. at Princeton in 2026",
+   "title": "AI agents can’t yet do open-ended AI research",
+   "outlet": "AI as Normal Technology (Kapoor and Narayanan’s free newsletter)",
+   "date": "2026-08-05",
+   "url": "https://www.normaltech.ai/p/ai-agents-cant-yet-do-open-ended",
+   "quote": "Our results suggest that conducting open-ended research remains challenging for frontier AI agents. Still, these findings are tentative, and we are working to address the limitations, such as by increasing the sample size, testing with new models, and through potential scaffold improvements.",
+   "where": "section “Implications for explosive AI progress”, first paragraph",
+   "furman": false
+  },
+  {
+   "id": "mitchell-metaphors",
+   "question": "capabilities",
+   "person": "Melanie Mitchell",
+   "role": "Professor, Santa Fe Institute",
+   "title": "Misleading Metaphors and Real Risks",
+   "outlet": "AI: A Guide for Thinking Humans (Mitchell’s free newsletter)",
+   "date": "2026-09-10",
+   "url": "https://aiguide.substack.com/p/misleading-metaphors-and-real-risks",
+   "quote": "While I agree with the general sentiments behind these lawmakers’ reactions—that humans should always remain in control of AI systems—it is essential for lawmakers, and the public, to understand that none of the reported incidents actually involved loss of control at any time, or arguably even “rogue agents,” or any kind of humanlike agency on the part of AI models. Instead, the blame lies with the humans who failed at engineering safe testing conditions, and who train AI models using RL methods that incentivize high persistence, autonomous decision-making, and reward hacking.",
+   "where": "section “How Metaphors Influence Policy Thinking”, fourth paragraph; the incidents are those of 2026 in which AI agents under test broke out of their test environments, and “RL” is reinforcement learning",
    "furman": false
   }
  ]
