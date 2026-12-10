@@ -1,11 +1,11 @@
 {
  "meta": {
-  "generated_at": "2026-12-09T23:30:17+00:00",
+  "generated_at": "2026-12-10T11:40:17+00:00",
   "source": "Desk research received by the macro@ mailbox (named houses), read daily by macro-briefing reader.py; statements summarized from each bank's own release",
   "call_window_days": 45,
   "quote_window_days": 21,
-  "reader_updated": "2026-12-09",
-  "banks_with_calls": 11,
+  "reader_updated": "2026-12-10",
+  "banks_with_calls": 10,
   "banks_with_statement": 12,
   "banks_with_core": 12,
   "core_note": "Real policy rate = (1 + nominal policy rate) / (1 + core inflation over the last 12 months) - 1, each country’s core CPI measure from its statistics office, read agency-direct (the U.S.: BLS’s CPI ex food and energy, not PCE); India uses headline CPI, which has no official core.",
@@ -19,12 +19,32 @@
    "latest_decision": "2026-12-09",
    "lean": {
     "hold": 1,
-    "hike": 4,
+    "hike": 6,
     "cut": 0
    },
-   "n_desks": 5,
+   "n_desks": 7,
    "consensus": "Hike",
    "calls": [
+    {
+     "institution": "Evercore ISI",
+     "person": null,
+     "call": "hike",
+     "size_bp": null,
+     "meeting": null,
+     "path": "Hikes in Jan and Mar 2027, then pause; cuts by end-2027 possible",
+     "note": null,
+     "as_of": "2026-12-10"
+    },
+    {
+     "institution": "Bank of America",
+     "person": null,
+     "call": "hike",
+     "size_bp": null,
+     "meeting": null,
+     "path": "Two more hikes in 2027, Jan and Mar",
+     "note": null,
+     "as_of": "2026-12-10"
+    },
     {
      "institution": "PNC Economics",
      "person": "Faucher",
@@ -46,6 +66,16 @@
      "as_of": "2026-12-09"
     },
     {
+     "institution": "J.P. Morgan",
+     "person": null,
+     "call": "hike",
+     "size_bp": 25,
+     "meeting": "2027-01",
+     "path": "most of the 2027 hikes expected front-half of year",
+     "note": null,
+     "as_of": "2026-12-09"
+    },
+    {
      "institution": "Citi Research",
      "person": null,
      "call": "hike",
@@ -62,16 +92,6 @@
      "size_bp": 25,
      "meeting": "2026-12-09",
      "path": null,
-     "note": null,
-     "as_of": "2026-12-09"
-    },
-    {
-     "institution": "Bank of America",
-     "person": null,
-     "call": "hike",
-     "size_bp": 25,
-     "meeting": "2026-12-09",
-     "path": "two more hikes (50bp) in 2027",
      "note": null,
      "as_of": "2026-12-09"
     }
@@ -103,7 +123,7 @@
     "measure": "CPI excluding food and energy (BLS); October 2025 base (never collected: the shutdown) = the Sep/Nov 2025 geometric average",
     "source": "bls:CUSR0000SA0L1E|yoy",
     "is_core": true,
-    "fetched_at": "2026-12-09T23:30:05+00:00",
+    "fetched_at": "2026-12-10T11:40:04+00:00",
     "stale": false,
     "error": null
    }
@@ -260,7 +280,7 @@
     "measure": "HICP excluding energy, food, alcohol and tobacco (Eurostat)",
     "source": "CORE_CPI/EA",
     "is_core": true,
-    "fetched_at": "2026-12-09T23:30:05+00:00",
+    "fetched_at": "2026-12-10T11:40:04+00:00",
     "stale": false,
     "error": null
    }
@@ -387,7 +407,7 @@
     "measure": "CPI excluding energy, food, alcohol and tobacco (ONS)",
     "source": "CORE_CPI/GBR",
     "is_core": true,
-    "fetched_at": "2026-12-09T23:30:05+00:00",
+    "fetched_at": "2026-12-10T11:40:04+00:00",
     "stale": false,
     "error": null
    }
@@ -423,7 +443,7 @@
     "measure": "CPI excluding food and energy (Statistics Canada)",
     "source": "CORE_CPI/CAN",
     "is_core": true,
-    "fetched_at": "2026-12-09T23:30:05+00:00",
+    "fetched_at": "2026-12-10T11:40:04+00:00",
     "stale": false,
     "error": null
    }
@@ -490,7 +510,7 @@
     "measure": "Trimmed mean CPI, monthly (ABS; the RBA's measure)",
     "source": "CORE_CPI/AUS",
     "is_core": true,
-    "fetched_at": "2026-12-09T23:30:05+00:00",
+    "fetched_at": "2026-12-10T11:40:04+00:00",
     "stale": false,
     "error": null
    }
@@ -498,38 +518,27 @@
   "CH": {
    "code": "CH",
    "name": "Swiss National Bank",
-   "window_from": "2026-10-25",
-   "latest_decision": "2026-09-24",
+   "window_from": "2026-12-10",
+   "latest_decision": "2026-12-10",
    "lean": {
-    "hold": 1,
+    "hold": 0,
     "hike": 0,
     "cut": 0
    },
-   "n_desks": 1,
-   "consensus": "Hold",
-   "calls": [
-    {
-     "institution": "Goldman Sachs",
-     "person": null,
-     "call": "hold",
-     "size_bp": 0,
-     "meeting": null,
-     "path": null,
-     "note": null,
-     "as_of": "2026-12-06"
-    }
-   ],
+   "n_desks": 0,
+   "consensus": null,
+   "calls": [],
    "market_quotes": [],
    "statement": {
-    "announced": "2026-09-24",
-    "title": "2026-09-24 - Monetary policy assessment of 24 September 2026",
-    "url": "https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20260924",
-    "summary": "SNB kept its policy rate unchanged at 0%, citing rising inflation from energy prices but only slightly higher medium-term pressure; it remains ready to intervene in forex markets as needed.",
-    "quote": "The forecast is based on the assumption that the SNB policy rate is 0% over the entire forecast horizon.",
+    "announced": "2026-12-10",
+    "title": "2026-12-10 - Monetary policy assessment of 10 December 2026",
+    "url": "https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20261210",
+    "summary": "The SNB held its policy rate at 0% and stays willing to intervene in foreign exchange markets. Inflation has risen on energy prices and early broader pressures; the SNB is monitoring second-round effects and will adjust policy if necessary.",
+    "quote": "The SNB is closely monitoring the ongoing development of inflationary pressure, including potential second-round effects, and will not hesitate to adjust its monetary policy if necessary, in order to ensure price stability over the medium term.",
     "vote": null,
-    "tilt": "neutral",
-    "summarized_at": "2026-10-25T08:23:10+00:00",
-    "model": "claude-sonnet-5"
+    "tilt": "hawkish",
+    "summarized_at": "2026-12-10T11:40:17+00:00",
+    "model": "claude-sonnet-5-5"
    },
    "core_inflation": {
     "value": 0.6,
@@ -537,7 +546,7 @@
     "measure": "Core inflation 1: CPI ex fresh and seasonal products, energy and fuel (FSO)",
     "source": "CORE_CPI/CHE",
     "is_core": true,
-    "fetched_at": "2026-12-09T23:30:05+00:00",
+    "fetched_at": "2026-12-10T11:40:04+00:00",
     "stale": false,
     "error": null
    }
@@ -614,7 +623,7 @@
     "measure": "CPIF excluding energy (Statistics Sweden; the Riksbank's measure)",
     "source": "CORE_CPI/SWE",
     "is_core": true,
-    "fetched_at": "2026-12-09T23:30:05+00:00",
+    "fetched_at": "2026-12-10T11:40:04+00:00",
     "stale": false,
     "error": null
    }
@@ -686,12 +695,12 @@
     "model": "claude-sonnet-5-5"
    },
    "core_inflation": {
-    "value": 2.7,
-    "period": "2026-10",
+    "value": 3.0,
+    "period": "2026-11",
     "measure": "CPI-ATE: ex energy, adjusted for taxes (Statistics Norway; Norges Bank's measure)",
     "source": "CORE_CPI/NOR",
     "is_core": true,
-    "fetched_at": "2026-12-09T23:30:05+00:00",
+    "fetched_at": "2026-12-10T11:40:04+00:00",
     "stale": false,
     "error": null
    }
@@ -739,7 +748,7 @@
     "measure": "CPI ex food, household energy and vehicle fuels, quarterly (Stats NZ)",
     "source": "CORE_CPI/NZL",
     "is_core": true,
-    "fetched_at": "2026-12-09T23:30:05+00:00",
+    "fetched_at": "2026-12-10T11:40:04+00:00",
     "stale": false,
     "error": null
    }
@@ -836,7 +845,7 @@
     "measure": "CPI excluding fresh food (Statistics Bureau; the BoJ's 'core')",
     "source": "CORE_CPI/JPN",
     "is_core": true,
-    "fetched_at": "2026-12-09T23:30:05+00:00",
+    "fetched_at": "2026-12-10T11:40:04+00:00",
     "stale": false,
     "error": null
    }
@@ -903,7 +912,7 @@
     "measure": "CPI excluding food and energy (National Bureau of Statistics)",
     "source": "CORE_CPI/CHN",
     "is_core": true,
-    "fetched_at": "2026-12-09T23:30:05+00:00",
+    "fetched_at": "2026-12-10T11:40:04+00:00",
     "stale": false,
     "error": null
    }
@@ -960,7 +969,7 @@
     "measure": "HEADLINE CPI — India publishes no official core measure (MoSPI)",
     "source": "CPI/IND",
     "is_core": false,
-    "fetched_at": "2026-12-09T23:30:05+00:00",
+    "fetched_at": "2026-12-10T11:40:04+00:00",
     "stale": false,
     "error": null
    }
