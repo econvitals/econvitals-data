@@ -16,31 +16,43 @@ housing-monitor describe how it worked.
 | central-bank-stance | tools/central-bank-stance/data.json | every 3 hours (:10) | FRED_API_KEY (fallback only: the Fed's target range is read off the Board's own page) |
 | fed-dot-plot | tools/fed-dot-plot/data.json | Wed/Thu/Sun 20:30 UTC | FRED_API_KEY (fallback only: the realized rate is read from the Board's own pages) |
 | trend-gaps-industries | tools/trend-gaps/industries.json | twice a day (13:50, 18:50 UTC); rebuilds only when BLS's files are new | none (BLS's flat files are public) |
-| ai-monitor | lab/ai-monitor/markets.json, jobs.json, invest.json, prod.json, booms.json | daily 23:00 UTC | BEA_API_KEY, EIA_API_KEY |
+| ai-monitor | lab/ai-monitor/markets.json, jobs.json, invest.json, prod.json, use.json, booms.json; lab/ai-revenue-calculator/data.json | daily 23:00 UTC | BEA_API_KEY |
 | how-americans-are-doing | lab/how-americans-are-doing/data.json | monthly, 1st 12:00 UTC | FRED_API_KEY |
 | poverty-safety-net | lab/poverty-safety-net/data.json | monthly, 3rd 08:30 UTC | CENSUS_API_KEY |
 
-Repo secrets needed (Settings → Secrets → Actions): **FRED_API_KEY**, **CENSUS_API_KEY**, **BEA_API_KEY**, **EIA_API_KEY**.
+Repo secrets needed (Settings → Secrets → Actions): **FRED_API_KEY**, **CENSUS_API_KEY**, **BEA_API_KEY**.
+(**EIA_API_KEY** is no longer read by anything here since 2026-12-10, when electricity left the AI Monitor; the secret can be deleted.)
 This is a PUBLIC repo — keys come only from those secrets (each script also falls back to
 `~/.config/macro-dashboard/.env` for local runs); never commit a key.
 
-**ai-monitor (rebuilt 2026-12-08)** is the data behind the AI Monitor’s tabs: one file per tab, one
+**ai-monitor (rebuilt 2026-12-08)** is the data behind the AI Monitor’s tabs: one file per tab or section, one
 module per file in `builders/ai-monitor/parts/`, each exposing `OUT` (the file it writes) and
 `build()` (returns the object; raises when it has nothing to give). `builders/ai-monitor/build_all.py`
 is what the Action runs:
 
 | Part | Writes | Reads | Needs |
 |:---:|:---:|:---:|:---:|
-| `markets` | `markets.json` | SEC EDGAR company facts, Nasdaq’s historical quotes (Yahoo’s chart file only if Nasdaq fails), the Federal Reserve’s Z.1 files, BEA (API: GDP, for the stock-market-value series), Epoch AI, this repo’s `data/predictions-spotlight.json` | `requests`, `BEA_API_KEY` |
+| `markets` | `markets.json`, and `lab/ai-revenue-calculator/data.json` for the standalone required-revenue calculator | SEC EDGAR company facts, Nasdaq’s historical quotes (Yahoo’s chart file only if Nasdaq fails), the Federal Reserve’s Z.1 files, BEA (API: GDP, for the stock-market-value series), Epoch AI, this repo’s `data/predictions-spotlight.json` | `requests`, `BEA_API_KEY` |
 | `workers` | `jobs.json` (only its `postings` block) | Indeed Hiring Lab’s AI tracker | nothing |
-| `invest` | `invest.json` | BLS CPI flat files, EIA retail electricity sales | `EIA_API_KEY` |
-| `prod` | `prod.json` | Census BTOS, Ramp AI Index, Anthropic Economic Index, OpenAI Signals | `requests` |
+| `invest` | `invest.json` | BEA’s NIPA flat file (technology investment and GDP in current dollars) | nothing |
+| `prod` | `prod.json` | see the part’s docstring (productivity; “who is using AI” moved to `use` on 2026-12-10) | `requests` |
+| `use` | `use.json` | Census BTOS, Ramp AI Index, Anthropic Economic Index, OpenAI Signals, Google’s ATLAS | `requests` |
 | `booms` | `booms.json` | BEA’s NIPA flat file, BLS flat files, Robert Shiller’s workbook | `xlrd` |
 
-- **Five parts, and the Overview tab has none.** Since 2026-12-10 the Overview draws the other tabs’
+- **Six parts, and the Overview tab has none of its own.** Since 2026-12-10 the Overview draws the other tabs’
   own charts, so `overview.json` and `parts/overview.py` were retired (both are in git history); the
-  stock-market-value series it used to build is `markets.json` → `stock_value`. No part reads another
-  part’s file, so the fixed order is only for a steady log.
+  stock-market-value series it used to build is `markets.json` → `stock_value`, and its “Who is using
+  AI” section reads `use.json`. No part reads another part’s file, so the fixed order is only for a steady log.
+- **A part that writes a second file names it in `EXTRA`** (`EXTRA = {"lab/…/data.json": fn}`, where
+  `fn` takes the object `build()` returned and returns the second file’s object). `build_all.py` checks
+  and writes it by the same rules as the main file; if it fails, the main file is still written and the
+  summary says which file failed. The markets part uses this for the required-revenue calculator, a
+  standalone Lab page since 2026-12-10 that reads its own file and never the Monitor’s.
+- **Electricity left the page on 2026-12-10 (Jason’s ruling)**, and with it the two series the
+  `invest` part used to build (the consumer price of electricity from BLS; commercial electricity
+  sales from the Energy Information Administration) and the `EIA_API_KEY` secret. The part now reads
+  BEA’s quarterly flat file only: investment in information processing equipment and software, its
+  pieces, data-center structures and GDP, all in current dollars.
 - **One part failing never stops the others.** `build_all.py` prints one line per part: `built`
   (file rewritten), `unchanged` (ran, nothing moved, file not touched), `carried forward` (ran, but
   a source failed and its last published figures stand in; the reason is written to the file’s
@@ -55,15 +67,16 @@ is what the Action runs:
 - **A file is rewritten only when its content changed apart from `meta.built`**, so a weekend
   makes no commit. `markets.json` moves every trading day; the others move when
   their publisher does.
-- **The Action stages only those five files.** `evidence.json`, `forecasts.json`, `voices.json` and
-  `trackers.json` are hand-checked content with no part, and `roundup.json` / `roundup/` belong to
+- **The Action stages only the files the parts write** (the list in the workflow’s commit step: add a
+  new part’s file there as well as in `build_all.py`). `evidence.json`, `forecasts.json`, `studies.json`,
+  `voices.json` and `trackers.json` are hand-checked content with no part, and `roundup.json` / `roundup/` belong to
   a separate weekly job; nothing here may write them.
 - **`jobs.json` has two writers.** Its survey measures are built monthly on a Mac from Current
   Population Survey microdata (site repo, `lab/ai-monitor/pipeline/build_jobs.py`) and committed
   from there; the `workers` part only replaces the `postings` block and carries the rest through
   unchanged. It warns in the file when the survey part is more than about 75 days behind.
 - **By hand:** `python builders/ai-monitor/build_all.py --only markets` (one part; repeatable),
-  `--check` (build everything, write nothing), `--site ../site` (also copy the five files into a
+  `--check` (build everything, write nothing), `--site ../site` (also copy the files into a
   site checkout’s `lab/ai-monitor/`, the copies the page falls back to). A part can also be run on
   its own (`python builders/ai-monitor/parts/markets.py`; each docstring lists its flags). Keys
   come from the environment, or on a Mac from `~/.config/macro-dashboard/.env`.

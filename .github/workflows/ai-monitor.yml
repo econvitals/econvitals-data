@@ -1,7 +1,9 @@
 name: AI Monitor refresh
 
 # Daily refresh of the AI Monitor's fetched data files (the page rebuilt on 2026-12-08):
-#   lab/ai-monitor/markets.json, jobs.json, invest.json, prod.json, booms.json
+#   lab/ai-monitor/markets.json, jobs.json, invest.json, prod.json, use.json, booms.json
+#   lab/ai-revenue-calculator/data.json (the standalone required-revenue calculator; written by the
+#   markets part beside markets.json)
 # builders/ai-monitor/build_all.py runs one module per file (builders/ai-monitor/parts/) in a fixed
 # order. (The Overview tab has had no file of its own since 2026-12-10: it draws the other tabs'
 # charts, and overview.json and its part were retired.) One part failing never
@@ -11,16 +13,18 @@ name: AI Monitor refresh
 # build stamp, so a day on which nothing moved (a weekend) makes no commit. The step fails only when
 # every part failed or a file is not valid JSON — and then nothing is committed.
 #
-# NOT touched by this job, ever: evidence.json, forecasts.json, voices.json, trackers.json
-# (hand-checked content) and roundup.json / roundup/ (written by a separate weekly job). The survey
+# NOT touched by this job, ever: evidence.json, forecasts.json, studies.json, voices.json,
+# trackers.json (hand-checked content) and roundup.json / roundup/ (written by a separate weekly job). The survey
 # part of jobs.json is built monthly on a Mac and committed from there; this job only adds Indeed's
 # tracker to it.
 #
-# Sources are the publishers' own files (BLS flat files, BEA, EIA, Census, SEC EDGAR, the Federal
-# Reserve, Nasdaq, Indeed, Ramp, Anthropic, OpenAI, Epoch, Shiller). Nothing reads FRED.
-# Secrets required: BEA_API_KEY (markets: GDP under the stock-market-value series), EIA_API_KEY (invest). Without one, the rows that need it
-# are carried forward and the warning is published in the file — set both before this runs on main.
-# Packages: requests (markets, prod), xlrd (booms: Shiller's .xls).
+# Sources are the publishers' own files (BLS flat files, BEA, Census, SEC EDGAR, the Federal
+# Reserve, Nasdaq, Indeed, Ramp, Anthropic, OpenAI, Google, Epoch, Shiller). Nothing reads FRED.
+# Secret required: BEA_API_KEY (markets: GDP under the stock-market-value series). Without it the
+# rows that need it are carried forward and the warning is published in the file. (EIA_API_KEY is
+# no longer read: electricity left the page on 2026-12-10, and the invest part now reads only BEA's
+# quarterly flat file, which needs no key.)
+# Packages: requests (markets, prod, use), xlrd (booms: Shiller's .xls).
 # Watched from the fleet host: jobhost-ops/ops_health.py, the lab/ai-monitor/markets.json row.
 
 on:
@@ -46,18 +50,21 @@ jobs:
           python-version: "3.12"
       - name: Install the two packages the parts need
         run: pip install requests xlrd
-      - name: Build the five data files
+      - name: Build the data files
         env:
           BEA_API_KEY: ${{ secrets.BEA_API_KEY }}
-          EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
         run: python builders/ai-monitor/build_all.py
       - name: Commit refreshed data
         run: |
           git config user.name "ai-monitor-bot"
           git config user.email "actions@users.noreply.github.com"
-          # ONLY the five files the parts write — never the hand-checked content or the roundup
-          git add lab/ai-monitor/markets.json lab/ai-monitor/jobs.json lab/ai-monitor/invest.json \
-                  lab/ai-monitor/prod.json lab/ai-monitor/booms.json
+          # ONLY the files the parts write — never the hand-checked content or the roundup.
+          # (A file that does not exist yet is skipped rather than failing the step.)
+          for f in lab/ai-monitor/markets.json lab/ai-monitor/jobs.json lab/ai-monitor/invest.json \
+                   lab/ai-monitor/prod.json lab/ai-monitor/use.json lab/ai-monitor/booms.json \
+                   lab/ai-revenue-calculator/data.json; do
+            [ -e "$f" ] && git add "$f"
+          done
           git diff --cached --quiet && { echo "no changes"; exit 0; }
           git commit -m "ai-monitor: refresh data"
           # push can race with the other refresh jobs / fleet-host auto-pushes;

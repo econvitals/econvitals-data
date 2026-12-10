@@ -1,24 +1,39 @@
 #!/usr/bin/env python3
 """build_all.py — the daily run of the AI Monitor's data files (lab/ai-monitor/*.json).
 
-The page (econvitals.org/lab/ai-monitor/) reads one file per tab. Five of them are fetched, each by
-its own module in `parts/`, and this program runs those five in a fixed order (no part reads another
-part's file, so the order is only for a steady log):
+The page (econvitals.org/lab/ai-monitor/) reads one file per tab or section. Six of them are fetched,
+each by its own module in `parts/`, and this program runs those six in a fixed order (no part reads
+another part's file, so the order is only for a steady log):
 
     part       writes                         needs
     markets    lab/ai-monitor/markets.json    `requests`; BEA_API_KEY (the stock-market-value series
-                                              is the Federal Reserve's Z.1 over BEA's GDP)
+               and, for the standalone          is the Federal Reserve's Z.1 over BEA's GDP)
+               required-revenue calculator,
+               lab/ai-revenue-calculator/data.json
     workers    lab/ai-monitor/jobs.json       nothing (adds Indeed's tracker to the survey file the
                                               monthly Mac step commits; never changes the survey part)
-    invest     lab/ai-monitor/invest.json     EIA_API_KEY
+    invest     lab/ai-monitor/invest.json     nothing (BEA's quarterly flat file; no key)
     prod       lab/ai-monitor/prod.json       `requests`; no key
+    use        lab/ai-monitor/use.json        `requests`; no key (“Who is using AI”, on the Overview)
     booms      lab/ai-monitor/booms.json      `xlrd` (Shiller's .xls); no key
 
-The Overview tab has no file and no part: since 2026-12-10 it draws the other tabs' own charts
-(overview.json and parts/overview.py were retired that day; they are in git history).
+The Overview tab has no file and no part of its own: since 2026-12-10 it draws the other tabs' own
+charts (overview.json and parts/overview.py were retired that day; they are in git history), and
+its “Who is using AI” section reads use.json.
 
-It never touches the files that have no part: evidence.json, forecasts.json, voices.json,
-trackers.json (hand-checked content) and roundup.json / roundup/ (a separate weekly job).
+A PART THAT WRITES A SECOND FILE names it in `EXTRA`, beside `OUT` and `build()`:
+
+    OUT = "lab/ai-monitor/markets.json"
+    def build() -> dict: ...
+    EXTRA = {"lab/ai-revenue-calculator/data.json": calculator}   # calculator(obj) -> dict
+
+Each function in EXTRA is given the object build() just returned and returns the second file's
+object. It is checked and written by the same rules as the main file (strict JSON; rewritten only
+when its content changed apart from `meta.built`). If it raises, its published file is left as it
+was, the part's main file is still written, and the summary line says which file FAILED.
+
+It never touches the files that have no part: evidence.json, forecasts.json, studies.json,
+voices.json, trackers.json (hand-checked content) and roundup.json / roundup/ (a separate weekly job).
 
 What it promises
   * One part failing never stops the others. A part that raises (or cannot be imported, or runs
@@ -34,12 +49,12 @@ What it promises
                          meta.warnings, which the page shows); says whether the file was rewritten
         FAILED           the part produced nothing; the reason follows
   * Exit 0 unless EVERY part failed (exit 1) or a file on disk is not valid JSON (exit 2).
-    `--strict` also exits 1 when any single part FAILED.
+    `--strict` also exits 1 when any single part FAILED or a part's second file failed.
 
     python builders/ai-monitor/build_all.py                  # the daily run
     python builders/ai-monitor/build_all.py --only markets   # one part (repeat --only for more)
     python builders/ai-monitor/build_all.py --check          # build everything, write nothing
-    python builders/ai-monitor/build_all.py --site ../site   # also copy the five files into a site
+    python builders/ai-monitor/build_all.py --site ../site   # also copy the files into a site
                                                              # checkout's lab/ai-monitor/ (its fallback copies)
     python builders/ai-monitor/build_all.py --only prod --site ../site   # with --only, copies ONLY that
                                                              # part's file (the others are left alone)
@@ -71,6 +86,7 @@ PARTS = [
     {"name": "workers", "indent": None},
     {"name": "invest", "indent": None},
     {"name": "prod", "indent": 1},
+    {"name": "use", "indent": 1},
     {"name": "booms", "indent": None},
 ]
 NAMES = [p["name"] for p in PARTS]
@@ -135,7 +151,8 @@ def reason(e: BaseException) -> str:
 
 def run_part(part: dict, write: bool) -> dict:
     name = part["name"]
-    res = {"part": name, "status": "FAILED", "detail": "", "warnings": [], "secs": 0.0, "out": None, "wrote": False}
+    res = {"part": name, "status": "FAILED", "detail": "", "warnings": [], "secs": 0.0, "out": None, "wrote": False,
+           "extra_wrote": [], "extra_failed": []}
     t0 = time.time()
     use_alarm = hasattr(signal, "SIGALRM")
     try:
@@ -175,6 +192,33 @@ def run_part(part: dict, write: bool) -> dict:
         else:
             res["status"] = "unchanged"
             res["detail"] = "nothing moved; file not touched"
+        # a second file (see EXTRA in the docstring): same rules, and its failure never undoes the main file
+        extra = getattr(mod, "EXTRA", None) or {}
+        for out2, fn in extra.items():
+            try:
+                path2 = REPO / out2
+                try:
+                    old2 = json.loads(path2.read_text(encoding="utf-8")) if path2.exists() else None
+                except ValueError:
+                    old2 = None
+                obj2 = fn(obj)
+                if not isinstance(obj2, dict) or not obj2:
+                    raise RuntimeError("returned nothing")
+                text2 = dumps(obj2, part["indent"])
+                json.loads(text2)
+                if old2 is None or without_stamp(old2) != without_stamp(obj2):
+                    if write:
+                        tmp2 = path2.with_suffix(path2.suffix + ".tmp")
+                        path2.parent.mkdir(parents=True, exist_ok=True)
+                        tmp2.write_text(text2, encoding="utf-8")
+                        os.replace(tmp2, path2)
+                        res["extra_wrote"].append(out2)
+                    res["detail"] += f"; {out2} " + ("rewritten" if write else "would be rewritten")
+                else:
+                    res["detail"] += f"; {out2} unchanged"
+            except Exception as e2:  # noqa: BLE001 — reported; the published second file stands
+                res["extra_failed"].append(out2)
+                res["detail"] += f"; {out2} FAILED ({reason(e2)}) — left as it was"
     except BaseException as e:  # noqa: BLE001 — a part may raise anything, or call sys.exit
         if isinstance(e, KeyboardInterrupt):
             raise
@@ -198,6 +242,14 @@ def all_outputs(names=None) -> list[Path]:
             m = re.search(r'^OUT\s*=\s*"([^"]+)"', src, re.M)
             if m:
                 outs.append(REPO / m.group(1))
+            # second files: the paths written in the part's EXTRA = {...}, or constants named OUT_<SOMETHING>
+            block = re.search(r'^EXTRA\s*=\s*\{(.*?)\}', src, re.M | re.S)
+            found = re.findall(r'"([^"\s]+\.json)"', block.group(1)) if block else []
+            if block:
+                found += re.findall(r'^OUT_[A-Z0-9_]+\s*=\s*"([^"]+\.json)"', src, re.M)
+            for rel in dict.fromkeys(found):
+                if REPO / rel not in outs:
+                    outs.append(REPO / rel)
         except OSError:
             pass
     return outs
@@ -217,7 +269,7 @@ def invalid_files() -> list[str]:
 
 
 def copy_to_site(site: Path, names) -> None:
-    """Copy the files of the parts this run was asked for (all five without --only) — never another
+    """Copy the files of the parts this run was asked for (all of them without --only) — never another
     part's file, which someone else may be working on in that site checkout."""
     for f in all_outputs(names):
         if not f.exists():
@@ -232,12 +284,12 @@ def copy_to_site(site: Path, names) -> None:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="Run the AI Monitor's five data parts.")
+    ap = argparse.ArgumentParser(description="Run the AI Monitor's data parts.")
     ap.add_argument("--only", action="append", choices=NAMES, metavar="PART",
                     help=f"run only this part (repeatable): {', '.join(NAMES)}")
     ap.add_argument("--check", action="store_true", help="build, report, write nothing")
     ap.add_argument("--strict", action="store_true", help="exit 1 when any part FAILED")
-    ap.add_argument("--site", type=Path, help="also copy the files of the parts run (all five without --only) into this site checkout")
+    ap.add_argument("--site", type=Path, help="also copy the files of the parts run (all of them without --only) into this site checkout")
     a = ap.parse_args(argv)
 
     todo = [p for p in PARTS if not a.only or p["name"] in a.only]
@@ -256,7 +308,8 @@ def main(argv=None) -> int:
         print(f"{r['part']:9s} {r['status']:16s} {r['secs']:6.1f}s  {r['detail']}")
     failed = [r for r in results if r["status"] == "FAILED"]
     carried = [r for r in results if r["status"] == "carried forward"]
-    wrote = [r["out"] for r in results if r["wrote"]]
+    wrote = [r["out"] for r in results if r["wrote"]] + [x for r in results for x in r["extra_wrote"]]
+    extra_failed = [(r["part"], x) for r in results for x in r["extra_failed"]]
     print(f"files rewritten: {', '.join(wrote) if wrote else 'none'}")
 
     if os.environ.get("GITHUB_ACTIONS"):              # show the trouble on the run's own page
@@ -264,6 +317,8 @@ def main(argv=None) -> int:
             print(f"::error title=AI Monitor: {r['part']} FAILED::{r['detail']}")
         for r in carried:
             print(f"::warning title=AI Monitor: {r['part']} carried forward::{r['detail']}")
+        for part, x in extra_failed:
+            print(f"::error title=AI Monitor: {part} could not write {x}::the published file is left as it was")
         summary = os.environ.get("GITHUB_STEP_SUMMARY")
         if summary:
             with open(summary, "a", encoding="utf-8") as f:
@@ -281,7 +336,7 @@ def main(argv=None) -> int:
     if results and len(failed) == len(results):
         print("every part failed", file=sys.stderr)
         return 1
-    if a.strict and failed:
+    if a.strict and (failed or extra_failed):
         return 1
     return 0
 
