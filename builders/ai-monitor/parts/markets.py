@@ -1,24 +1,30 @@
 #!/usr/bin/env python3
-"""markets.py: the data behind the Markets tab of the AI Monitor (lab/ai-monitor/markets.json).
+"""markets.py: the data behind the Markets tab of the AI Monitor (lab/ai-monitor/markets.json) and behind
+the standalone page "What revenue would pay for the AI spending?" (lab/ai-revenue-calculator/data.json).
 
-    python builders/ai-monitor/parts/markets.py            # build and write both copies' worth (this repo's file)
+    python builders/ai-monitor/parts/markets.py            # build and write both files (this repo's copies)
     python builders/ai-monitor/parts/markets.py --check    # build, print the self-checks, write nothing
 
-Standalone: the standard library plus `requests`. One key, BEA_API_KEY, for section 5 only (never printed). Exposes OUT and build() for the
-daily Action (the lead wires it in; this file never edits a workflow).
+Standalone: the standard library plus `requests`. One key, BEA_API_KEY, for the two sections that read the
+Bureau of Economic Analysis (never printed). Exposes OUT and build() for the daily Action. build() returns
+the Markets tab's object and, unless the command line holds --check, ALSO writes the calculator's file
+(CALC_OUT) when its content changed: the daily run calls build() and writes OUT itself, so the second file
+needs nothing from it except a place in the workflow's `git add`.
 
-FOUR SECTIONS, each built on its own. A section whose source fails is carried forward from the published
-file and named in meta.warnings; the run fails only when a section fails AND there is nothing to carry.
+SECTIONS of markets.json, each built on its own. A section whose source fails is carried forward from the
+published file and named in meta.warnings; the run fails only when a required section fails AND there is
+nothing to carry.
 
-1. seven        Seven AI companies against the rest of the U.S. market, daily since the first trading day
-                of 2019, on TWO bases (Jason, 2026-12-09: pre-COVID is the page's standard benchmark, with
-                November 2022 as the option): `bases["2019"]`, the average of 2019's trading days = 100,
-                and `bases["2022"]`, November 30, 2022 = 100. Each base carries its own index, the seven's
-                share of market value then and now, each company's market value then and now, and the
-                "extra gain" arithmetic. `daily` holds the dollar values behind both. The older keys
-                (`index`, `share`, `companies`, `totals`: November 30, 2022 only, starting that day) are
-                kept exactly as they were for the Overview part and for any copy of the page that
-                predates the two bases. Defined exactly as Jason Furman's post of 2026-11-09 ("The AI boom's two engines") and its
+1. seven        Seven AI companies against the rest of the U.S. market, daily since December 31, 2019, on
+                TWO bases (Jason, 2026-12-10: "2019" means the END of 2019 everywhere; November 2022 is
+                the alternative): `bases["2019"]`, December 31, 2019 = 100 (the last trading day of 2019;
+                until 2026-12-10 this was the average of 2019's trading days), and `bases["2022"]`,
+                November 30, 2022 = 100. Each base carries its own index, the seven's share of market
+                value then and now, each company's market value then and now, and the "extra gain"
+                arithmetic. `daily` holds the dollar values behind both. The older keys (`index`, `share`,
+                `companies`, `totals`: November 30, 2022 only, starting that day) are kept as they were;
+                the tab uses `index` and `share` as the frames of its two charts.
+                Defined exactly as Jason Furman's post of 2026-11-09 ("The AI boom's two engines") and its
                 replication folder (econvitals/replication, posts/2026-11-09-ai-boom-two-engines,
                 data/SOURCES.md "stock_gain.csv") define them:
                   the seven   Nvidia, Microsoft, Alphabet, Amazon, Meta, Broadcom, Oracle
@@ -44,18 +50,32 @@ file and named in meta.warnings; the run fails only when a section fails AND the
                 lines up exactly; Oracle's quarters end a month before the others'). The code is the
                 Risk Monitor's (site repo tools/risk-monitor/sources/economy_government.py), carried here
                 so this part stands alone.
-3. revenue      Epoch AI's open "AI companies" data (CC BY): reported annualized revenue of the model
-                companies, each with the source Epoch cites.
-4. predictions  The AI contracts already in this repo's data/predictions-spotlight.json.
-5. stock_value  The market value of all U.S. corporate stock as a percent of GDP, quarterly since 1990: the
-                Federal Reserve's Financial Accounts (the same zip of the current Z.1 release that section 1
-                reads) over the Bureau of Economic Analysis's nominal GDP (NIPA Table 1.1.5, its API). A
-                chart-file-shaped object, drawn on the Markets tab and as one of the Overview's key charts
-                (the tab's KEY['stock-value']). Until 2026-12-10 the Overview part built this series as its
-                `stocks` row; it was moved here unchanged when that part was retired, and checked against
-                the last file that part published, quarter by quarter. This is the one section that needs
-                a key: BEA_API_KEY, from the environment or, on a Mac, ~/.config/macro-dashboard/.env.
-                Without it the section is carried forward and the reason is in meta.warnings.
+3. cash_left    (optional) Cash left after capital spending as a percent of that spending, four-quarter
+                totals: the five (cash from operations less dividends paid, less capital spending) beside
+                all U.S. nonfinancial corporations from the Federal Reserve's Financial Accounts (table
+                S.11.1.t of the Z.1 zip: U.S. internal funds less total capital expenditures). The recipe
+                is the chartbook's `hyperscaler-financing-surplus-share-capex` and
+                `corporate-financing-surplus-share-capex`; see build_cash_left for the series codes and
+                the check against the chartbook's saved line.
+4. capex_share  (optional) The five's capital spending over four quarters as a percent of U.S. private
+                nonresidential fixed investment over the same four quarters (BEA NIPA Table 5.3.5, line
+                A008RC). The five's spending is worldwide, so this is a comparison of sizes, not a share.
+                Needs BEA_API_KEY.
+5. leases       (optional) The five's lease liabilities on their balance sheets, quarter ends (operating
+                plus finance leases, SEC company facts; from the first quarter all five report them), and
+                one dated reading of leases signed but not yet started, read from each company's newest
+                10-Q or 10-K (no standard data tag holds it, so there is no clean history; Meta tags none).
+6. stock_value  (optional) The market value of all U.S. corporate stock as a percent of GDP, quarterly
+                since 1990: the Federal Reserve's Financial Accounts (the same zip of the current Z.1
+                release that section 1 reads) over the Bureau of Economic Analysis's nominal GDP (NIPA
+                Table 1.1.5, its API). A chart-file-shaped object, drawn on the Markets tab and as one of
+                the Overview's key charts (the tab's KEY['stock-value']). `bases` holds the two benchmark
+                quarters, 2019 Q4 and 2022 Q4. Needs BEA_API_KEY; without it the section is carried
+                forward and the reason is in meta.warnings.
+
+Gone on 2026-12-10 (Jason): the prediction-markets section. Moved the same day to the calculator's own
+file: Epoch AI's reported AI revenue (`revenue`), beside the five companies' capital spending
+(`spending`, read from section 2), so the standalone page never reads the Monitor's file.
 """
 from __future__ import annotations
 
@@ -76,10 +96,12 @@ import requests
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent.parent                      # builders/ai-monitor/parts -> repo root
 OUT = "lab/ai-monitor/markets.json"
+CALC_OUT = "lab/ai-revenue-calculator/data.json"        # the standalone calculator page's own file
 UA = "Econvitals/1.0 (+https://econvitals.org; feedback@econvitals.org)"   # the SEC requires a contact
 BROWSER_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36"
 BASE = "2022-11-30"                                   # the day ChatGPT was released
-START = "2019-01-02"                                  # the first trading day of 2019: the daily series begins here
+BASE19 = "2019-12-31"                                 # the last trading day of 2019: the standard benchmark
+START = BASE19                                        # the daily series begins on the earlier benchmark day
 PRICES_FROM = "2018-12-01"                            # a month of margin, so the market total has its 2018 Q4 anchor
 
 
@@ -151,8 +173,8 @@ Z1_PAGE = "https://www.federalreserve.gov/releases/z1/"
 
 
 def _covers(out: dict, what: str) -> dict:
-    """A price history is usable only if it reaches back to the start of 2019 and is not thin."""
-    if not out or min(out) > START or len(out) < 1900:
+    """A price history is usable only if it reaches back to the end of 2019 and is not thin."""
+    if not out or min(out) > START or len(out) < 1650:
         raise RuntimeError(f"{what}: {len(out)} days from {min(out) if out else 'nothing'}; the series needs every trading day since {START}")
     return out
 
@@ -339,9 +361,6 @@ def build_seven(warnings: list) -> dict:
     all_days = sorted(d for d in vti if d >= START and all(d in px[tk] for tk in SEVEN))
     if not all_days or all_days[0] != START or BASE not in all_days:
         raise RuntimeError(f"daily series does not start on {START} or has no {BASE} (starts {all_days[:1]})")
-    y2019 = [d for d in all_days if d[:4] == "2019"]
-    if len(y2019) != 252:
-        raise RuntimeError(f"2019 has {len(y2019)} trading days in the series, not 252")
     days = [d for d in all_days if d >= BASE]             # the November 30, 2022 series, as first published
     mkt = daily_market(z1, vti, all_days)
     mv = {tk: {d: interp(shares[tk], d) * px[tk][d] / 1e9 for d in all_days} for tk in SEVEN}
@@ -382,7 +401,7 @@ def build_seven(warnings: list) -> dict:
                   "index": round(100 * mv[tk][last] / mv[tk][BASE], 1),
                   "shares_asof": shares[tk][-1][0], "url": SEC_PAGE.format(cik=SEVEN[tk]["cik"])} for tk in SEVEN]
 
-    # The two bases. "2019" is the average of 2019's 252 trading days; "2022" is the single day BASE.
+    # The two bases, each a single day: "2019" is BASE19 (December 31, 2019), "2022" is BASE.
     def mean(series, over):
         return sum(series[d] for d in over) / len(over)
 
@@ -403,7 +422,7 @@ def build_seven(warnings: list) -> dict:
                        "kept_pace": round(kept, 1), "extra_gain": round(s7[last] - kept, 1)},
         }
 
-    bases = {"2019": one_base("2019", y2019), "2022": one_base("2022", [BASE])}
+    bases = {"2019": one_base("2019", [BASE19]), "2022": one_base("2022", [BASE])}
     b22 = bases["2022"]
     i0 = all_days.index(BASE)
     if (b22["index"]["seven"][i0:] != [r["seven"] for r in data] or b22["index"]["rest"][i0:] != [r["rest"] for r in data]
@@ -478,6 +497,13 @@ FIVE = {
                       {"alts": [["NotesPayableCurrent"], ["DebtCurrent"]]}]},
 }
 OCF_TAGS = ["NetCashProvidedByUsedInOperatingActivities", "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"]
+# Cash dividends paid. The companies use three names for the one line (Alphabet moved from the first to the
+# third in its 2026 Q2 report), so the three are read as ONE concept before quarters are differenced.
+# Amazon pays none; Alphabet and Meta began in 2024.
+DIV_TAGS = ["PaymentsOfDividends", "PaymentsOfDividendsCommonStock", "PaymentsOfOrdinaryDividends"]
+# Lease liabilities on the balance sheet: the total where it is tagged, else current plus noncurrent.
+OPLEASE = [["OperatingLeaseLiability"], ["OperatingLeaseLiabilityCurrent", "OperatingLeaseLiabilityNoncurrent"]]
+FINLEASE = [["FinanceLeaseLiability"], ["FinanceLeaseLiabilityCurrent", "FinanceLeaseLiabilityNoncurrent"]]
 FIN_START = "2018-01-01"
 
 
@@ -549,6 +575,17 @@ def _flow_quarters(facts, tags):
     return out, checks
 
 
+def _one_concept_quarters(facts, tags):
+    """{quarter end: value} for ONE line a company has filed under several names: the spans of every tag
+    are pooled (the first tag listed wins a span two of them report), then differenced into single
+    quarters. Used for dividends only, where the names are synonyms."""
+    spans = {}
+    for tag in tags:
+        for k, v in _spans(facts, tag).items():
+            spans.setdefault(k, v)
+    return _single_quarters(spans)
+
+
 def _stock_at(facts, alts):
     by_tag = {}
     for alt in alts:
@@ -575,6 +612,11 @@ def five_company(tk: str) -> dict:
     facts = sec_facts(cfg["cik"])
     capex, c1 = _flow_quarters(facts, cfg["capex"])
     ocf, c2 = _flow_quarters(facts, OCF_TAGS)
+    div = _one_concept_quarters(facts, DIV_TAGS)
+    paid = [e for e, v in div.items() if v and e >= FIN_START]
+    first_div = min(paid) if paid else None             # the first quarter since 2018 with a dividend above zero
+    oplease, finlease = _stock_at(facts, OPLEASE), _stock_at(facts, FINLEASE)
+    lease_prev = {}                                     # line -> (last reported value, quarters carried)
     parts = [(_stock_at(facts, c["alts"]), c.get("zero_ok", False)) for c in cfg["debt"]]
     rows, prev = {}, {}
     for e in sorted(e for e in capex if e >= FIN_START):
@@ -591,28 +633,48 @@ def five_company(tk: str) -> dict:
                 ok, part = False, None
             prev[i] = (part, n)
             tot += part or 0.0
+        # dividends: zero before the company's first dividend; after it, a quarter with no fact is unknown
+        dv = div[e] / 1e9 if e in div else (0.0 if first_div is None or e < first_div else None)
+        # leases: a line not tagged at a quarter end (Meta's finance leases and, in some years, Oracle's
+        # leases are tagged only in the annual report) is carried from the last balance sheet that has it,
+        # for at most four quarters, and said so
+        lease, lease_carried = {}, False
+        for key, vals in (("oplease", oplease), ("finlease", finlease)):
+            last_val, n = lease_prev.get(key, (None, 0))
+            if e in vals:
+                lease[key], n = vals[e] / 1e9, 0
+                lease_prev[key] = (lease[key], 0)
+            elif last_val is not None and n < 4:
+                lease[key], lease_carried = last_val, True
+                lease_prev[key] = (last_val, n + 1)
+            else:
+                lease[key] = None
         rows[_calq(e)] = {"period_end": e, "capex": capex[e] / 1e9, "ocf": ocf[e] / 1e9 if e in ocf else None,
-                          "debt": tot / 1e9 if ok else None, "debt_carried": carried}
+                          "debt": tot / 1e9 if ok else None, "debt_carried": carried, "div": dv,
+                          "oplease": lease["oplease"], "finlease": lease["finlease"], "lease_carried": lease_carried}
     if not rows:
         raise RuntimeError(f"SEC company facts for {cfg['name']}: no capital-spending quarters")
     return {"rows": rows, "checks": c1 + c2}
 
 
+_FIVE: dict = {}
+
+
+def five_panel() -> dict:
+    """{ticker: five_company(ticker)}, read once a run (sections 2 to 5 share it)."""
+    if not _FIVE:
+        got = {tk: five_company(tk) for tk in FIVE}
+        _FIVE.update(got)
+    return _FIVE
+
+
 def build_financing(warnings: list) -> dict:
-    comps = {tk: five_company(tk) for tk in FIVE}
+    comps = five_panel()
     for tk, c in comps.items():
         for chk in c["checks"]:
             warnings.append(f"financing: {FIVE[tk]['name']} quarters do not add up to the reported year {chk}")
     qs = sorted(set.intersection(*[{q for q, r in c["rows"].items() if r["ocf"] is not None} for c in comps.values()]))
-    # keep the unbroken run of quarters that ends with the latest one
-    run = [qs[-1]]
-    for q in reversed(qs[:-1]):
-        d = dt.date.fromisoformat(run[0])
-        prev_q = dt.date(d.year - (d.month == 1), (d.month - 4) % 12 + 1, 1).isoformat()
-        if q != prev_q:
-            break
-        run.insert(0, q)
-    qs = run
+    qs = _unbroken(qs)                                  # the unbroken run of quarters that ends with the latest one
     if len(qs) < 12:
         raise RuntimeError(f"financing: only {len(qs)} quarters in which all five have reported")
     newest = max(q for c in comps.values() for q in c["rows"])
@@ -696,7 +758,270 @@ def build_financing(warnings: list) -> dict:
     return out
 
 
-# ═══ 3. Reported AI revenue (Epoch AI, CC BY) ════════════════════════════════════════════════════════
+# ═══ 3. Cash left after capital spending, as a share of it: the five beside all nonfinancial corporations ═
+def _prev_q(q: str, n: int = 1) -> str:
+    d = dt.date.fromisoformat(q)
+    m = d.year * 12 + d.month - 1 - 3 * n
+    return f"{m // 12}-{m % 12 + 1:02d}-01"
+
+
+def _unbroken(qs: list) -> list:
+    """The unbroken run of quarters that ends with the latest one."""
+    qs = sorted(qs)
+    run = qs[-1:]
+    for q in reversed(qs[:-1]):
+        if q != _prev_q(run[0]):
+            break
+        run.insert(0, q)
+    return run
+
+
+def z1_nonfinancial() -> dict:
+    """{first month of the quarter: (cash flow, capital spending)}, $ millions at a seasonally adjusted
+    annual rate, for U.S. nonfinancial corporate business, from table S.11.1.t of the current Z.1 zip.
+      capital spending  FA105050005  total capital expenditures
+      cash flow         "U.S. internal funds + IVA" (the chartbook's FA106000125, which is in no table of
+                        the zip), rebuilt from three series that are: gross saving less net capital
+                        transfers paid (FA106000105) less foreign earnings retained abroad (FA106006065)
+                        plus net capital transfers paid (FA105440005). Checked 2026-12-10 against the
+                        chartbook's saved line (same release, of September 2026): the four-quarter surplus
+                        as a percent of capital spending came to -0.81, 2.50, 4.36, 7.15 and 7.02 for
+                        2025 Q2 to 2026 Q2 in both, to the second decimal."""
+    z = z1_zip()
+    rows = [r for r in csv.reader(io.StringIO(z.read("csv/S11_1_t.csv").decode("utf-8", "replace"))) if r]
+    head = [h.strip().strip('"') for h in rows[0]]
+    codes = ["FA106000105.Q", "FA106006065.Q", "FA105440005.Q", "FA105050005.Q"]
+    missing = [c for c in codes if c not in head]
+    if missing:
+        raise RuntimeError(f"Z.1 zip, table S11_1_t: series not found: {missing}")
+    j = [head.index(c) for c in codes]
+    out = {}
+    for r in rows[1:]:
+        m = re.fullmatch(r"(\d{4}):Q([1-4])", r[0].strip())
+        if not m:
+            continue
+        try:
+            gs, ret, ct, cap = (float(r[k]) for k in j)
+        except (ValueError, IndexError):
+            continue
+        out[f"{m.group(1)}-{3 * int(m.group(2)) - 2:02d}-01"] = (gs - ret + ct, cap)
+    if len(out) < 200:
+        raise RuntimeError(f"Z.1: only {len(out)} quarters for nonfinancial corporations")
+    return out
+
+
+def build_cash_left(warnings: list) -> dict:
+    comps = five_panel()
+    ok = [{q for q, r in c["rows"].items() if r["ocf"] is not None and r["div"] is not None} for c in comps.values()]
+    qs = _unbroken(sorted(set.intersection(*ok)))
+    if len(qs) < 12:
+        raise RuntimeError(f"cash left: only {len(qs)} quarters in which all five report cash flow and dividends")
+
+    def tot(q, key):
+        return sum(c["rows"][q][key] for c in comps.values())
+
+    five = {}
+    for i in range(3, len(qs)):
+        w = qs[i - 3:i + 1]
+        cap = sum(tot(q, "capex") for q in w)
+        five[qs[i]] = 100 * (sum(tot(q, "ocf") - tot(q, "div") for q in w) - cap) / cap
+    z = z1_nonfinancial()
+    corp = {}
+    for q in z:
+        w = [_prev_q(q, k) for k in range(4)]
+        if all(x in z for x in w):
+            cap = sum(z[x][1] for x in w)
+            corp[q] = 100 * (sum(z[x][0] for x in w) - cap) / cap
+    dates = [q for q in sorted(five)]
+    if not any(q in corp for q in dates[-4:]):
+        raise RuntimeError("cash left: the Federal Reserve's series does not reach the last four quarters")
+    data = [{"date": q, "five": round(five[q], 1), "corp": round(corp[q], 1) if q in corp else None} for q in dates]
+    last_corp = max(q for q in dates if q in corp)
+    w = qs[-4:]
+    return {
+        "slug": "aim-cash-left-share", "title": "Cash Left After Capital Spending, as a Share of That Spending",
+        "type": "line", "freq": "quarterly", "start_date": dates[0], "units": "Percent of capital spending, four-quarter totals",
+        "source": "Securities and Exchange Commission, company 10-K and 10-Q filings; Federal Reserve, Financial Accounts of the United States; Econvitals calculations.",
+        "sourceUrl": Z1_PAGE, "date_col": "date", "zero_line": True,
+        "note": ("Cash flow minus capital spending, divided by capital spending, each added up over four quarters. Above zero, "
+                 "cash flow more than pays for the spending; below zero, the difference is paid for from savings or borrowing. "
+                 "The five are Microsoft, Alphabet, Amazon, Meta and Oracle together (worldwide): cash from operations less "
+                 "dividends paid, so that it is measured like the Federal Reserve’s figure for all U.S. nonfinancial "
+                 f"corporations, which is cash flow after dividends. The Federal Reserve’s series runs through {_qlabel(last_corp)}."),
+        "series": [{"col": "five", "label": "Five AI spenders", "style": "solid"},
+                   {"col": "corp", "label": "All U.S. nonfinancial corporations", "style": "solid"}],
+        "columns": ["five", "corp"], "data": data,
+        "latest": {"five": {"date": dates[-1], "value": data[-1]["five"]},
+                   "corp": {"date": last_corp, "value": round(corp[last_corp], 1)}},
+        "as_of": dates[-1], "corp_as_of": last_corp,
+        "five_4q": {"ocf": round(sum(tot(q, "ocf") for q in w), 1), "dividends": round(sum(tot(q, "div") for q in w), 1),
+                    "capex": round(sum(tot(q, "capex") for q in w), 1)},
+        "sources": [{"name": "Securities and Exchange Commission, company filings", "url": "https://www.sec.gov/search-filings"},
+                    {"name": "Federal Reserve, Financial Accounts of the United States (Z.1)", "url": Z1_PAGE}],
+    }
+
+
+# ═══ 4. The five's capital spending beside all U.S. business investment ══════════════════════════════
+def build_capex_share(warnings: list) -> dict:
+    comps = five_panel()
+    qs = _unbroken(sorted(set.intersection(*[set(c["rows"]) for c in comps.values()])))
+    inv = business_investment()
+    data = []
+    for i in range(3, len(qs)):
+        w = qs[i - 3:i + 1]
+        if not all(q in inv for q in w):
+            continue
+        cap = sum(c["rows"][q]["capex"] for c in comps.values() for q in w)             # $ billions over four quarters
+        den = sum(inv[q] for q in w) / 4 / 1e3                                            # $ billions over the same four
+        data.append({"date": qs[i], "share": round(100 * cap / den, 2), "capex_4q": round(cap, 1), "investment_4q": round(den, 1)})
+    if len(data) < 12 or data[-1]["date"] < _prev_q(qs[-1], 2):
+        raise RuntimeError(f"capex share: {len(data)} quarters, the last {data[-1]['date'] if data else 'none'}")
+    last = data[-1]
+    return {
+        "slug": "aim-five-capex-vs-business-investment",
+        "title": "Five AI Spenders’ Capital Spending Relative to All U.S. Business Investment",
+        "type": "line", "freq": "quarterly", "start_date": data[0]["date"], "units": "Percent of U.S. business fixed investment, four-quarter totals",
+        "source": "Securities and Exchange Commission, company 10-K and 10-Q filings; Bureau of Economic Analysis; Econvitals calculations.",
+        "sourceUrl": BEA_PAGE, "date_col": "date",
+        "note": ("Four quarters of capital spending by Microsoft, Alphabet, Amazon, Meta and Oracle, divided by four quarters of "
+                 "private nonresidential fixed investment in the United States (structures, equipment, and software and other "
+                 "intellectual property). A comparison of sizes, not a share: the companies’ spending is worldwide and counts "
+                 "cash paid for property and equipment, while the national figure covers the United States only and also "
+                 "counts software and research that companies record as expenses."),
+        "series": [{"col": "share", "label": "Five AI spenders", "style": "solid"}], "columns": ["share"],
+        "data": [{"date": r["date"], "share": r["share"]} for r in data],
+        "latest": {"share": {"date": last["date"], "value": last["share"]}},
+        "as_of": last["date"], "capex_4q": last["capex_4q"], "investment_4q": last["investment_4q"],
+        "year_ago": data[-5]["share"] if len(data) > 4 else None,
+        "sources": [{"name": "Securities and Exchange Commission, company filings", "url": "https://www.sec.gov/search-filings"},
+                    {"name": "Bureau of Economic Analysis, national income and product accounts", "url": BEA_PAGE}],
+    }
+
+
+# ═══ 5. Leases ═══════════════════════════════════════════════════════════════════════════════════════
+SEC_SUBMISSIONS = "https://data.sec.gov/submissions/CIK{cik:010d}.json"
+SEC_ARCHIVE = "https://www.sec.gov/Archives/edgar/data/{cik}/{acc}/{stem}_htm.xml"
+SEC_FILING = "https://www.sec.gov/Archives/edgar/data/{cik}/{acc}/{doc}"
+_UPO = "UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount"
+
+
+def _newest_report(cik: int) -> dict:
+    """The newest 10-Q or 10-K of one company: {form, filed, period, accession, doc}."""
+    r = json.loads(http_get(SEC_SUBMISSIONS.format(cik=cik), timeout=60))["filings"]["recent"]
+    time.sleep(0.4)
+    for i, form in enumerate(r["form"]):
+        if form in ("10-Q", "10-K"):
+            return {"form": form, "filed": r["filingDate"][i], "period": r["reportDate"][i],
+                    "accession": r["accessionNumber"][i], "doc": r["primaryDocument"][i]}
+    raise RuntimeError(f"CIK {cik}: no 10-Q or 10-K among the recent filings")
+
+
+def _not_commenced_in(cik: int, filing: dict) -> dict | None:
+    """Leases signed but not yet started, in one filing's own data file, or None (the Risk Monitor's reader,
+    carried). No standard element holds the amount, so each company tags it its own way and the
+    company-facts API (standard elements, no dimensions) shows none of them. Read in the filing's
+    `<document>_htm.xml`: a dollar fact AT the balance-sheet date that is
+      (a) an element whose own name says NotYetCommenced (Oracle), or
+      (b) UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount with a member that says
+          NotYetCommenced (Alphabet, Amazon), or
+      (c) the same element on the lease-term axis with an operating- or finance-lease member (Microsoft,
+          which tags ONE amount under both members: equal values count once).
+    Meta tags no such amount."""
+    stem = filing["doc"].rsplit(".", 1)[0]
+    acc = filing["accession"].replace("-", "")
+    t = http_get(SEC_ARCHIVE.format(cik=cik, acc=acc, stem=stem), timeout=180).decode("utf-8", "replace")
+    time.sleep(0.4)
+    ctx = {}
+    for m in re.finditer(r'<(?:xbrli:)?context id="([^"]+)"[^>]*>(.*?)</(?:xbrli:)?context>', t, flags=re.S):
+        body = m.group(2)
+        inst = re.findall(r"<(?:xbrli:)?instant>([^<]+)<", body)
+        dims = re.findall(r'dimension="([^"]+)"[^>]*>\s*([^<\s]+)\s*<', body)
+        ctx[m.group(1)] = (inst[0].strip() if inst else None, dims)
+    hits = {}
+    for m in re.finditer(r"<([A-Za-z0-9\-]+):([A-Za-z0-9]+)\b([^>]*)>(-?\d+(?:\.\d+)?)</", t):
+        _prefix, name, attrs, val = m.groups()
+        c = re.search(r'contextRef="([^"]+)"', attrs)
+        u = re.search(r'unitRef="([^"]+)"', attrs)
+        if not c or not u or "usd" not in u.group(1).lower():
+            continue
+        inst, dims = ctx.get(c.group(1), (None, []))
+        if inst != filing["period"]:
+            continue
+        members = [mem for _ax, mem in dims]
+        how = None
+        if re.search(r"NotYetCommenced", name) and "TermOfContract" not in name and not dims:
+            how = f"element {name}"
+        elif name == _UPO and len(dims) == 1 and re.search(r"NotYetCommenced", members[0]):
+            how = f"member {members[0]}"
+        elif name == _UPO and len(dims) == 1 and dims[0][0].endswith("LeaseContractualTermAxis") \
+                and re.search(r"(Operating|Finance)Lease", members[0]):
+            how = f"member {members[0]} on the lease-term axis"
+        if how:
+            hits[how] = float(val)
+    if not hits:
+        return None
+    return {"value": round(sum(set(hits.values())) / 1e9, 1), "date": filing["period"], "form": filing["form"],
+            "filed": filing["filed"], "url": SEC_FILING.format(cik=cik, acc=acc, doc=filing["doc"])}
+
+
+def not_commenced() -> dict:
+    """One dated reading: {value, date, parts: [{ticker, name, value, date, form, filed, url}], missing: [names]}.
+    Raises when fewer than three of the five tag an amount, or an amount is implausible."""
+    parts, missing = [], []
+    for tk, cfg in FIVE.items():
+        got = _not_commenced_in(cfg["cik"], _newest_report(cfg["cik"]))
+        if got and 0 < got["value"] < 2000:
+            parts.append({"ticker": tk, "name": cfg["name"], **got})
+        else:
+            missing.append(cfg["name"])
+    if len(parts) < 3:
+        raise RuntimeError("an amount was found for only " + (", ".join(p["name"] for p in parts) or "no company"))
+    return {"value": round(sum(p["value"] for p in parts), 1), "date": max(p["date"] for p in parts),
+            "parts": parts, "missing": missing}
+
+
+def build_leases(warnings: list) -> dict:
+    comps = five_panel()
+    ok = [{q for q, r in c["rows"].items() if r["oplease"] is not None} for c in comps.values()]
+    qs = _unbroken(sorted(set.intersection(*ok)))
+    newest_all = max(set.intersection(*[set(c["rows"]) for c in comps.values()]))
+    if len(qs) < 12 or qs[-1] != newest_all:
+        raise RuntimeError(f"leases: {len(qs)} quarters with all five, the last {qs[-1] if qs else 'none'} (capital spending reaches {newest_all})")
+
+    def lease(tk, q):
+        r = comps[tk]["rows"][q]
+        return r["oplease"] + (r["finlease"] or 0.0)        # a company-quarter with no finance-lease line: operating leases alone
+
+    data = [{"date": q, "leases": round(sum(lease(tk, q) for tk in FIVE), 1)} for q in qs]
+    carried = sorted({FIVE[tk]["name"] for tk in FIVE for q in qs if comps[tk]["rows"][q]["lease_carried"]})
+    carried_last = [FIVE[tk]["name"] for tk in FIVE if comps[tk]["rows"][qs[-1]]["lease_carried"]]
+    by_co = [{"ticker": tk, "name": FIVE[tk]["name"], "leases": round(lease(tk, qs[-1]), 1),
+              "leases_year_ago": round(lease(tk, qs[-5]), 1), "carried": comps[tk]["rows"][qs[-1]]["lease_carried"],
+              "url": SEC_PAGE.format(cik=FIVE[tk]["cik"])} for tk in FIVE]
+    out = {
+        "slug": "aim-five-leases", "title": "Five AI Spenders: Lease Liabilities on the Balance Sheet",
+        "type": "line", "freq": "quarterly", "start_date": qs[0], "units": "Billions of dollars, end of quarter",
+        "source": "Securities and Exchange Commission, company 10-K and 10-Q filings; Econvitals calculations.",
+        "sourceUrl": "https://www.sec.gov/search-filings", "date_col": "date",
+        "note": ("Operating plus finance lease liabilities of Microsoft, Alphabet, Amazon, Meta and Oracle: what the companies "
+                 "owe under leases that have started, for data centers, offices, warehouses and equipment, discounted to "
+                 "today’s dollars. Not all of it is for AI. Leases signed but not yet started are not in it. The series "
+                 f"begins in {_qlabel(qs[0])}, the first quarter in which all five report the liability."
+                 + (" Where a company’s quarterly report leaves a line out, its last reported figure is carried forward ("
+                    + ", ".join(carried) + ")." if carried else "")),
+        "series": [{"col": "leases", "label": "Five AI spenders", "style": "solid"}], "columns": ["leases"],
+        "data": data, "latest": {"leases": {"date": qs[-1], "value": data[-1]["leases"]}},
+        "as_of": qs[-1], "by_company": by_co, "carried_latest": carried_last,
+        "totals": {"leases": data[-1]["leases"], "leases_year_ago": data[-5]["leases"]},
+    }
+    try:
+        out["not_commenced"] = not_commenced()
+    except Exception as e:                                  # noqa: BLE001 — the chart stands without the one dated reading
+        warnings.append(f"leases: the amount signed but not yet started was not read ({type(e).__name__}: {e}); it is left out")
+    return out
+
+
+# ═══ The calculator page’s file: reported AI revenue (Epoch AI, CC BY) ════════════════════════════════════════════════════════
 EPOCH_CSV = "https://epoch.ai/data/ai_companies_revenue_reports.csv"
 EPOCH_PAGE = "https://epoch.ai/data/ai-companies"
 
@@ -743,21 +1068,7 @@ def build_revenue(warnings: list) -> dict:
     }
 
 
-# ═══ 4. Prediction markets (already collected in this repo) ══════════════════════════════════════════
-def build_predictions(warnings: list) -> dict:
-    d = json.loads((REPO / "data" / "predictions-spotlight.json").read_text())
-    picks = [p for p in d.get("picks", []) if p.get("bucket") == "science_ai" and isinstance(p.get("prob"), (int, float))]
-    if not picks:
-        raise RuntimeError("predictions-spotlight.json: no AI contracts")
-    urls = {"Polymarket": "https://polymarket.com/market/{t}", "Kalshi": "https://kalshi.com/markets/{t}"}
-    return {"updated": d.get("updated"),
-            "picks": [{"question": p["question"], "venue": p["venue"], "prob": p["prob"], "close": p.get("close"),
-                       "why": p.get("why"),
-                       "url": urls.get(p["venue"], "").format(t=p["ticker"].split("-")[0].lower() if p["venue"] == "Kalshi" else p["ticker"]) or None}
-                      for p in picks]}
-
-
-# ═══ 5. The value of U.S. stocks relative to GDP ═════════════════════════════════════════════════════
+# ═══ 6. The value of U.S. stocks relative to GDP ═════════════════════════════════════════════════════
 BEA_API = "https://apps.bea.gov/api/data/"
 BEA_PAGE = "https://www.bea.gov/itable/national-gdp-and-personal-income"
 STOCK_FROM = "1990-01-01"                             # where the published chart has always begun
@@ -775,10 +1086,11 @@ def env_key(name: str) -> str:
     raise RuntimeError(f"{name} is not set")
 
 
-def gdp_nominal() -> dict:
-    """{first month of the quarter: nominal GDP, $ millions at an annual rate}: BEA NIPA Table 1.1.5, the
-    line named exactly "Gross domestic product" (line 1), every quarter."""
-    params = {"UserID": env_key("BEA_API_KEY"), "method": "GetData", "datasetname": "NIPA", "TableName": "T10105",
+def bea_quarterly(table: str, what: str, pick) -> dict:
+    """{first month of the quarter: $ millions at an annual rate} for ONE line of a quarterly NIPA table
+    from BEA's API. `pick(row)` says whether a row belongs to the line; the lowest line number that
+    matches is the one read."""
+    params = {"UserID": env_key("BEA_API_KEY"), "method": "GetData", "datasetname": "NIPA", "TableName": table,
               "Frequency": "Q", "Year": "ALL", "ResultFormat": "JSON"}
     last = None
     for attempt in range(3):
@@ -790,18 +1102,30 @@ def gdp_nominal() -> dict:
             last = type(e).__name__
             time.sleep(2 * (attempt + 1))
     else:
-        raise RuntimeError(f"BEA Table 1.1.5 could not be read ({last})")
-    lines = sorted({int(r["LineNumber"]) for r in data if r["LineDescription"].strip().lower() == "gross domestic product"})
+        raise RuntimeError(f"BEA {what} could not be read ({last})")
+    lines = sorted({int(r["LineNumber"]) for r in data if pick(r)})
     if not lines:
-        raise RuntimeError("BEA Table 1.1.5: no line named Gross domestic product")
+        raise RuntimeError(f"BEA {what}: the line was not found")
     out = {}
     for r in data:
         if int(r["LineNumber"]) == lines[0]:
             y, q = r["TimePeriod"].split("Q")
             out[f"{y}-{3 * int(q) - 2:02d}-01"] = float(r["DataValue"].replace(",", ""))
     if len(out) < 200:
-        raise RuntimeError(f"BEA Table 1.1.5: only {len(out)} quarters of GDP")
+        raise RuntimeError(f"BEA {what}: only {len(out)} quarters")
     return out
+
+
+def gdp_nominal() -> dict:
+    """Nominal GDP: BEA NIPA Table 1.1.5, the line named exactly "Gross domestic product" (line 1)."""
+    return bea_quarterly("T10105", "Table 1.1.5 (GDP)", lambda r: r["LineDescription"].strip().lower() == "gross domestic product")
+
+
+def business_investment() -> dict:
+    """Private nonresidential fixed investment ("business fixed investment"): BEA NIPA Table 5.3.5, series
+    A008RC, the line named "Nonresidential"."""
+    return bea_quarterly("T50305", "Table 5.3.5 (nonresidential fixed investment)",
+                         lambda r: r.get("SeriesCode") == "A008RC" and r["LineDescription"].strip().lower() == "nonresidential")
 
 
 def z1_stock_value() -> tuple:
@@ -843,9 +1167,8 @@ def build_stock_value(warnings: list) -> dict:
     if len(pts) < 140 or pts[0][0] != STOCK_FROM:
         raise RuntimeError(f"stock value: {len(pts)} quarters from {pts[0][0] if pts else 'nothing'}; needed from {STOCK_FROM}")
     by = dict(pts)
-    y2019 = [by[q] for q in ("2019-01-01", "2019-04-01", "2019-07-01", "2019-10-01") if q in by]
-    if len(y2019) != 4 or "2022-10-01" not in by:
-        raise RuntimeError("stock value: 2019 or 2022 Q4 is missing")
+    if "2019-10-01" not in by or "2022-10-01" not in by:
+        raise RuntimeError("stock value: 2019 Q4 or 2022 Q4 is missing")
     rel = dt.date.fromisoformat(released)
     data = [{"date": d, "value": round(v, 2)} for d, v in pts]
     hi = max(pts, key=lambda x: x[1])
@@ -860,8 +1183,9 @@ def build_stock_value(warnings: list) -> dict:
                  f"{rel.strftime('%B')} {rel.day}, {rel.year}."),
         "date_col": "date", "series": [{"col": "value", "label": "Stock-market value", "style": "solid"}], "columns": ["value"],
         "data": data, "latest": {"value": {"date": data[-1]["date"], "value": data[-1]["value"]}},
-        # the page's two benchmarks, from the unrounded readings: the average of 2019's four quarters, and 2022 Q4
-        "bases": {"2019": {"level": round(sum(y2019) / 4, 4), "from": "2019-01-01", "to": "2019-10-01", "n": 4},
+        # the page's two benchmarks, from the unrounded readings: 2019 Q4 (the end of 2019; until 2026-12-10 the
+        # average of 2019's four quarters) and 2022 Q4
+        "bases": {"2019": {"level": round(by["2019-10-01"], 4), "from": "2019-10-01", "to": "2019-10-01", "n": 1},
                   "2022": {"level": round(by["2022-10-01"], 4), "from": "2022-10-01", "to": "2022-10-01", "n": 1}},
         "high": {"date": hi[0], "value": round(hi[1], 2)},
         "released": released,
@@ -870,39 +1194,105 @@ def build_stock_value(warnings: list) -> dict:
     }
 
 
-# ═══ the whole file ══════════════════════════════════════════════════════════════════════════════════
-SECTIONS = {"seven": build_seven, "financing": build_financing, "revenue": build_revenue, "predictions": build_predictions,
-            "stock_value": build_stock_value}
+# ═══ the two files ═══════════════════════════════════════════════════════════════════════════════════
+SECTIONS = {"seven": build_seven, "financing": build_financing, "cash_left": build_cash_left,
+            "capex_share": build_capex_share, "leases": build_leases, "stock_value": build_stock_value}
+# A section the file can be published without: the tab leaves that one figure out and the rest stands.
+OPTIONAL = {"cash_left", "capex_share", "leases", "stock_value"}
+_CALC: dict = {}                # the calculator's object from the latest build(), for main() and for tests
 
 
-OPTIONAL = {"stock_value"}      # a section the file can be published without: nothing else on the tab reads it
+def _read(path: Path) -> dict:
+    if path.exists():
+        try:
+            return json.loads(path.read_text())
+        except ValueError:
+            return {}
+    return {}
+
+
+def _stamp() -> str:
+    return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def calculator_spending(f: dict) -> dict:
+    """What the calculator needs of the financing section: each company's capital spending in the latest
+    quarter and over the latest four, and the totals."""
+    cos = [{k: c[k] for k in ("ticker", "name", "fy_end", "period_end", "capex_q", "capex_4q", "url")} for c in f["by_company"]]
+    return {"as_of": f["as_of"], "last4": f["last4"], "by_company": cos,
+            "total_4q": round(sum(c["capex_4q"] for c in cos), 2), "total_q": round(sum(c["capex_q"] for c in cos), 2),
+            "source": "Securities and Exchange Commission, company 10-K and 10-Q filings",
+            "sourceUrl": "https://www.sec.gov/search-filings",
+            "note": ("Capital spending is cash paid for property and equipment, worldwide. A company’s fiscal quarter is counted "
+                     "in the calendar quarter that holds its last day; Oracle’s quarters end a month before the others’.")}
+
+
+def build_calculator(financing: dict, financing_carried: bool, prev_markets: dict) -> dict:
+    """The object for CALC_OUT: `spending` (from the financing section just built, or carried with it) and
+    `revenue` (Epoch AI; carried from the calculator's own published file when the source fails, and on the
+    first run from the Markets file that used to hold it)."""
+    prev = _read(REPO / CALC_OUT)
+    warnings, carried = [], []
+    out = {"spending": calculator_spending(financing)}
+    if financing_carried:
+        carried.append("spending")
+        warnings.append("spending: the companies' filings could not be read; the last published figures are shown")
+    try:
+        out["revenue"] = build_revenue(warnings)
+    except Exception as e:                                  # noqa: BLE001
+        old = prev.get("revenue") or prev_markets.get("revenue")
+        if not old:
+            raise
+        out["revenue"] = old
+        carried.append("revenue")
+        warnings.append(f"revenue: not rebuilt ({type(e).__name__}: {e}); the last published figures are shown")
+    out["meta"] = {"built": _stamp(), "carried": carried, "warnings": warnings}
+    return out
+
+
+def _same_content(a: dict, b: dict) -> bool:
+    strip = lambda o: {k: v for k, v in o.items() if k != "meta"} | {"meta": {k: v for k, v in (o.get("meta") or {}).items() if k != "built"}}  # noqa: E731
+    return bool(a) and bool(b) and strip(a) == strip(b)
+
+
+def write_calculator(obj: dict) -> bool:
+    """Write CALC_OUT when its content changed apart from the build stamp. True if the file was written."""
+    path = REPO / CALC_OUT
+    if _same_content(_read(path), obj):
+        return False
+    text = json.dumps(obj, ensure_ascii=False, separators=(",", ":"), allow_nan=False) + "\n"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text)
+    return True
 
 
 def build() -> dict:
     """The object to write to OUT. A failed section is carried from the published file and named in
-    meta.warnings; with nothing to carry, the failure is raised."""
-    prev = {}
-    p = REPO / OUT
-    if p.exists():
-        try:
-            prev = json.loads(p.read_text())
-        except ValueError:
-            prev = {}
+    meta.warnings; with nothing to carry, the failure is raised (an optional section is left out instead).
+    Also builds the calculator page's object and, unless the command line holds --check, writes it to
+    CALC_OUT; a failure there is a warning in this file's meta and never stops the Markets tab's file."""
+    prev = _read(REPO / OUT)
     warnings, carried, out = [], [], {}
     for name, fn in SECTIONS.items():
         try:
             out[name] = fn(warnings)
         except Exception as e:                              # noqa: BLE001
             if name not in prev:
-                if name in OPTIONAL:                        # the page leaves that one chart out; the rest stands
+                if name in OPTIONAL:                        # the page leaves that one figure out; the rest stands
                     warnings.append(f"{name}: not built ({type(e).__name__}: {e}) and there is no earlier copy to show")
                     continue
                 raise
             out[name] = prev[name]
             carried.append(name)
             warnings.append(f"{name}: not rebuilt ({type(e).__name__}: {e}); the last published figures are shown")
-    out["meta"] = {"built": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-                   "carried": carried, "warnings": warnings}
+    _CALC.clear()
+    try:
+        _CALC.update(build_calculator(out["financing"], "financing" in carried, prev))
+        if "--check" not in sys.argv and write_calculator(_CALC):
+            print("wrote", REPO / CALC_OUT)
+    except Exception as e:                                  # noqa: BLE001
+        warnings.append(f"calculator file: not rebuilt ({type(e).__name__}: {e}); the last published one stands")
+    out["meta"] = {"built": _stamp(), "carried": carried, "warnings": warnings}
     return out
 
 
@@ -917,17 +1307,27 @@ def main() -> int:
         print("   ", [(c["ticker"], c["mv_base"], c["mv"]) for c in b["companies"]])
     f = obj["financing"]
     print(f"financing {f['as_of']}: {f['flows']['data'][-1]} totals {f['totals']}")
-    print(f"revenue: {[(c['name'], c['latest']['value'], c['latest']['date']) for c in obj['revenue']['companies']]} total {obj['revenue']['total']['value']}")
-    print(f"predictions: {[(p['question'], p['prob']) for p in obj['predictions']['picks']]}")
+    for name in ("cash_left", "capex_share", "leases"):
+        x = obj.get(name)
+        if x:
+            print(f"{name}: {x['data'][0]} … {x['data'][-3:]}")
+    if obj.get("leases", {}).get("not_commenced"):
+        nc = obj["leases"]["not_commenced"]
+        print(f"leases not yet started: {nc['value']} as of {nc['date']}: {[(p['name'], p['value'], p['date'], p['form']) for p in nc['parts']]} missing {nc['missing']}")
     sv = obj.get("stock_value")
     if sv:
         print(f"stock value: {sv['data'][0]} … {sv['data'][-1]} bases {sv['bases']} high {sv['high']} released {sv['released']}")
+    if _CALC:
+        print(f"calculator: spending {_CALC['spending']['as_of']} total {_CALC['spending']['total_4q']}; revenue "
+              f"{[(c['name'], c['latest']['value'], c['latest']['date']) for c in _CALC['revenue']['companies']]} total {_CALC['revenue']['total']['value']}")
+        for w in _CALC["meta"]["warnings"]:
+            print("WARNING (calculator)", w)
     for w in obj["meta"]["warnings"]:
         print("WARNING", w)
     if "--check" not in sys.argv:
         path = REPO / OUT
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + "\n")
+        path.write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":"), allow_nan=False) + "\n")
         print("wrote", path, f"{path.stat().st_size / 1024:.0f} KB")
     return 0
 
