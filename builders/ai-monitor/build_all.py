@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
 """build_all.py — the daily run of the AI Monitor's data files (lab/ai-monitor/*.json).
 
-The page (econvitals.org/lab/ai-monitor/) reads one file per tab. Six of them are fetched, each by
-its own module in `parts/`, and this program runs those six in a fixed order:
+The page (econvitals.org/lab/ai-monitor/) reads one file per tab. Five of them are fetched, each by
+its own module in `parts/`, and this program runs those five in a fixed order (no part reads another
+part's file, so the order is only for a steady log):
 
     part       writes                         needs
-    markets    lab/ai-monitor/markets.json    `requests`; no key
+    markets    lab/ai-monitor/markets.json    `requests`; BEA_API_KEY (the stock-market-value series
+                                              is the Federal Reserve's Z.1 over BEA's GDP)
     workers    lab/ai-monitor/jobs.json       nothing (adds Indeed's tracker to the survey file the
                                               monthly Mac step commits; never changes the survey part)
     invest     lab/ai-monitor/invest.json     EIA_API_KEY
     prod       lab/ai-monitor/prod.json       `requests`; no key
     booms      lab/ai-monitor/booms.json      `xlrd` (Shiller's .xls); no key
-    overview   lab/ai-monitor/overview.json   BEA_API_KEY; LAST, because it reads markets.json and
-                                              jobs.json as the parts above have just left them
+
+The Overview tab has no file and no part: since 2026-12-10 it draws the other tabs' own charts
+(overview.json and parts/overview.py were retired that day; they are in git history).
 
 It never touches the files that have no part: evidence.json, forecasts.json, voices.json,
 trackers.json (hand-checked content) and roundup.json / roundup/ (a separate weekly job).
@@ -36,15 +39,13 @@ What it promises
     python builders/ai-monitor/build_all.py                  # the daily run
     python builders/ai-monitor/build_all.py --only markets   # one part (repeat --only for more)
     python builders/ai-monitor/build_all.py --check          # build everything, write nothing
-    python builders/ai-monitor/build_all.py --site ../site   # also copy the six files into a site
+    python builders/ai-monitor/build_all.py --site ../site   # also copy the five files into a site
                                                              # checkout's lab/ai-monitor/ (its fallback copies)
     python builders/ai-monitor/build_all.py --only prod --site ../site   # with --only, copies ONLY that
                                                              # part's file (the others are left alone)
 
 Keys come from the environment (repository secrets in the Action); for a run on a Mac the parts
 that need one also read ~/.config/macro-dashboard/.env themselves. No key is ever printed.
-With --check, `overview` reads markets.json and jobs.json as they are on disk, not as this run
-would have written them.
 """
 from __future__ import annotations
 
@@ -63,7 +64,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 PARTS_DIR = HERE / "parts"
 
-# Fixed order; overview last. `indent` is how each part's own command writes its file, kept so a
+# Fixed order. `indent` is how each part's own command writes its file, kept so a
 # hand run of a part and the daily run produce the same bytes.
 PARTS = [
     {"name": "markets", "indent": None},
@@ -71,7 +72,6 @@ PARTS = [
     {"name": "invest", "indent": None},
     {"name": "prod", "indent": 1},
     {"name": "booms", "indent": None},
-    {"name": "overview", "indent": None},
 ]
 NAMES = [p["name"] for p in PARTS]
 PART_LIMIT_S = 15 * 60          # one part may not hold the run longer than this
@@ -217,7 +217,7 @@ def invalid_files() -> list[str]:
 
 
 def copy_to_site(site: Path, names) -> None:
-    """Copy the files of the parts this run was asked for (all six without --only) — never another
+    """Copy the files of the parts this run was asked for (all five without --only) — never another
     part's file, which someone else may be working on in that site checkout."""
     for f in all_outputs(names):
         if not f.exists():
@@ -232,12 +232,12 @@ def copy_to_site(site: Path, names) -> None:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="Run the AI Monitor's data parts (overview last).")
+    ap = argparse.ArgumentParser(description="Run the AI Monitor's five data parts.")
     ap.add_argument("--only", action="append", choices=NAMES, metavar="PART",
                     help=f"run only this part (repeatable): {', '.join(NAMES)}")
     ap.add_argument("--check", action="store_true", help="build, report, write nothing")
     ap.add_argument("--strict", action="store_true", help="exit 1 when any part FAILED")
-    ap.add_argument("--site", type=Path, help="also copy the files of the parts run (all six without --only) into this site checkout")
+    ap.add_argument("--site", type=Path, help="also copy the files of the parts run (all five without --only) into this site checkout")
     a = ap.parse_args(argv)
 
     todo = [p for p in PARTS if not a.only or p["name"] in a.only]
