@@ -26,6 +26,19 @@ adoption and usage sources, each from its publisher:
              The index begins in July 2023 on Ramp's page; FRED's copy is dated from January
              2023 with six empty rows. Ramp's four size groups keep Ramp's names, and the note
              under the chart says which FRED names correspond (`RAMP_SIZES`).
+  atlas      Google's AI & Economy ATLAS v1.0 (ai.google/economy/atlas, CC BY 4.0; added 2026-12-10): from
+             the occupations file in its 42 KB zip, for the United States by major occupation group, the
+             share of work interactions that ask for a whole task to be done (`full_automation_pct`) and
+             the share that are non-routine cognitive work (`non_routine_cognitive_pct`), with the
+             all-countries figures beside them. A first edition, from a sample of use of the Gemini App,
+             Google AI Mode and the Gemini API in April 2026; Workspace and enterprise use are not in
+             it. Google leaves a cell blank where the sample is too small, and so does this file. Three
+             headline figures from the paper are carried as dated text (`ATLAS_DATED`), read in the
+             paper itself. The zip's state map and household time-use files are not used.
+  productivity   One number, from the Bureau of Labor Statistics' flat file (download.bls.gov, never the
+             API): the growth of nonfarm business output per hour from 2007 Q4 to 2019 Q4, percent a
+             year, unrounded (`pace_2007q4_2019q4`). The tab sets growth since the benchmark against it.
+             Until 2026-12-10 the Overview part computed it; that part was retired.
   dated      Survey figures quoted from named public pages with their dates (the page marks these
              with a diamond): the Real-Time Population Survey tracker, Gallup, Pew. Typed in below
              from the pages as read on the `checked` date; nothing here scrapes them.
@@ -37,7 +50,8 @@ reading, which is what the page measures it from under either setting, and says 
 A FAILED SOURCE IS CARRIED FORWARD AND SAID SO. Each block is fetched on its own; when one fails
 its last published block is kept from the existing output and the failure is written to
 `meta.warnings` (the page prints its as-of dates from each block, so a stale block shows its own
-date). A source that fails with nothing to carry forward raises. `build()` returns the object;
+date). A source that fails with nothing to carry forward raises — except `atlas` and
+`productivity` (added later; the page draws without either), which are then left out with a warning. `build()` returns the object;
 running the file writes it.
 
     python builders/ai-monitor/parts/prod.py                 # write lab/ai-monitor/prod.json here
@@ -473,6 +487,104 @@ def build_openai() -> dict:
             "topics": {"quarter": last, "first_quarter": first, "rows": topics}}
 
 
+# ── Google's AI & Economy ATLAS ─────────────────────────────────────────────────────────────────
+ATLAS_ZIP = "https://ai.google/economy/atlas/embed-report-2026/atlas2026/data/atlas_v1_public_data.zip"
+ATLAS_PAGE = "https://ai.google/economy/atlas/"
+ATLAS_PAPER = "https://ai.google/static/documents/GoogleATLASv1.pdf"
+ATLAS_ARXIV = "https://arxiv.org/abs/2608.00038"
+ATLAS_FILE = "atlas_v1_work_occupations.csv"
+# The 22 major groups of the 2018 Standard Occupational Classification (BLS), named as the Anthropic block names them.
+SOC_MAJOR = {
+    "11": "Management", "13": "Business and Financial Operations", "15": "Computer and Mathematical",
+    "17": "Architecture and Engineering", "19": "Life, Physical, and Social Science", "21": "Community and Social Service",
+    "23": "Legal", "25": "Educational Instruction and Library", "27": "Arts, Design, Entertainment, Sports, and Media",
+    "29": "Healthcare Practitioners and Technical", "31": "Healthcare Support", "33": "Protective Service",
+    "35": "Food Preparation and Serving Related", "37": "Building and Grounds Cleaning and Maintenance",
+    "39": "Personal Care and Service", "41": "Sales and Related", "43": "Office and Administrative Support",
+    "45": "Farming, Fishing, and Forestry", "47": "Construction and Extraction", "49": "Installation, Maintenance, and Repair",
+    "51": "Production", "53": "Transportation and Material Moving",
+}
+# Headline figures (◇), each read in the paper's executive summary and Section 3 on `checked`. The numbers are
+# the paper's own; the first is for U.S. employment, the other two are measured across all countries.
+ATLAS_DATED = {
+    "checked": "2026-12-10",
+    "items": [
+        {"id": "atlas-employment", "text": "Share of total U.S. employment in the occupations where Google observed AI use", "value": "just above 88%",
+         "source": "Google, AI & Economy ATLAS v1.0", "url": ATLAS_PAPER, "date": "2026-07-23",
+         "note": "Those occupations are over 68% of all detailed occupations, counted across all countries."},
+        {"id": "atlas-tasks", "text": "Share of an occupation’s tasks for which AI is used, in the median occupation with any AI use", "value": "21%",
+         "source": "Google, AI & Economy ATLAS v1.0", "url": ATLAS_PAPER, "date": "2026-07-23",
+         "note": "Measured across all countries, not for the United States alone."},
+        {"id": "atlas-automation", "text": "Share of AI conversations in non-routine cognitive work that try to automate a task end to end", "value": "less than 10%",
+         "source": "Google, AI & Economy ATLAS v1.0", "url": ATLAS_PAPER, "date": "2026-07-23",
+         "note": "For routine cognitive work the paper puts it at more than a quarter."},
+    ],
+}
+
+
+def build_atlas() -> dict:
+    blob = _get(ATLAS_ZIP, headers=BROWSER, timeout=120).content
+    z = zipfile.ZipFile(io.BytesIO(blob))
+    if ATLAS_FILE not in z.namelist():
+        raise RuntimeError(f"the ATLAS zip has no {ATLAS_FILE} (it holds {z.namelist()})")
+    rows = list(csv.DictReader(io.StringIO(z.read(ATLAS_FILE).decode("utf-8-sig"))))
+    need = {"geographic_region", "soc_code", "full_automation_pct", "non_routine_cognitive_pct"}
+    if not rows or not need <= set(rows[0]):
+        raise RuntimeError(f"{ATLAS_FILE}: columns changed ({sorted(rows[0]) if rows else 'no rows'})")
+
+    def num(v):
+        try:
+            return round(float(v), 2)
+        except (TypeError, ValueError):
+            return None                               # a blank cell: suppressed by Google for too little data
+
+    major = {(r["geographic_region"].strip(), r["soc_code"].strip()[:2]): r for r in rows if r["soc_code"].strip().endswith("-0000")}
+    groups = []
+    for code, name in SOC_MAJOR.items():
+        us, gl = major.get(("US", code)), major.get(("GLOBAL", code))
+        if not us:
+            continue
+        groups.append({"soc": f"{code}-0000", "group": name,
+                       "full_automation": num(us["full_automation_pct"]), "non_routine_cognitive": num(us["non_routine_cognitive_pct"]),
+                       "global_full_automation": num(gl["full_automation_pct"]) if gl else None,
+                       "global_non_routine_cognitive": num(gl["non_routine_cognitive_pct"]) if gl else None})
+    if len(groups) < 20 or sum(g["full_automation"] is not None for g in groups) < 12:
+        raise RuntimeError(f"{ATLAS_FILE}: only {len(groups)} U.S. major occupation groups, or too few with a figure")
+    bad = [g["soc"] for g in groups for k in ("full_automation", "non_routine_cognitive") if g[k] is not None and not 0 <= g[k] <= 100]
+    if bad:
+        raise RuntimeError(f"{ATLAS_FILE}: a share outside 0–100 for {bad}")
+    stamp = z.getinfo(ATLAS_FILE).date_time
+    return {"version": "v1.0", "credit": "Google, AI & Economy ATLAS v1.0", "license": "CC BY 4.0",
+            "page": ATLAS_PAGE, "paper": ATLAS_PAPER, "arxiv": ATLAS_ARXIV, "data": ATLAS_ZIP, "paper_date": "2026-07-23",
+            "sample": "2026-04-01", "file_date": f"{stamp[0]}-{stamp[1]:02d}-{stamp[2]:02d}",
+            "surfaces": ["Gemini App", "Google AI Mode", "Gemini API"],
+            "groups": groups, "not_published": [g["soc"] for g in groups if g["full_automation"] is None],
+            "dated": ATLAS_DATED}
+
+
+# ── productivity: the 2007–2019 pace, unrounded ─────────────────────────────────────────────────
+BLS_PR = "https://download.bls.gov/pub/time.series/pr/pr.data.1.AllData"
+BLS_PR_SERIES = "PRS85006093"                        # nonfarm business, output per hour, index
+
+
+def build_productivity() -> dict:
+    idx = {}
+    for line in _get(BLS_PR, timeout=180).text.splitlines()[1:]:
+        p = line.split("\t")
+        if len(p) >= 4 and p[0].strip() == BLS_PR_SERIES and re.fullmatch(r"Q0[1-4]", p[2].strip()):
+            try:
+                idx[(int(p[1]), int(p[2].strip()[2]))] = float(p[3])
+            except ValueError:
+                pass
+    a, b = idx.get((2007, 4)), idx.get((2019, 4))
+    if not a or not b:
+        raise RuntimeError(f"BLS {BLS_PR_SERIES}: no index for 2007 Q4 or 2019 Q4")
+    last = max(idx)
+    return {"pace_2007q4_2019q4": round(100 * ((b / a) ** (1 / 12) - 1), 4), "series": BLS_PR_SERIES,
+            "source": "Bureau of Labor Statistics, Productivity and Costs", "page": "https://www.bls.gov/productivity/",
+            "through": f"{last[0]}-{3 * last[1] - 2:02d}-01"}
+
+
 # ── dated text (◇): quoted from the named page, as read on `checked` ────────────────────────────
 DATED = {
     "checked": "2026-12-08",
@@ -509,11 +621,16 @@ def build() -> dict:
             prev = {}
     warnings, out = [], {}
     parts = [("btos", build_btos), ("ramp", build_ramp),
-             ("anthropic", lambda: build_anthropic(prev.get("anthropic"))), ("openai", build_openai)]
+             ("anthropic", lambda: build_anthropic(prev.get("anthropic"))), ("openai", build_openai),
+             ("atlas", build_atlas), ("productivity", build_productivity)]
+    optional = {"atlas", "productivity"}             # the page draws without either: never a reason to fail the file
     for name, fn in parts:
         try:
             out[name] = fn()
         except Exception as e:                      # carry the last published block forward, and say so
+            if name not in prev and name in optional:
+                warnings.append(f"{name}: not built ({type(e).__name__}: {e}) and nothing published to carry forward")
+                continue
             if name not in prev:
                 raise RuntimeError(f"{name}: {e} (and nothing published to carry forward)") from e
             out[name] = prev[name]
@@ -541,7 +658,8 @@ def build() -> dict:
         "warnings": warnings,
         "asof": {"btos": out["btos"]["asof"], "ramp": out["ramp"]["asof"],
                  "anthropic": out["anthropic"]["month"], "openai": out["openai"]["asof"],
-                 "dated": DATED["checked"]},
+                 "dated": DATED["checked"],
+                 **({"atlas": out["atlas"]["sample"]} if "atlas" in out else {})},
         "stamps": {"anthropic": out["anthropic"]["release"]},
     }
     return out
