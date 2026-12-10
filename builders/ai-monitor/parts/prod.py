@@ -332,6 +332,9 @@ NAICS_2022_TO_2017 = {"513": "511", "516": "515"}
 # shorter names for the chart's labels and table (BLS's own name is kept beside it in the file)
 SHORT = {"5415": "Computer systems design", "0518": "Data processing and information services",
          "0511": "Publishing, including software", "5250": "Computer and electronic products"}
+# and shorter still, for the labels on a phone
+SHORTER = {"5415": "Computer systems design", "0518": "Data processing", "0511": "Publishing and software",
+           "5250": "Computers and electronics"}
 
 
 def _naics_list(name):
@@ -414,7 +417,7 @@ def build_industry() -> dict:
         if 2019 not in d or 2007 not in d or last <= 2019:
             raise RuntimeError(f"BLS industry accounts: {c} lacks 2007, 2019 or a later year")
         name = mp["sector"][c]["sector_name"]
-        rows.append({"code": c, "name": SHORT.get(c) or re.sub(r"\s*\(NAICS [^)]*\)", "", name), "bls_name": name,
+        rows.append({"code": c, "name": SHORT.get(c) or re.sub(r"\s*\(NAICS [^)]*\)", "", name), "bls_name": name, **({"short": SHORTER[c]} if c in SHORTER else {}),
                      "naics": ", ".join(codes[c]) if len(codes[c]) <= 4 else f"{codes[c][0]}–{codes[c][-1]}",
                      "payroll_industries": a["n"], "jobs_2019": round(a["jobs"], 1),
                      "exposure": round(a["g"] / a["jobs"], 4), "felten": round(a["f"] / a["jobs"], 4),
