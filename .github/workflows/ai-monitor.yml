@@ -2,8 +2,8 @@ name: AI Monitor refresh
 
 # Daily refresh of the AI Monitor's fetched data files (the page rebuilt on 2026-12-08):
 #   lab/ai-monitor/markets.json, jobs.json, invest.json, prod.json, use.json, booms.json
-#   lab/ai-revenue-calculator/data.json (the standalone required-revenue calculator; written by the
-#   markets part beside markets.json)
+#   lab/ai-monitor-future/revenue.json (the required-revenue calculator on the Lab page “Future AI Monitor”;
+#   written by the markets part beside markets.json; lab/ai-revenue-calculator/data.json until 2026-12-10)
 # builders/ai-monitor/build_all.py runs one module per file (builders/ai-monitor/parts/) in a fixed
 # order. (The Overview tab has had no file of its own since 2026-12-10: it draws the other tabs'
 # charts, and overview.json and its part were retired.) One part failing never
@@ -62,7 +62,7 @@ jobs:
           # (A file that does not exist yet is skipped rather than failing the step.)
           for f in lab/ai-monitor/markets.json lab/ai-monitor/jobs.json lab/ai-monitor/invest.json \
                    lab/ai-monitor/prod.json lab/ai-monitor/use.json lab/ai-monitor/booms.json \
-                   lab/ai-revenue-calculator/data.json; do
+                   lab/ai-monitor-future/revenue.json; do
             [ -e "$f" ] && git add "$f"
           done
           git diff --cached --quiet && { echo "no changes"; exit 0; }

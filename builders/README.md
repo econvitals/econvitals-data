@@ -16,7 +16,7 @@ housing-monitor describe how it worked.
 | central-bank-stance | tools/central-bank-stance/data.json | every 3 hours (:10) | FRED_API_KEY (fallback only: the Fed's target range is read off the Board's own page) |
 | fed-dot-plot | tools/fed-dot-plot/data.json | Wed/Thu/Sun 20:30 UTC | FRED_API_KEY (fallback only: the realized rate is read from the Board's own pages) |
 | trend-gaps-industries | tools/trend-gaps/industries.json | twice a day (13:50, 18:50 UTC); rebuilds only when BLS's files are new | none (BLS's flat files are public) |
-| ai-monitor | lab/ai-monitor/markets.json, jobs.json, invest.json, prod.json, use.json, booms.json; lab/ai-revenue-calculator/data.json | daily 23:00 UTC | BEA_API_KEY |
+| ai-monitor | lab/ai-monitor/markets.json, jobs.json, invest.json, prod.json, use.json, booms.json; lab/ai-monitor-future/revenue.json | daily 23:00 UTC | BEA_API_KEY |
 | how-americans-are-doing | lab/how-americans-are-doing/data.json | monthly, 1st 12:00 UTC | FRED_API_KEY |
 | poverty-safety-net | lab/poverty-safety-net/data.json | monthly, 3rd 08:30 UTC | CENSUS_API_KEY |
 
@@ -32,7 +32,7 @@ is what the Action runs:
 
 | Part | Writes | Reads | Needs |
 |:---:|:---:|:---:|:---:|
-| `markets` | `markets.json`, and `lab/ai-revenue-calculator/data.json` for the standalone required-revenue calculator | SEC EDGAR company facts, Nasdaq’s historical quotes (Yahoo’s chart file only if Nasdaq fails), the Federal Reserve’s Z.1 files, BEA (API: GDP, for the stock-market-value series), Epoch AI, this repo’s `data/predictions-spotlight.json` | `requests`, `BEA_API_KEY` |
+| `markets` | `markets.json`, and `lab/ai-monitor-future/revenue.json` for the required-revenue calculator (on the Lab page “Future AI Monitor”) | SEC EDGAR company facts, Nasdaq’s historical quotes (Yahoo’s chart file only if Nasdaq fails), the Federal Reserve’s Z.1 files, BEA (API: GDP, for the stock-market-value series), Epoch AI, this repo’s `data/predictions-spotlight.json` | `requests`, `BEA_API_KEY` |
 | `workers` | `jobs.json` (only its `postings` block) | Indeed Hiring Lab’s AI tracker | nothing |
 | `invest` | `invest.json` | BEA’s NIPA flat file (technology investment and GDP in current dollars) | nothing |
 | `prod` | `prod.json` | see the part’s docstring (productivity; “who is using AI” moved to `use` on 2026-12-10) | `requests` |

@@ -9,7 +9,7 @@ another part's file, so the order is only for a steady log):
     markets    lab/ai-monitor/markets.json    `requests`; BEA_API_KEY (the stock-market-value series
                and, for the standalone          is the Federal Reserve's Z.1 over BEA's GDP)
                required-revenue calculator,
-               lab/ai-revenue-calculator/data.json
+               lab/ai-monitor-future/revenue.json
     workers    lab/ai-monitor/jobs.json       nothing (adds Indeed's tracker to the survey file the
                                               monthly Mac step commits; never changes the survey part)
     invest     lab/ai-monitor/invest.json     nothing (BEA's quarterly flat file; no key)
@@ -25,7 +25,7 @@ A PART THAT WRITES A SECOND FILE names it in `EXTRA`, beside `OUT` and `build()`
 
     OUT = "lab/ai-monitor/markets.json"
     def build() -> dict: ...
-    EXTRA = {"lab/ai-revenue-calculator/data.json": calculator}   # calculator(obj) -> dict
+    EXTRA = {"lab/ai-monitor-future/revenue.json": calculator}   # calculator(obj) -> dict
 
 Each function in EXTRA is given the object build() just returned and returns the second file's
 object. It is checked and written by the same rules as the main file (strict JSON; rewritten only

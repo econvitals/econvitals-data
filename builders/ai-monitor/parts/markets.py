@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """markets.py: the data behind the Markets tab of the AI Monitor (lab/ai-monitor/markets.json) and behind
-the standalone page "What revenue would pay for the AI spending?" (lab/ai-revenue-calculator/data.json).
+the required-revenue calculator on the Lab page "Future AI Monitor" (lab/ai-monitor-future/revenue.json; it was
+lab/ai-revenue-calculator/data.json until 2026-12-10).
 
     python builders/ai-monitor/parts/markets.py            # build and write both files (this repo's copies)
     python builders/ai-monitor/parts/markets.py --check    # build, print the self-checks, write nothing
@@ -96,7 +97,7 @@ import requests
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent.parent                      # builders/ai-monitor/parts -> repo root
 OUT = "lab/ai-monitor/markets.json"
-CALC_OUT = "lab/ai-revenue-calculator/data.json"        # the standalone calculator page's own file
+CALC_OUT = "lab/ai-monitor-future/revenue.json"          # the calculator's own file (Lab page "Future AI Monitor")
 UA = "Econvitals/1.0 (+https://econvitals.org; feedback@econvitals.org)"   # the SEC requires a contact
 BROWSER_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36"
 BASE = "2022-11-30"                                   # the day ChatGPT was released
@@ -1302,7 +1303,7 @@ def calculator(obj: dict) -> dict:
 
 
 # build_all.py writes this second file by the same rules as OUT, and reports on it under --check.
-EXTRA = {"lab/ai-revenue-calculator/data.json": calculator}
+EXTRA = {CALC_OUT: calculator}
 
 
 def main() -> int:
