@@ -4,7 +4,7 @@
     python builders/ai-monitor/parts/markets.py            # build and write both copies' worth (this repo's file)
     python builders/ai-monitor/parts/markets.py --check    # build, print the self-checks, write nothing
 
-Standalone: the standard library plus `requests`. No keys, no secrets. Exposes OUT and build() for the
+Standalone: the standard library plus `requests`. One key, BEA_API_KEY, for section 5 only (never printed). Exposes OUT and build() for the
 daily Action (the lead wires it in; this file never edits a workflow).
 
 FOUR SECTIONS, each built on its own. A section whose source fails is carried forward from the published
@@ -47,6 +47,15 @@ file and named in meta.warnings; the run fails only when a section fails AND the
 3. revenue      Epoch AI's open "AI companies" data (CC BY): reported annualized revenue of the model
                 companies, each with the source Epoch cites.
 4. predictions  The AI contracts already in this repo's data/predictions-spotlight.json.
+5. stock_value  The market value of all U.S. corporate stock as a percent of GDP, quarterly since 1990: the
+                Federal Reserve's Financial Accounts (the same zip of the current Z.1 release that section 1
+                reads) over the Bureau of Economic Analysis's nominal GDP (NIPA Table 1.1.5, its API). A
+                chart-file-shaped object, drawn on the Markets tab and as one of the Overview's key charts
+                (the tab's KEY['stock-value']). Until 2026-12-10 the Overview part built this series as its
+                `stocks` row; it was moved here unchanged when that part was retired, and checked against
+                the last file that part published, quarter by quarter. This is the one section that needs
+                a key: BEA_API_KEY, from the environment or, on a Mac, ~/.config/macro-dashboard/.env.
+                Without it the section is carried forward and the reason is in meta.warnings.
 """
 from __future__ import annotations
 
@@ -55,6 +64,7 @@ import csv
 import datetime as dt
 import io
 import json
+import os
 import re
 import sys
 import time
@@ -249,13 +259,23 @@ def interp(pts: list, day: str) -> float:
     return pts[-1][1]
 
 
+_Z1: dict = {}
+
+
+def z1_zip() -> zipfile.ZipFile:
+    """The Board's zip of CSVs for its current Z.1 release, downloaded once a run (sections 1 and 5 read it)."""
+    if "zip" not in _Z1:
+        _Z1["zip"] = http_get(Z1_ZIP, timeout=240)
+    return zipfile.ZipFile(io.BytesIO(_Z1["zip"]))
+
+
 def z1_market() -> list:
     """[(quarter-end ISO day, $ billions)]: U.S. public companies' equity (LM883164115) less shares
     issued by closed-end funds (LM554090005) and exchange-traded funds (LM564090005), from table F51_1_s
     of the Board's zip of CSVs for the current release. The post subtracts LM693164105, a slightly wider
     total of fund-issued shares that is in no table of the zip (2026 Q2: $16.6 trillion against $16.0
     trillion here), so this market total runs under 1 percent above the post's; the self-check allows it."""
-    z = zipfile.ZipFile(io.BytesIO(http_get(Z1_ZIP, timeout=240)))
+    z = z1_zip()
     rows = [r for r in csv.reader(io.StringIO(z.read("csv/F51_1_s.csv").decode("utf-8", "replace"))) if r]
     head = [h.strip().strip('"') for h in rows[0]]
     codes = ["LM883164115.Q", "LM554090005.Q", "LM564090005.Q"]
@@ -737,8 +757,125 @@ def build_predictions(warnings: list) -> dict:
                       for p in picks]}
 
 
+# ═══ 5. The value of U.S. stocks relative to GDP ═════════════════════════════════════════════════════
+BEA_API = "https://apps.bea.gov/api/data/"
+BEA_PAGE = "https://www.bea.gov/itable/national-gdp-and-personal-income"
+STOCK_FROM = "1990-01-01"                             # where the published chart has always begun
+
+
+def env_key(name: str) -> str:
+    v = os.environ.get(name, "").strip()
+    if v:
+        return v
+    f = Path.home() / ".config" / "macro-dashboard" / ".env"
+    if f.exists():
+        for line in f.read_text().splitlines():
+            if line.startswith(name + "="):
+                return line.split("=", 1)[1].strip().strip('"').strip("'")
+    raise RuntimeError(f"{name} is not set")
+
+
+def gdp_nominal() -> dict:
+    """{first month of the quarter: nominal GDP, $ millions at an annual rate}: BEA NIPA Table 1.1.5, the
+    line named exactly "Gross domestic product" (line 1), every quarter."""
+    params = {"UserID": env_key("BEA_API_KEY"), "method": "GetData", "datasetname": "NIPA", "TableName": "T10105",
+              "Frequency": "Q", "Year": "ALL", "ResultFormat": "JSON"}
+    last = None
+    for attempt in range(3):
+        try:
+            r = requests.get(BEA_API, params=params, headers={"User-Agent": UA}, timeout=90)
+            data = r.json()["BEAAPI"]["Results"]["Data"]
+            break
+        except Exception as e:                              # noqa: BLE001 — never the URL: it holds the key
+            last = type(e).__name__
+            time.sleep(2 * (attempt + 1))
+    else:
+        raise RuntimeError(f"BEA Table 1.1.5 could not be read ({last})")
+    lines = sorted({int(r["LineNumber"]) for r in data if r["LineDescription"].strip().lower() == "gross domestic product"})
+    if not lines:
+        raise RuntimeError("BEA Table 1.1.5: no line named Gross domestic product")
+    out = {}
+    for r in data:
+        if int(r["LineNumber"]) == lines[0]:
+            y, q = r["TimePeriod"].split("Q")
+            out[f"{y}-{3 * int(q) - 2:02d}-01"] = float(r["DataValue"].replace(",", ""))
+    if len(out) < 200:
+        raise RuntimeError(f"BEA Table 1.1.5: only {len(out)} quarters of GDP")
+    return out
+
+
+def z1_stock_value() -> tuple:
+    """({first month of the quarter: $ millions}, the release's date): the market value of all U.S.
+    corporate stock, from table F51_1_s of the current Z.1 release: equities issued by nonfinancial
+    corporations (LM103164105) plus those issued by domestic financial sectors (LM793164105), less
+    closed-end funds (LM554090005) and exchange-traded funds (LM564090005), whose shares are claims on
+    other stock. Privately held companies are in it. A quarter with a blank cell is skipped."""
+    z = z1_zip()
+    name = "csv/F51_1_s.csv"
+    rows = [r for r in csv.reader(io.StringIO(z.read(name).decode("utf-8", "replace"))) if r]
+    head = [h.strip().strip('"') for h in rows[0]]
+    plus, minus = ["LM103164105.Q", "LM793164105.Q"], ["LM554090005.Q", "LM564090005.Q"]
+    missing = [c for c in plus + minus if c not in head]
+    if missing:
+        raise RuntimeError(f"Z.1 zip, table F51_1_s: series not found: {missing}")
+    jp, jm = [head.index(c) for c in plus], [head.index(c) for c in minus]
+    out = {}
+    for r in rows[1:]:
+        m = re.fullmatch(r"(\d{4}):Q([1-4])", r[0].strip())
+        if not m:
+            continue
+        try:
+            v = sum(float(r[k]) for k in jp) - sum(float(r[k]) for k in jm)
+        except (ValueError, IndexError):
+            continue
+        out[f"{m.group(1)}-{3 * int(m.group(2)) - 2:02d}-01"] = v
+    if len(out) < 200:
+        raise RuntimeError(f"Z.1: only {len(out)} quarters of corporate equities")
+    stamp = z.getinfo(name).date_time
+    return out, f"{stamp[0]}-{stamp[1]:02d}-{stamp[2]:02d}"
+
+
+def build_stock_value(warnings: list) -> dict:
+    val, released = z1_stock_value()
+    gdp = gdp_nominal()
+    # a quarter is in the series only when BOTH a market value and GDP exist for it (no GDP carried forward)
+    pts = [(q, 100 * val[q] / gdp[q]) for q in sorted(val) if q in gdp and q >= STOCK_FROM]
+    if len(pts) < 140 or pts[0][0] != STOCK_FROM:
+        raise RuntimeError(f"stock value: {len(pts)} quarters from {pts[0][0] if pts else 'nothing'}; needed from {STOCK_FROM}")
+    by = dict(pts)
+    y2019 = [by[q] for q in ("2019-01-01", "2019-04-01", "2019-07-01", "2019-10-01") if q in by]
+    if len(y2019) != 4 or "2022-10-01" not in by:
+        raise RuntimeError("stock value: 2019 or 2022 Q4 is missing")
+    rel = dt.date.fromisoformat(released)
+    data = [{"date": d, "value": round(v, 2)} for d, v in pts]
+    hi = max(pts, key=lambda x: x[1])
+    return {
+        "slug": "aim-stock-value-gdp", "title": "The Value of U.S. Stocks Relative to GDP",
+        "type": "line", "freq": "quarterly", "start_date": STOCK_FROM, "units": "Percent of GDP",
+        "source": "Federal Reserve Board, Financial Accounts of the United States; Bureau of Economic Analysis; Econvitals calculations.",
+        "sourceUrl": Z1_PAGE, "source_url": Z1_PAGE,
+        "note": ("End-of-quarter market value of the stock of all U.S. corporations, privately held companies included and "
+                 "shares of closed-end and exchange-traded funds left out, divided by GDP. The Federal Reserve publishes "
+                 "each quarter about ten weeks after it ends; this reading is from its release of "
+                 f"{rel.strftime('%B')} {rel.day}, {rel.year}."),
+        "date_col": "date", "series": [{"col": "value", "label": "Stock-market value", "style": "solid"}], "columns": ["value"],
+        "data": data, "latest": {"value": {"date": data[-1]["date"], "value": data[-1]["value"]}},
+        # the page's two benchmarks, from the unrounded readings: the average of 2019's four quarters, and 2022 Q4
+        "bases": {"2019": {"level": round(sum(y2019) / 4, 4), "from": "2019-01-01", "to": "2019-10-01", "n": 4},
+                  "2022": {"level": round(by["2022-10-01"], 4), "from": "2022-10-01", "to": "2022-10-01", "n": 1}},
+        "high": {"date": hi[0], "value": round(hi[1], 2)},
+        "released": released,
+        "sources": [{"name": "Federal Reserve, Financial Accounts of the United States (Z.1)", "url": Z1_PAGE},
+                    {"name": "Bureau of Economic Analysis, national income and product accounts", "url": BEA_PAGE}],
+    }
+
+
 # ═══ the whole file ══════════════════════════════════════════════════════════════════════════════════
-SECTIONS = {"seven": build_seven, "financing": build_financing, "revenue": build_revenue, "predictions": build_predictions}
+SECTIONS = {"seven": build_seven, "financing": build_financing, "revenue": build_revenue, "predictions": build_predictions,
+            "stock_value": build_stock_value}
+
+
+OPTIONAL = {"stock_value"}      # a section the file can be published without: nothing else on the tab reads it
 
 
 def build() -> dict:
@@ -757,6 +894,9 @@ def build() -> dict:
             out[name] = fn(warnings)
         except Exception as e:                              # noqa: BLE001
             if name not in prev:
+                if name in OPTIONAL:                        # the page leaves that one chart out; the rest stands
+                    warnings.append(f"{name}: not built ({type(e).__name__}: {e}) and there is no earlier copy to show")
+                    continue
                 raise
             out[name] = prev[name]
             carried.append(name)
@@ -779,6 +919,9 @@ def main() -> int:
     print(f"financing {f['as_of']}: {f['flows']['data'][-1]} totals {f['totals']}")
     print(f"revenue: {[(c['name'], c['latest']['value'], c['latest']['date']) for c in obj['revenue']['companies']]} total {obj['revenue']['total']['value']}")
     print(f"predictions: {[(p['question'], p['prob']) for p in obj['predictions']['picks']]}")
+    sv = obj.get("stock_value")
+    if sv:
+        print(f"stock value: {sv['data'][0]} … {sv['data'][-1]} bases {sv['bases']} high {sv['high']} released {sv['released']}")
     for w in obj["meta"]["warnings"]:
         print("WARNING", w)
     if "--check" not in sys.argv:
