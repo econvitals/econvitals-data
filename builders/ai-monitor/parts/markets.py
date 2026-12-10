@@ -1269,8 +1269,9 @@ def write_calculator(obj: dict) -> bool:
 def build() -> dict:
     """The object to write to OUT. A failed section is carried from the published file and named in
     meta.warnings; with nothing to carry, the failure is raised (an optional section is left out instead).
-    Also builds the calculator page's object and, unless the command line holds --check, writes it to
-    CALC_OUT; a failure there is a warning in this file's meta and never stops the Markets tab's file."""
+    Also builds the calculator page's object (kept in _CALC; build_all.py writes it through EXTRA below,
+    and a run of this file alone writes it in main()); a failure there is a warning in this file's meta
+    and never stops the Markets tab's file."""
     prev = _read(REPO / OUT)
     warnings, carried, out = [], [], {}
     for name, fn in SECTIONS.items():
@@ -1288,12 +1289,20 @@ def build() -> dict:
     _CALC.clear()
     try:
         _CALC.update(build_calculator(out["financing"], "financing" in carried, prev))
-        if "--check" not in sys.argv and write_calculator(_CALC):
-            print("wrote", REPO / CALC_OUT)
     except Exception as e:                                  # noqa: BLE001
         warnings.append(f"calculator file: not rebuilt ({type(e).__name__}: {e}); the last published one stands")
     out["meta"] = {"built": _stamp(), "carried": carried, "warnings": warnings}
     return out
+
+
+def calculator(obj: dict) -> dict:
+    """The calculator page's object from the build() that just ran. When it could not be built, the
+    published file is handed back unchanged, so nothing is rewritten (the warning is in OUT's meta)."""
+    return dict(_CALC) if _CALC else _read(REPO / CALC_OUT)
+
+
+# build_all.py writes this second file by the same rules as OUT, and reports on it under --check.
+EXTRA = {"lab/ai-revenue-calculator/data.json": calculator}
 
 
 def main() -> int:
@@ -1329,6 +1338,8 @@ def main() -> int:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":"), allow_nan=False) + "\n")
         print("wrote", path, f"{path.stat().st_size / 1024:.0f} KB")
+        if _CALC and write_calculator(_CALC):
+            print("wrote", REPO / CALC_OUT)
     return 0
 
 
