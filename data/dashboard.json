@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generated_at": "2026-12-10T13:49:08+00:00",
+    "generated_at": "2026-12-10T13:56:31+00:00",
     "run_date": "2026-12-10",
-    "builder_commit": "97c996493",
+    "builder_commit": "1c68887c1",
     "schema_version": "2.0",
     "source": "The statistical agencies (BEA, BLS, Census, Treasury) and FRED, with Atlanta Fed GDPNow, the New York Fed Staff Nowcast and CME ZQ futures",
     "gdp_quarter": {
@@ -13,7 +13,7 @@
       "in_progress_label": "Q4 2026",
       "in_progress_advance_date": null,
       "source": "store",
-      "as_of": "2026-12-10T08:50:18-05:00"
+      "as_of": "2026-12-10T08:57:20-05:00"
     }
   },
   "sections": {
@@ -68,9 +68,9 @@
         },
         {
           "label": "Core CPI 12-mo",
-          "value": 2.772545,
-          "display": "2.8%",
-          "period": "Oct 2026 (Econvitals estimate)",
+          "value": 2.888099,
+          "display": "2.9%",
+          "period": "Nov 2026",
           "change": null,
           "change_display": null,
           "provenance": "hard"
@@ -117,11 +117,11 @@
         },
         {
           "label": "Brent",
-          "value": 90.5,
-          "display": "$91",
+          "value": 90.330002,
+          "display": "$90",
           "period": "2026-12-10",
-          "change": 48.7,
-          "change_display": "+48.7% YTD",
+          "change": 48.4,
+          "change_display": "+48.4% YTD",
           "provenance": "hard"
         },
         {
@@ -1761,12 +1761,11 @@
         },
         {
           "label": "Real AHE (production/nonsupervisory)",
-          "ann_1": 1.073953,
-          "ann_3": -1.788324,
-          "ann_12": -0.658109,
+          "ann_1": 6.392385,
+          "ann_3": 0.540323,
+          "ann_12": -0.278901,
           "provenance": "hard",
-          "ann_12_est": true,
-          "through": "Oct 2026"
+          "through": "Nov 2026"
         },
         {
           "label": "Atlanta Fed Wage Growth Tracker",
@@ -1793,7 +1792,7 @@
           "provenance": "hard"
         }
       ],
-      "footnote": "Real earnings deflate nominal pay by the CPI: all employees by CPI-U, production and nonsupervisory employees by CPI-W \u2014 the deflators BLS's Real Earnings release uses for each group. \u2020 October 2025 was not collected because of the government shutdown, so 12-month changes marked \u2020 use the average of September and November 2025 as the year-earlier value.",
+      "footnote": "Real earnings deflate nominal pay by the CPI: all employees by CPI-U, production and nonsupervisory employees by CPI-W \u2014 the deflators BLS's Real Earnings release uses for each group.",
       "pce_equivalent": {
         "value": 1.4601,
         "date": "2026-11-01",
@@ -1805,213 +1804,213 @@
       "title": "Inflation",
       "charts": [
         {
-          "title": "Core PCE Inflation",
+          "title": "Core CPI Inflation",
           "sub": "Percent change, annual rate",
           "start": "2024",
           "points": [
             {
               "m": "Jan 2024",
               "date": "2024-01-01",
-              "chg_1m_ann": 5.158957,
-              "chg_3m_ann": 2.957759
+              "chg_1m_ann": 4.392613,
+              "chg_3m_ann": 3.726602
             },
             {
               "m": "Feb 2024",
               "date": "2024-02-01",
-              "chg_1m_ann": 3.715237,
-              "chg_3m_ann": 3.513527
+              "chg_1m_ann": 4.85806,
+              "chg_3m_ann": 4.123845
             },
             {
               "m": "Mar 2024",
               "date": "2024-03-01",
-              "chg_1m_ann": 4.492327,
-              "chg_3m_ann": 4.45384
+              "chg_1m_ann": 4.770988,
+              "chg_3m_ann": 4.673692
             },
             {
               "m": "Apr 2024",
               "date": "2024-04-01",
-              "chg_1m_ann": 2.345858,
-              "chg_3m_ann": 3.513997
+              "chg_1m_ann": 3.295033,
+              "chg_3m_ann": 4.305554
             },
             {
               "m": "May 2024",
               "date": "2024-05-01",
-              "chg_1m_ann": 1.522149,
-              "chg_3m_ann": 2.779182
+              "chg_1m_ann": 1.697951,
+              "chg_3m_ann": 3.247028
             },
             {
               "m": "Jun 2024",
               "date": "2024-06-01",
-              "chg_1m_ann": 2.588919,
-              "chg_3m_ann": 2.151287
+              "chg_1m_ann": 1.118569,
+              "chg_3m_ann": 2.033046
             },
             {
               "m": "Jul 2024",
               "date": "2024-07-01",
-              "chg_1m_ann": 2.023965,
-              "chg_3m_ann": 2.044081
+              "chg_1m_ann": 2.092738,
+              "chg_3m_ann": 1.635631
             },
             {
               "m": "Aug 2024",
               "date": "2024-08-01",
-              "chg_1m_ann": 2.598981,
-              "chg_3m_ann": 2.403602
+              "chg_1m_ann": 3.090527,
+              "chg_3m_ann": 2.097437
             },
             {
               "m": "Sep 2024",
               "date": "2024-09-01",
-              "chg_1m_ann": 3.233706,
-              "chg_3m_ann": 2.617695
+              "chg_1m_ann": 3.748272,
+              "chg_3m_ann": 2.974927
             },
             {
               "m": "Oct 2024",
               "date": "2024-10-01",
-              "chg_1m_ann": 3.495517,
-              "chg_3m_ann": 3.108714
+              "chg_1m_ann": 3.802401,
+              "chg_3m_ann": 3.54656
             },
             {
               "m": "Nov 2024",
               "date": "2024-11-01",
-              "chg_1m_ann": 1.689627,
-              "chg_3m_ann": 2.803185
+              "chg_1m_ann": 3.509019,
+              "chg_3m_ann": 3.686485
             },
             {
               "m": "Dec 2024",
               "date": "2024-12-01",
-              "chg_1m_ann": 2.041619,
-              "chg_3m_ann": 2.405947
+              "chg_1m_ann": 2.262028,
+              "chg_3m_ann": 3.188983
             },
             {
               "m": "Jan 2025",
               "date": "2025-01-01",
-              "chg_1m_ann": 4.044158,
-              "chg_3m_ann": 2.586583
+              "chg_1m_ann": 5.240947,
+              "chg_3m_ann": 3.663479
             },
             {
               "m": "Feb 2025",
               "date": "2025-02-01",
-              "chg_1m_ann": 3.850983,
-              "chg_3m_ann": 3.308301
+              "chg_1m_ann": 3.10014,
+              "chg_3m_ann": 3.526803
             },
             {
               "m": "Mar 2025",
               "date": "2025-03-01",
-              "chg_1m_ann": 1.371728,
-              "chg_3m_ann": 3.081735
+              "chg_1m_ann": 0.832744,
+              "chg_3m_ann": 3.042217
             },
             {
               "m": "Apr 2025",
               "date": "2025-04-01",
-              "chg_1m_ann": 3.705277,
-              "chg_3m_ann": 2.969698
+              "chg_1m_ann": 2.90071,
+              "chg_3m_ann": 2.272704
             },
             {
               "m": "May 2025",
               "date": "2025-05-01",
-              "chg_1m_ann": 2.847108,
-              "chg_3m_ann": 2.636838
+              "chg_1m_ann": 1.577142,
+              "chg_3m_ann": 1.766612
             },
             {
               "m": "Jun 2025",
               "date": "2025-06-01",
-              "chg_1m_ann": 3.046056,
-              "chg_3m_ann": 3.19883
+              "chg_1m_ann": 2.844687,
+              "chg_3m_ann": 2.439018
             },
             {
               "m": "Jul 2025",
               "date": "2025-07-01",
-              "chg_1m_ann": 2.210246,
-              "chg_3m_ann": 2.700517
+              "chg_1m_ann": 3.81539,
+              "chg_3m_ann": 2.741649
             },
             {
               "m": "Aug 2025",
               "date": "2025-08-01",
-              "chg_1m_ann": 2.720848,
-              "chg_3m_ann": 2.658473
+              "chg_1m_ann": 3.780633,
+              "chg_3m_ann": 3.479258
             },
             {
               "m": "Sep 2025",
               "date": "2025-09-01",
-              "chg_1m_ann": 2.821562,
-              "chg_3m_ann": 2.583869
-            },
-            {
-              "m": "Oct 2025",
-              "date": "2025-10-01",
-              "chg_1m_ann": 2.147848,
-              "chg_3m_ann": 2.562989
+              "chg_1m_ann": 2.644814,
+              "chg_3m_ann": 3.412179
             },
             {
               "m": "Nov 2025",
               "date": "2025-11-01",
-              "chg_1m_ann": 1.884523,
-              "chg_3m_ann": 2.283884
+              "chg_1m_ann": null,
+              "chg_3m_ann": 1.639343
             },
             {
               "m": "Dec 2025",
               "date": "2025-12-01",
-              "chg_1m_ann": 3.854048,
-              "chg_3m_ann": 2.625107
+              "chg_1m_ann": 2.830883,
+              "chg_3m_ann": 1.700721
             },
             {
               "m": "Jan 2026",
               "date": "2026-01-01",
-              "chg_1m_ann": 4.847564,
-              "chg_3m_ann": 3.521367
+              "chg_1m_ann": 3.598561,
+              "chg_3m_ann": null
             },
             {
               "m": "Feb 2026",
               "date": "2026-02-01",
-              "chg_1m_ann": 4.107476,
-              "chg_3m_ann": 4.268845
+              "chg_1m_ann": 2.623633,
+              "chg_3m_ann": 3.01684
             },
             {
               "m": "Mar 2026",
               "date": "2026-03-01",
-              "chg_1m_ann": 3.111074,
-              "chg_3m_ann": 4.019603
+              "chg_1m_ann": 2.375008,
+              "chg_3m_ann": 2.864381
             },
             {
               "m": "Apr 2026",
               "date": "2026-04-01",
-              "chg_1m_ann": 3.447874,
-              "chg_3m_ann": 3.554649
+              "chg_1m_ann": 4.61225,
+              "chg_3m_ann": 3.198795
             },
             {
               "m": "May 2026",
               "date": "2026-05-01",
-              "chg_1m_ann": 3.782891,
-              "chg_3m_ann": 3.446916
+              "chg_1m_ann": 2.525925,
+              "chg_3m_ann": 3.166032
             },
             {
               "m": "Jun 2026",
               "date": "2026-06-01",
-              "chg_1m_ann": 1.61121,
-              "chg_3m_ann": 2.942882
+              "chg_1m_ann": -0.199745,
+              "chg_3m_ann": 2.293796
             },
             {
               "m": "Jul 2026",
               "date": "2026-07-01",
-              "chg_1m_ann": 1.665278,
-              "chg_3m_ann": 2.348154
+              "chg_1m_ann": 2.616067,
+              "chg_3m_ann": 1.638966
             },
             {
               "m": "Aug 2026",
               "date": "2026-08-01",
-              "chg_1m_ann": 3.341754,
-              "chg_3m_ann": 2.202935
+              "chg_1m_ann": 3.533515,
+              "chg_3m_ann": 1.970839
             },
             {
               "m": "Sep 2026",
               "date": "2026-09-01",
-              "chg_1m_ann": 3.969127,
-              "chg_3m_ann": 2.987447
+              "chg_1m_ann": 4.093012,
+              "chg_3m_ann": 3.412404
             },
             {
               "m": "Oct 2026",
               "date": "2026-10-01",
-              "chg_1m_ann": 3.567331,
-              "chg_3m_ann": 3.625746
+              "chg_1m_ann": 3.613575,
+              "chg_3m_ann": 3.746407
+            },
+            {
+              "m": "Nov 2026",
+              "date": "2026-11-01",
+              "chg_1m_ann": 2.977204,
+              "chg_3m_ann": 3.560255
             }
           ],
           "series": [
@@ -2230,6 +2229,12 @@
               "core_cpi": 2.772545,
               "core_pce": 3.261117,
               "diff": -0.488573
+            },
+            {
+              "date": "2026-11-01",
+              "core_cpi": 2.92681,
+              "core_pce": null,
+              "diff": null
             }
           ],
           "series": [
@@ -2274,14 +2279,12 @@
               },
               {
                 "label": "Core CPI",
-                "ann_1": 3.613575,
-                "ann_3": 3.746407,
-                "ann_6": 2.68728,
-                "yoy": 2.772545,
-                "through": "Oct 2026",
-                "provenance": "hard",
-                "yoy_est": true,
-                "held": true
+                "ann_1": 2.977204,
+                "ann_3": 3.560255,
+                "ann_6": 2.762474,
+                "yoy": 2.888099,
+                "through": "Nov 2026",
+                "provenance": "hard"
               },
               {
                 "label": "Median CPI",
@@ -2295,71 +2298,61 @@
               },
               {
                 "label": "Trimmed-mean CPI",
-                "ann_1": 4.5189,
-                "ann_3": 3.5717,
-                "ann_6": 2.7808,
-                "yoy": 2.8912,
-                "through": "Oct 2026",
+                "ann_1": 2.9824,
+                "ann_3": 3.6762,
+                "ann_6": 2.7479,
+                "yoy": 2.99,
+                "through": "Nov 2026",
                 "provenance": "hard",
-                "held": true
+                "est": true
               },
               {
                 "label": "Core goods",
-                "ann_1": 1.941501,
-                "ann_3": 2.088138,
-                "ann_6": 1.032652,
-                "yoy": 0.970474,
-                "through": "Oct 2026",
-                "provenance": "hard",
-                "yoy_est": true,
-                "held": true
+                "ann_1": -1.357773,
+                "ann_3": 1.196238,
+                "ann_6": 1.033838,
+                "yoy": 0.69469,
+                "through": "Nov 2026",
+                "provenance": "hard"
               },
               {
                 "label": "Core services",
-                "ann_1": 4.152564,
-                "ann_3": 4.222193,
-                "ann_6": 3.226763,
-                "yoy": 3.402239,
-                "through": "Oct 2026",
-                "provenance": "hard",
-                "yoy_est": true,
-                "held": true
+                "ann_1": 4.105057,
+                "ann_3": 4.257117,
+                "ann_6": 3.311404,
+                "yoy": 3.583603,
+                "through": "Nov 2026",
+                "provenance": "hard"
               },
               {
                 "label": "Shelter",
-                "ann_1": 3.718234,
-                "ann_3": 3.904945,
-                "ann_6": 3.109292,
-                "yoy": 3.380232,
-                "through": "Oct 2026",
-                "provenance": "hard",
-                "yoy_est": true,
-                "held": true
+                "ann_1": 5.008666,
+                "ann_3": 4.504365,
+                "ann_6": 3.294943,
+                "yoy": 3.671108,
+                "through": "Nov 2026",
+                "provenance": "hard"
               },
               {
                 "label": "Food",
-                "ann_1": 5.823287,
-                "ann_3": 2.600719,
-                "ann_6": 2.184914,
-                "yoy": 3.010023,
-                "through": "Oct 2026",
-                "provenance": "hard",
-                "yoy_est": true,
-                "held": true
+                "ann_1": 6.446502,
+                "ann_3": 4.248654,
+                "ann_6": 2.933276,
+                "yoy": 3.3839,
+                "through": "Nov 2026",
+                "provenance": "hard"
               },
               {
                 "label": "Energy",
-                "ann_1": 8.724017,
-                "ann_3": 36.819057,
-                "ann_6": 8.914168,
-                "yoy": 20.768278,
-                "through": "Oct 2026",
-                "provenance": "hard",
-                "yoy_est": true,
-                "held": true
+                "ann_1": -42.870397,
+                "ann_3": 4.485197,
+                "ann_6": -8.068599,
+                "yoy": 14.067199,
+                "through": "Nov 2026",
+                "provenance": "hard"
               }
             ],
-            "foot": "\u2020 October 2025 was not collected because of the government shutdown, so 12-month changes marked \u2020 use the average of September and November 2025 as the year-earlier value."
+            "foot": null
           },
           {
             "name": "PCE",
@@ -2547,7 +2540,7 @@
         },
         "cpi": {
           "basis": "CPI",
-          "through": "Oct 2026",
+          "through": "Nov 2026",
           "source_version": "release",
           "measures": [
             "Overall",
@@ -2562,64 +2555,63 @@
             {
               "label": "Overall",
               "delta": -0.394609,
-              "h1": 3.89074,
-              "h3": 5.328626,
-              "h6": 2.678521,
-              "h12": 3.554908
+              "h1": -1.385705,
+              "h3": 3.325406,
+              "h6": 1.541137,
+              "h12": 3.337898
             },
             {
               "label": "Core",
               "delta": -0.276832,
-              "h1": 3.336744,
-              "h3": 3.469575,
-              "h6": 2.410449,
-              "h12": 2.495713
+              "h1": 2.700372,
+              "h3": 3.283423,
+              "h6": 2.485642,
+              "h12": 2.649979
             },
             {
               "label": "Core ex Shelter",
               "delta": 0.198823,
-              "h1": 3.719968,
-              "h3": 3.814452,
-              "h6": 2.545844,
-              "h12": 2.459753
+              "h1": 1.568767,
+              "h3": 3.001306,
+              "h6": 2.533092,
+              "h12": 2.500428
             },
             {
               "label": "Core ex Shelter and Used Cars",
               "delta": 0.11399,
-              "h1": 4.852227,
-              "h3": 4.019715,
-              "h6": 2.604136,
-              "h12": 2.721182
+              "h1": 2.779902,
+              "h3": 3.655229,
+              "h6": 2.8061,
+              "h12": 2.888781
             },
             {
               "label": "Core Services ex Shelter",
               "delta": -1.117252,
-              "h1": 3.653887,
-              "h3": 3.555778,
-              "h6": 2.27553,
-              "h12": 2.258622
+              "h1": 1.719185,
+              "h3": 2.789911,
+              "h6": 2.216306,
+              "h12": 2.415763
             },
             {
               "label": "Median",
               "delta": -0.668043,
-              "h1": 2.996937,
-              "h3": 2.18906,
-              "h6": 2.240921,
-              "h12": 2.131113
+              "h1": 2.013971,
+              "h3": 2.382751,
+              "h6": 2.077756,
+              "h12": 2.238436
             },
             {
               "label": "Trimmed Mean",
               "delta": -0.36243,
-              "h1": 4.156519,
-              "h3": 3.209292,
-              "h6": 2.418371,
-              "h12": 2.528806
+              "h1": 2.619977,
+              "h3": 3.31373,
+              "h6": 2.385469,
+              "h12": 2.627612
             }
           ],
-          "foot": "\u2020 October 2025 was not collected because of the government shutdown, so 12-month changes marked \u2020 use the average of September and November 2025 as the year-earlier value.",
           "ecumenical": {
-            "value": 2.545844,
-            "through": "Oct 2026"
+            "value": 2.627612,
+            "through": "Nov 2026"
           }
         }
       },
@@ -7486,11 +7478,11 @@
               },
               {
                 "label": "5-year",
-                "value": 4.82,
+                "value": 4.8,
                 "as_of": "2026-12-10",
-                "chg_1d": 0.05,
-                "chg_1w": -0.1,
-                "chg_ytd": 1.09,
+                "chg_1d": 0.03,
+                "chg_1w": -0.12,
+                "chg_ytd": 1.07,
                 "is_yield": true,
                 "provenance": "hard",
                 "basis": "live quote",
@@ -7507,11 +7499,11 @@
               },
               {
                 "label": "10-year",
-                "value": 4.97,
+                "value": 4.95,
                 "as_of": "2026-12-10",
-                "chg_1d": 0.03,
-                "chg_1w": -0.11,
-                "chg_ytd": 0.79,
+                "chg_1d": 0.01,
+                "chg_1w": -0.13,
+                "chg_ytd": 0.77,
                 "is_yield": true,
                 "provenance": "hard",
                 "basis": "live quote",
@@ -7528,11 +7520,11 @@
               },
               {
                 "label": "30-year",
-                "value": 5.33,
+                "value": 5.32,
                 "as_of": "2026-12-10",
-                "chg_1d": 0.02,
-                "chg_1w": -0.09,
-                "chg_ytd": 0.49,
+                "chg_1d": 0.01,
+                "chg_1w": -0.1,
+                "chg_ytd": 0.48,
                 "is_yield": true,
                 "provenance": "hard",
                 "basis": "live quote",
@@ -7618,11 +7610,11 @@
             "rows": [
               {
                 "label": "VIX",
-                "value": 21.63,
+                "value": 21.68,
                 "as_of": "2026-12-10",
-                "chg_1d": 0.9,
-                "chg_1w": 3.17,
-                "chg_ytd": 6.68,
+                "chg_1d": 0.95,
+                "chg_1w": 3.22,
+                "chg_ytd": 6.73,
                 "is_yield": false,
                 "provenance": "hard"
               },
@@ -7643,7 +7635,7 @@
             "rows": [
               {
                 "label": "Dollar (DXY)",
-                "value": 104.98,
+                "value": 104.94,
                 "as_of": "2026-12-10",
                 "chg_1d": 0.3,
                 "chg_1w": -0.1,
@@ -7654,22 +7646,22 @@
               },
               {
                 "label": "EUR/USD",
-                "value": 1.0849,
+                "value": 1.0843,
                 "as_of": "2026-12-10",
-                "chg_1d": -0.4,
-                "chg_1w": 0.3,
-                "chg_ytd": -7.6,
+                "chg_1d": -0.5,
+                "chg_1w": 0.2,
+                "chg_ytd": -7.7,
                 "is_yield": false,
                 "provenance": "hard",
                 "pct_change": true
               },
               {
                 "label": "GBP/USD",
-                "value": 1.3007,
+                "value": 1.3003,
                 "as_of": "2026-12-10",
-                "chg_1d": -0.3,
+                "chg_1d": -0.4,
                 "chg_1w": 0.3,
-                "chg_ytd": -3.3,
+                "chg_ytd": -3.4,
                 "is_yield": false,
                 "provenance": "hard",
                 "pct_change": true
@@ -7680,40 +7672,40 @@
                 "as_of": "2026-12-10",
                 "chg_1d": 0.1,
                 "chg_1w": 0.2,
-                "chg_ytd": 2.7,
+                "chg_ytd": 2.8,
                 "is_yield": false,
                 "provenance": "hard",
                 "pct_change": true
               },
               {
                 "label": "USD/CHF",
-                "value": 0.859,
+                "value": 0.8595,
                 "as_of": "2026-12-10",
-                "chg_1d": 0.7,
+                "chg_1d": 0.8,
                 "chg_1w": 0.8,
-                "chg_ytd": 8.3,
+                "chg_ytd": 8.4,
                 "is_yield": false,
                 "provenance": "hard",
                 "pct_change": true
               },
               {
                 "label": "USD/CAD",
-                "value": 1.4316,
+                "value": 1.4324,
                 "as_of": "2026-12-10",
                 "chg_1d": 0.2,
-                "chg_1w": 0.3,
-                "chg_ytd": 4.3,
+                "chg_1w": 0.4,
+                "chg_ytd": 4.4,
                 "is_yield": false,
                 "provenance": "hard",
                 "pct_change": true
               },
               {
                 "label": "USD/CNY",
-                "value": 6.67,
+                "value": 6.66,
                 "as_of": "2026-12-10",
-                "chg_1d": -0.0,
-                "chg_1w": 0.2,
-                "chg_ytd": -4.6,
+                "chg_1d": -0.1,
+                "chg_1w": 0.1,
+                "chg_ytd": -4.7,
                 "is_yield": false,
                 "provenance": "hard",
                 "pct_change": true
@@ -7727,64 +7719,64 @@
                 "label": "WTI ($/bbl, front-month)",
                 "value": 82.7,
                 "as_of": "2026-12-10",
-                "chg_1d": 0.9,
-                "chg_1w": -1.9,
-                "chg_ytd": 44.1,
+                "chg_1d": 0.8,
+                "chg_1w": -2.0,
+                "chg_ytd": 43.9,
                 "pct_change": true,
                 "is_yield": false,
                 "provenance": "hard"
               },
               {
                 "label": "Brent ($/bbl, front-month)",
-                "value": 90.4,
+                "value": 90.3,
                 "as_of": "2026-12-10",
-                "chg_1d": 0.8,
-                "chg_1w": -2.7,
-                "chg_ytd": 48.5,
+                "chg_1d": 0.7,
+                "chg_1w": -2.8,
+                "chg_ytd": 48.4,
                 "pct_change": true,
                 "is_yield": false,
                 "provenance": "hard"
               },
               {
                 "label": "Natural gas ($/MMBtu, front-month)",
-                "value": 3.81,
+                "value": 3.83,
                 "as_of": "2026-12-10",
-                "chg_1d": 4.5,
-                "chg_1w": 4.2,
-                "chg_ytd": 3.4,
+                "chg_1d": 5.0,
+                "chg_1w": 4.7,
+                "chg_ytd": 3.9,
                 "pct_change": true,
                 "is_yield": false,
                 "provenance": "hard"
               },
               {
                 "label": "Gold ($/oz, front-month)",
-                "value": 3812.0,
+                "value": 3807.0,
                 "as_of": "2026-12-10",
-                "chg_1d": 0.3,
-                "chg_1w": 1.1,
-                "chg_ytd": -12.2,
+                "chg_1d": 0.1,
+                "chg_1w": 0.9,
+                "chg_ytd": -12.3,
                 "pct_change": true,
                 "is_yield": false,
                 "provenance": "hard"
               },
               {
                 "label": "Silver ($/oz, front-month)",
-                "value": 45.9,
+                "value": 45.76,
                 "as_of": "2026-12-10",
-                "chg_1d": 0.9,
-                "chg_1w": -0.1,
-                "chg_ytd": -34.6,
+                "chg_1d": 0.6,
+                "chg_1w": -0.4,
+                "chg_ytd": -34.8,
                 "pct_change": true,
                 "is_yield": false,
                 "provenance": "hard"
               },
               {
                 "label": "Copper ($/lb, front-month)",
-                "value": 5.63,
+                "value": 5.62,
                 "as_of": "2026-12-10",
-                "chg_1d": 0.9,
-                "chg_1w": 0.2,
-                "chg_ytd": -0.0,
+                "chg_1d": 0.8,
+                "chg_1w": 0.1,
+                "chg_ytd": -0.2,
                 "pct_change": true,
                 "is_yield": false,
                 "provenance": "hard"
@@ -10898,7 +10890,7 @@
             "gdp": 2.3,
             "unemp": 4.0,
             "cpi": 3.7,
-            "core": 2.8,
+            "core": 2.9,
             "ten": 4.92,
             "pol": 4.25,
             "asof": "Nov 2026",
@@ -10907,7 +10899,7 @@
               "gdp": "2026-07-01",
               "unemp": "2026-11-01",
               "cpi": "2026-11-01",
-              "core": "2026-10-01",
+              "core": "2026-11-01",
               "ten": "2026-12-09",
               "pol": "2026-12-10"
             },
@@ -11097,7 +11089,7 @@
             }
           }
         ],
-        "footnote": "Core inflation is each country's own measure and the definitions differ. The United States is CPI less food and energy; Canada is Statistics Canada's CPI less food and energy (the Bank of Canada's own CPI-trim and CPI-median are a different definition and are not used here); the United Kingdom, the euro area, France, Germany and Italy are the harmonized index less energy, food, alcohol and tobacco; Japan is the CPI less fresh food (Japan's headline \"core\"). Brazil is the exception: it shows the IPCA-MS, Banco Central do Brasil's smoothed TRIMMED MEAN (SGS 4466), which excludes whatever moved most in a given month rather than a fixed list of items \u2014 so it is not strictly comparable with the cells above it. Brazil's own ex-food-and-energy core, the closest like-for-like measure, reads 4.5%. India's core is blank on purpose: it publishes no official core index. Japan's inflation comes from Japan's Statistics Dashboard, resolved to the current base year (the index rebases to a 2025 base in August 2026). The euro-area GDP figures cover all 21 members, including Croatia and Bulgaria; until 1 August 2026 they were drawn from a 19-member measure that predates both and read about 0.1 point lower. U.S. CPI was not collected for October 2025 because of the government shutdown, so its 12-month changes use the average of September and November 2025 as the year-earlier value."
+        "footnote": "Core inflation is each country's own measure and the definitions differ. The United States is CPI less food and energy; Canada is Statistics Canada's CPI less food and energy (the Bank of Canada's own CPI-trim and CPI-median are a different definition and are not used here); the United Kingdom, the euro area, France, Germany and Italy are the harmonized index less energy, food, alcohol and tobacco; Japan is the CPI less fresh food (Japan's headline \"core\"). Brazil is the exception: it shows the IPCA-MS, Banco Central do Brasil's smoothed TRIMMED MEAN (SGS 4466), which excludes whatever moved most in a given month rather than a fixed list of items \u2014 so it is not strictly comparable with the cells above it. Brazil's own ex-food-and-energy core, the closest like-for-like measure, reads 4.5%. India's core is blank on purpose: it publishes no official core index. Japan's inflation comes from Japan's Statistics Dashboard, resolved to the current base year (the index rebases to a 2025 base in August 2026). The euro-area GDP figures cover all 21 members, including Croatia and Bulgaria; until 1 August 2026 they were drawn from a 19-member measure that predates both and read about 0.1 point lower."
       }
     }
   }
