@@ -522,6 +522,15 @@ class DecisionTopUp(unittest.TestCase):
         self.assertEqual(ann, "2026-12-09")
         self.assertEqual(s[-1], ("2026-12-09", 3.0))
 
+    def test_feed_refused_this_run_uses_the_prior_decision(self):
+        prior = {"NZ": {"decision": {"announced": "2026-12-09",
+                                     "title": "OCR increased by 25 basis points to 3%"}}}
+        dec = build.decision_for_rate("NZ", {"NZ": {"error": "HTTPError: HTTP Error 403"}}, prior)
+        self.assertEqual(dec["announced"], "2026-12-09")
+        fresh = {"NZ": {"announced": "2026-12-10", "title": "x"}}
+        self.assertEqual(build.decision_for_rate("NZ", fresh, prior)["announced"], "2026-12-10")
+        self.assertEqual(build.decision_for_rate("NZ", {}, {}), {})
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)

@@ -225,6 +225,15 @@ def apply_decision(code: str, series: list[tuple[str, float]], dec: dict):
     return head + [(ann, new)], ann
 
 
+def decision_for_rate(code: str, decisions: dict, prior: dict) -> dict:
+    """This run's decision for the bank, or — when its feed did not answer — the prior run's,
+    which is the one the page keeps showing (main(): a failed feed keeps the prior decision)."""
+    dec = decisions.get(code) or {}
+    if dec.get("announced"):
+        return dec
+    return (prior.get(code) or {}).get("decision") or {}
+
+
 def apply_manual(code: str, spec: dict, series: list[tuple[str, float]]):
     """Splice a hand-entered rate onto the BIS history for one bank.
 
@@ -647,7 +656,9 @@ def main() -> None:
             banks_out.append(kept)
             continue
         series, manual = apply_manual(code, spec, series)
-        series, topped = apply_decision(code, series, decisions.get(code) or {})
+        # A feed that refused this run (the RBNZ answers 403 to scripts more often than not) still
+        # has its last decision on the page from the prior run; the rate must agree with it.
+        series, topped = apply_decision(code, series, decision_for_rate(code, decisions, prior))
         if manual:
             manual_entries.append({"code": code, "name": spec["name"], "date": manual["date"],
                                    "through": manual["through"], "source": manual["label"],
