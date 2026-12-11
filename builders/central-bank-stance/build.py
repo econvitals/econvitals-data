@@ -189,10 +189,12 @@ def prior_fast_row(code: str, fast, series: list[tuple[str, float]], prior: dict
 #: the policy rate by 25 basis points to 2¾%"). Their fast feed lags the decision by a day or more
 #: (Valet V39079 printed 2.50 for the day of the 2026-12-09 hike and nothing after it for two
 #: days), so the rate cell read "2.50% through Dec 9" beside the bank's own "raised … to 2.75%".
-DECISION_TOPUP = {"CA"}
+#: The RBNZ ("OCR increased by 25 basis points to 3%") and the Riksbank ("Policy rate raised to
+#: 2 per cent") read through BIS, which ran five days behind the RBNZ's 2026-12-09 hike.
+DECISION_TOPUP = {"CA", "NZ", "SE"}
 _FRAC = {"¼": 0.25, "½": 0.5, "¾": 0.75}
 _DECISION_RATE = __import__("re").compile(
-    r"\b(raises|increases|lowers|cuts|reduces)\b.*?\bto\s+(\d+)?([¼½¾]|\.\d+)?\s*(?:per\s*cent|%)",
+    r"\b(raise[sd]|increase[sd]|lower(?:s|ed)|cuts?|reduce[sd])\b.*?\bto\s+(\d+)?([¼½¾]|\.\d+)?\s*(?:per\s*cent|%)",
     __import__("re").I)
 
 

@@ -511,6 +511,17 @@ class DecisionTopUp(unittest.TestCase):
     def test_only_listed_banks(self):
         self.assertIsNone(build.apply_decision("GB", [("2026-12-09", 2.5)], self.HIKE)[1])
 
+    def test_rbnz_past_tense_headline_tops_up_lagging_bis(self):
+        """BIS read 2.75 through Dec 4 beside the RBNZ's own Dec 9 "OCR increased … to 3%"."""
+        dec = {"announced": "2026-12-09", "title": "OCR increased by 25 basis points to 3%"}
+        self.assertEqual(build.decision_rate(dec["title"]), 3.0)
+        self.assertIsNone(build.decision_rate("OCR held at 2.75%"))
+        self.assertEqual(build.decision_rate("Policy rate raised to 2 per cent"), 2.0)
+        self.assertIsNone(build.decision_rate("Policy rate kept unchanged at 4.5 percent"))
+        s, ann = build.apply_decision("NZ", [("2026-12-03", 2.75), ("2026-12-04", 2.75)], dec)
+        self.assertEqual(ann, "2026-12-09")
+        self.assertEqual(s[-1], ("2026-12-09", 3.0))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)
