@@ -487,5 +487,30 @@ class CalendarRunwayWaitsForTheNextSchedule(unittest.TestCase):
         self.assertEqual(build.load_meetings()["IN"]["next_schedule_due"], "2027-03-31")
 
 
+class DecisionTopUp(unittest.TestCase):
+    """The Bank of Canada's Valet feed lagged its 2026-12-09 hike (2.50 printed for the day,
+    nothing after for two days) while the page showed the bank's own "raises … to 2¾%"."""
+    HIKE = {"announced": "2026-12-09",
+            "title": "Bank of Canada raises the policy rate by 25 basis points to 2\u00be%"}
+
+    def test_headline_rates(self):
+        self.assertEqual(build.decision_rate(self.HIKE["title"]), 2.75)
+        self.assertEqual(build.decision_rate("Bank of Canada lowers policy rate to 2.25%"), 2.25)
+        self.assertIsNone(build.decision_rate("Bank of Canada maintains policy rate at 2\u00bc%"))
+
+    def test_announced_rate_replaces_the_stale_same_day_print(self):
+        s, ann = build.apply_decision("CA", [("2026-12-08", 2.5), ("2026-12-09", 2.5)], self.HIKE)
+        self.assertEqual(ann, "2026-12-09")
+        self.assertEqual(s, [("2026-12-08", 2.5), ("2026-12-09", 2.75)])
+
+    def test_feed_that_caught_up_wins(self):
+        s, ann = build.apply_decision("CA", [("2026-12-10", 2.75)], self.HIKE)
+        self.assertIsNone(ann)
+        self.assertEqual(s, [("2026-12-10", 2.75)])
+
+    def test_only_listed_banks(self):
+        self.assertIsNone(build.apply_decision("GB", [("2026-12-09", 2.5)], self.HIKE)[1])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

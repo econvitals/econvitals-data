@@ -185,6 +185,44 @@ def prior_fast_row(code: str, fast, series: list[tuple[str, float]], prior: dict
 
 
 # ---------------------------------------------------------------------- hand entry
+#: Banks whose own decision headline names the new rate in a fixed form ("Bank of Canada raises
+#: the policy rate by 25 basis points to 2¾%"). Their fast feed lags the decision by a day or more
+#: (Valet V39079 printed 2.50 for the day of the 2026-12-09 hike and nothing after it for two
+#: days), so the rate cell read "2.50% through Dec 9" beside the bank's own "raised … to 2.75%".
+DECISION_TOPUP = {"CA"}
+_FRAC = {"¼": 0.25, "½": 0.5, "¾": 0.75}
+_DECISION_RATE = __import__("re").compile(
+    r"\b(raises|increases|lowers|cuts|reduces)\b.*?\bto\s+(\d+)?([¼½¾]|\.\d+)?\s*(?:per\s*cent|%)",
+    __import__("re").I)
+
+
+def decision_rate(title: str):
+    """The new rate a change headline names, or None (a hold, or a headline not in the form)."""
+    m = _DECISION_RATE.search(title or "")
+    if not m or (m.group(2) is None and not m.group(3)):
+        return None
+    whole = float(m.group(2) or 0)
+    part = m.group(3) or ""
+    return whole + (_FRAC[part] if part in _FRAC else float(part or 0))
+
+
+def apply_decision(code: str, series: list[tuple[str, float]], dec: dict):
+    """Append the bank's own announced rate when its decision is newer than the rate data.
+    Only for DECISION_TOPUP banks, only a change of at most one point, and only when the
+    announcement is on or after the series' last date; the feed's own later print wins."""
+    if code not in DECISION_TOPUP or not series or not dec.get("announced"):
+        return series, None
+    ann = str(dec["announced"])[:10]
+    last_d, last_v = series[-1]
+    new = decision_rate(dec.get("title") or "")
+    if new is None or ann < last_d or abs(new - last_v) < 1e-9 or abs(new - last_v) > 1.0:
+        return series, None
+    # Same day as the feed's last print (the feed carried the old rate for announcement day):
+    # the announced rate replaces it, so the sparkline never holds two values for one date.
+    head = series[:-1] if ann == last_d else series
+    return head + [(ann, new)], ann
+
+
 def apply_manual(code: str, spec: dict, series: list[tuple[str, float]]):
     """Splice a hand-entered rate onto the BIS history for one bank.
 
@@ -607,6 +645,7 @@ def main() -> None:
             banks_out.append(kept)
             continue
         series, manual = apply_manual(code, spec, series)
+        series, topped = apply_decision(code, series, decisions.get(code) or {})
         if manual:
             manual_entries.append({"code": code, "name": spec["name"], "date": manual["date"],
                                    "through": manual["through"], "source": manual["label"],
@@ -677,7 +716,8 @@ def main() -> None:
             "rate": round(rate, 3),
             "rate_display": fed_range(rate) if code == "US" else fmt_rate(rate),
             "as_of": as_of,
-            "as_of_source": (fast["label"] if fast else manual["label"] if manual else
+            "as_of_source": (f"{spec['name']} — decision announced {topped}" if topped else
+                             fast["label"] if fast else manual["label"] if manual else
                              "BIS — Central bank policy rates (WS_CBPOL)"),
             "fast": bool(fast),
             "manual": bool(manual),
