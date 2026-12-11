@@ -29,7 +29,9 @@ name: AI Monitor refresh
 
 on:
   schedule:
-    - cron: "0 23 * * *"   # 23:00 UTC ~ 7pm ET — after the U.S. close
+    - cron: "17 23 * * *"   # 23:17 UTC ~ 6pm ET — after the U.S. close (off the hour: GitHub delays top-of-hour crons)
+    - cron: "43 4 * * *"    # backstop ~11:43pm ET: the 23:00 fire ran 5-12 hours late in Dec 2026, after the 03:35 ET
+                            # replication check had compared against a day-old file; a second run commits nothing if unchanged
   workflow_dispatch: {}
 
 permissions:
