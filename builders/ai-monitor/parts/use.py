@@ -16,6 +16,12 @@ Each source is read from its publisher:
              overall and by firm size, read from the data embedded in ramp.com/data/ai-index
              (Ramp's own page; FRED is never read). The page is a web app, so this is the most
              fragile fetch here.
+             The index begins in July 2023 on Ramp's page; FRED's copy is dated from January
+             2023 with six empty rows. Ramp's four size groups keep Ramp's names, and the note
+             under the chart says which FRED names correspond (`RAMP_SIZES`).
+             From the same page (added 2026-12-11): AI spend per employee per month among firms
+             paying for AI — the median firm, by size group, and the medians of the top 10% and
+             top 1% of payers — a measure of how intensively firms use AI (`_ramp_spend`).
   anthropic  Anthropic Economic Index (Hugging Face `Anthropic/EconomicIndex`, CC BY): for the
              latest release, the U.S. and global split of Claude use by use case (work, personal,
              coursework), by automation against augmentation, and by occupation group. The release
@@ -24,9 +30,6 @@ Each source is read from its publisher:
   openai     OpenAI Signals (cdn.openai.com/signals/data-download-csv.zip, CC BY 4.0): the
              work-related share of consumer ChatGPT messages, United States and all countries,
              monthly; and the topics of U.S. messages, quarterly.
-             The index begins in July 2023 on Ramp's page; FRED's copy is dated from January
-             2023 with six empty rows. Ramp's four size groups keep Ramp's names, and the note
-             under the chart says which FRED names correspond (`RAMP_SIZES`).
   atlas      Google's AI & Economy ATLAS v1.0 (ai.google/economy/atlas, CC BY 4.0; added 2026-12-10): from
              the occupations file in its 42 KB zip, for the United States by major occupation group, the
              share of work interactions that ask for a whole task to be done (`full_automation_pct`) and
@@ -376,7 +379,49 @@ def build_ramp() -> dict:
             "change_12m": round(overall[dates[-1]] - prev12, 2) if prev12 is not None else None,
             "first": {"date": first, "value": overall[first]},
             "change_since_first": round(overall[dates[-1]] - overall[first], 2),
-            "sizes": [{"col": c, "label": l, "ramp_name": k, "fred_name": f} for k, c, l, f in RAMP_SIZES]}
+            "sizes": [{"col": c, "label": l, "ramp_name": k, "fred_name": f} for k, c, l, f in RAMP_SIZES],
+            "spend": _ramp_spend(block)}
+
+
+def _ramp_spend(block) -> dict:
+    """Ramp's AI spend per employee: monthly AI spending divided by employee count, among the firms
+    paying for AI only (so it measures how intensively payers use AI, not how many firms pay). Added
+    2026-12-11 on the recommendation of someone at Ramp, as a measure of AI intensity. Ramp publishes
+    the median firm, the median within its top 10% and top 1% of payers, and the median by three of its
+    four size groups (no enterprise group for this measure)."""
+    rows = {r["date_month"]: r for r in block("spendPerEmployee")}
+    by_size = {}
+    for r in block("spendPerEmployeeCurated"):
+        if r.get("dimension_type") == "fte_segment" and isinstance(r.get("median_pepm"), (int, float)):
+            by_size.setdefault(r["dimension_value"], {})[r["date_month"]] = round(float(r["median_pepm"]), 2)
+    sizes = [(k, c, l) for k, c, l, _ in RAMP_SIZES if k in by_size]
+    dates = sorted(d for d, r in rows.items() if isinstance(r.get("median_pepm"), (int, float)))
+    if len(dates) < 24 or len(sizes) < 3:
+        raise RuntimeError("Ramp spend per employee came back short or without its size groups")
+    med = {d: round(float(rows[d]["median_pepm"]), 2) for d in dates}
+    if not all(0 < v < 1000 for v in med.values()):
+        raise RuntimeError("Ramp median spend per employee out of range")
+    data = [dict({"date": d, "all": med[d]}, **{c: by_size[k].get(d) for k, c, _ in sizes}) for d in dates]
+    last, first = dates[-1], dates[0]
+    prev12 = med.get(f"{int(last[:4]) - 1}{last[4:]}")
+    top = lambda key: (round(float(rows[last][key]), 2)
+                       if isinstance(rows[last].get(key), (int, float)) else None)
+    ch = _chart(
+        "aim-ramp-ai-spend-per-employee", "AI Spending per Employee, Firms Paying for AI",
+        "Dollars per employee per month, median firm",
+        "Ramp AI Index.", RAMP_PAGE,
+        "Monthly spending on AI models, subscriptions, tokens and APIs through Ramp’s corporate cards and "
+        "bill payment, divided by the firm’s employee count, for the median firm among those paying for AI "
+        "that month. Firms not paying for AI are left out, so the measure shows how much payers spend, not "
+        "how many firms pay. Current dollars, not adjusted for inflation or for changes in AI prices. "
+        f"The series has no reading before {_month_name(first)}, its first month. The size groups are "
+        "Ramp’s own; Ramp does not publish this measure for its enterprise group.",
+        [{"col": "all", "label": "All firms paying for AI"}] + [{"col": c, "label": l} for _, c, l in sizes],
+        data, "monthly")
+    return {"asof": last, "chart": ch, "latest": med[last],
+            "year_ago": prev12, "ratio_12m": round(med[last] / prev12, 2) if prev12 else None,
+            "first": {"date": first, "value": med[first]},
+            "top10": top("top_10_percent_median_pepm"), "top1": top("top_1_percent_median_pepm")}
 
 
 # ── Anthropic Economic Index ────────────────────────────────────────────────────────────────────

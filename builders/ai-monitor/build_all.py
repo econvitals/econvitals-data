@@ -55,7 +55,7 @@ What it promises
     python builders/ai-monitor/build_all.py --only markets   # one part (repeat --only for more)
     python builders/ai-monitor/build_all.py --check          # build everything, write nothing
     python builders/ai-monitor/build_all.py --site ../site   # also copy the files into a site
-                                                             # checkout's lab/ai-monitor/ (its fallback copies)
+                                                             # checkout's tools/ai-monitor/ (its fallback copies)
     python builders/ai-monitor/build_all.py --only prod --site ../site   # with --only, copies ONLY that
                                                              # part's file (the others are left alone)
 
@@ -274,7 +274,10 @@ def copy_to_site(site: Path, names) -> None:
     for f in all_outputs(names):
         if not f.exists():
             continue
-        dest = site / f.relative_to(REPO)
+        rel = f.relative_to(REPO)
+        if rel.parts[:2] == ("lab", "ai-monitor"):        # the page moved to tools/ on 2026-12-10; its
+            rel = Path("tools", "ai-monitor", *rel.parts[2:])   # data stayed at lab/ here, its fallback copy did not
+        dest = site / rel
         data = f.read_bytes()
         if dest.exists() and dest.read_bytes() == data:
             continue
