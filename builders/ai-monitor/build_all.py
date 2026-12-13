@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """build_all.py — the daily run of the AI Monitor's data files (lab/ai-monitor/*.json).
 
-The page (econvitals.org/lab/ai-monitor/) reads one file per tab or section. Six of them are fetched,
-each by its own module in `parts/`, and this program runs those six in a fixed order (no part reads
+The page (econvitals.org/tools/ai-monitor/) reads one file per tab or section. Seven of them are fetched,
+each by its own module in `parts/`, and this program runs those seven in a fixed order (no part reads
 another part's file, so the order is only for a steady log):
 
     part       writes                         needs
@@ -16,6 +16,8 @@ another part's file, so the order is only for a steady log):
     prod       lab/ai-monitor/prod.json       `requests`; no key
     use        lab/ai-monitor/use.json        `requests`; no key (“Who is using AI”, on the Overview)
     booms      lab/ai-monitor/booms.json      `xlrd` (Shiller's .xls); no key
+    claims     lab/ai-monitor/claims.json     nothing (the California Policy Lab's monthly workbook, read with
+                                              the standard library; Jobs → Other; added 2026-12-13)
 
 The Overview tab has no file and no part of its own: since 2026-12-10 it draws the other tabs' own
 charts (overview.json and parts/overview.py were retired that day; they are in git history), and
@@ -88,6 +90,7 @@ PARTS = [
     {"name": "prod", "indent": 1},
     {"name": "use", "indent": 1},
     {"name": "booms", "indent": None},
+    {"name": "claims", "indent": None},
 ]
 NAMES = [p["name"] for p in PARTS]
 PART_LIMIT_S = 15 * 60          # one part may not hold the run longer than this

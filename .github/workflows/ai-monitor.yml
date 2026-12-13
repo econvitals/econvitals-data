@@ -1,7 +1,7 @@
 name: AI Monitor refresh
 
 # Daily refresh of the AI Monitor's fetched data files (the page rebuilt on 2026-12-08):
-#   lab/ai-monitor/markets.json, jobs.json, invest.json, prod.json, use.json, booms.json
+#   lab/ai-monitor/markets.json, jobs.json, invest.json, prod.json, use.json, booms.json, claims.json
 #   lab/ai-monitor-future/revenue.json (the required-revenue calculator on the Lab page “Future AI Monitor”;
 #   written by the markets part beside markets.json; lab/ai-revenue-calculator/data.json until 2026-12-10)
 # builders/ai-monitor/build_all.py runs one module per file (builders/ai-monitor/parts/) in a fixed
@@ -19,7 +19,7 @@ name: AI Monitor refresh
 # tracker to it.
 #
 # Sources are the publishers' own files (BLS flat files, BEA, Census, SEC EDGAR, the Federal
-# Reserve, Nasdaq, Indeed, Ramp, Anthropic, OpenAI, Google, Epoch, Shiller). Nothing reads FRED.
+# Reserve, Nasdaq, Indeed, Ramp, Anthropic, OpenAI, Google, Epoch, Shiller, the California Policy Lab). Nothing reads FRED.
 # Secret required: BEA_API_KEY (markets: GDP under the stock-market-value series). Without it the
 # rows that need it are carried forward and the warning is published in the file. (EIA_API_KEY is
 # no longer read: electricity left the page on 2026-12-10, and the invest part now reads only BEA's
