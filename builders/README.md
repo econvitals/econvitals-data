@@ -13,10 +13,10 @@ housing-monitor describe how it worked.
 
 | Builder | Output | Schedule | Repo secret |
 |:---:|:---:|:---:|:---:|
-| central-bank-stance | tools/central-bank-stance/data.json | every 3 hours (:10) | FRED_API_KEY (fallback only: the Fed's target range is read off the Board's own page) |
+| central-bank-stance | tools/central-bank-stance/data.json | every 3 hours (:10), plus an off-peak tick (:47) | FRED_API_KEY (fallback only: the Fed's target range is read off the Board's own page) |
 | fed-dot-plot | tools/fed-dot-plot/data.json | Wed/Thu/Sun 20:30 UTC | FRED_API_KEY (fallback only: the realized rate is read from the Board's own pages) |
 | trend-gaps-industries | tools/trend-gaps/industries.json | twice a day (13:50, 18:50 UTC); rebuilds only when BLS's files are new | none (BLS's flat files are public) |
-| ai-monitor | lab/ai-monitor/markets.json, jobs.json, invest.json, prod.json, use.json, booms.json; lab/ai-monitor-future/revenue.json | daily 23:00 UTC | BEA_API_KEY |
+| ai-monitor | lab/ai-monitor/markets.json, jobs.json, invest.json, prod.json, use.json, booms.json; lab/ai-monitor-future/revenue.json | daily 23:17 UTC, backstop 04:43 UTC | BEA_API_KEY |
 | how-americans-are-doing | lab/how-americans-are-doing/data.json | monthly, 1st 12:00 UTC | FRED_API_KEY |
 | poverty-safety-net | lab/poverty-safety-net/data.json | monthly, 3rd 08:30 UTC | CENSUS_API_KEY |
 
@@ -72,12 +72,14 @@ is what the Action runs:
   `voices.json` and `trackers.json` are hand-checked content with no part, and `roundup.json` / `roundup/` belong to
   a separate weekly job; nothing here may write them.
 - **`jobs.json` has two writers.** Its survey measures are built monthly on a Mac from Current
-  Population Survey microdata (site repo, `lab/ai-monitor/pipeline/build_jobs.py`) and committed
+  Population Survey microdata (site repo, `tools/ai-monitor/pipeline/build_jobs.py`, run daily on the fleet
+  host by `com.jasonfurman.ai-monitor-jobs`) and committed
   from there; the `workers` part only replaces the `postings` block and carries the rest through
   unchanged. It warns in the file when the survey part is more than about 75 days behind.
 - **By hand:** `python builders/ai-monitor/build_all.py --only markets` (one part; repeatable),
   `--check` (build everything, write nothing), `--site ../site` (also copy the files into a
-  site checkout’s `lab/ai-monitor/`, the copies the page falls back to). A part can also be run on
+  site checkout’s `tools/ai-monitor/`, the copies the page falls back to; the page moved there
+  on 2026-12-10, its data here stayed at `lab/ai-monitor/`). A part can also be run on
   its own (`python builders/ai-monitor/parts/markets.py`; each docstring lists its flags). Keys
   come from the environment, or on a Mac from `~/.config/macro-dashboard/.env`.
 - Nothing here reads FRED or calls `api.bls.gov`. Retired on 2026-12-08 with the old page:
