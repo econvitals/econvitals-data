@@ -103,7 +103,9 @@ BROWSER_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36
 BASE = "2022-11-30"                                   # the day ChatGPT was released
 BASE19 = "2019-12-31"                                 # the last trading day of 2019: the standard benchmark
 START = BASE19                                        # the daily series begins on the earlier benchmark day
-PRICES_FROM = "2018-12-01"                            # a month of margin, so the market total has its 2018 Q4 anchor
+PRICES_FROM = "2019-12-01"                            # a month of margin ahead of START; no earlier close is used
+# (the daily market starts on its own 2019 Q4 anchor). Asked from December 1, 2018, Nasdaq answered
+# "Error while calling vendor" for Nvidia on 2026-12-14, and the run fell back to Yahoo for every ticker.
 
 
 def http_get(url: str, *, headers: dict | None = None, timeout: float = 90, retries: int = 2) -> bytes:
