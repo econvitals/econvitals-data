@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generated_at": "2026-12-15T23:10:06+00:00",
-    "run_date": "2026-12-15",
-    "builder_commit": "6dd24428d",
+    "generated_at": "2026-12-16T11:42:57+00:00",
+    "run_date": "2026-12-16",
+    "builder_commit": "41aca82fe",
     "schema_version": "2.0",
     "source": "The statistical agencies (BEA, BLS, Census, Treasury) and FRED, with Atlanta Fed GDPNow, the New York Fed Staff Nowcast and CME ZQ futures",
     "gdp_quarter": {
@@ -13,7 +13,7 @@
       "in_progress_label": "Q4 2026",
       "in_progress_advance_date": null,
       "source": "store",
-      "as_of": "2026-12-15T18:11:11-05:00"
+      "as_of": "2026-12-16T06:43:48-05:00"
     }
   },
   "sections": {
@@ -79,7 +79,7 @@
           "label": "Fed funds target",
           "value": 4.125,
           "display": "4.00\u20134.25%",
-          "period": "2026-12-15",
+          "period": "2026-12-16",
           "change": null,
           "change_display": null,
           "provenance": "hard"
@@ -117,11 +117,11 @@
         },
         {
           "label": "Brent",
-          "value": 81.900002,
-          "display": "$82",
-          "period": "2026-12-15",
-          "change": 34.6,
-          "change_display": "+34.6% YTD",
+          "value": 82.809998,
+          "display": "$83",
+          "period": "2026-12-16",
+          "change": 36.1,
+          "change_display": "+36.1% YTD",
           "provenance": "hard"
         },
         {
@@ -143,12 +143,12 @@
         "items": [
           {
             "source": "Econvitals Composite",
-            "value": 1.9,
+            "value": 2.0,
             "quarter": "Q4 2026",
-            "as_of": "2026-12-15",
+            "as_of": "2026-12-16",
             "provenance": "hard",
             "band": 1.4,
-            "legs": 4,
+            "legs": 3,
             "composite": true
           },
           {
@@ -175,8 +175,8 @@
         ],
         "composite": {
           "quarter": "Q4 2026",
-          "value": 1.948,
-          "shown": 1.9,
+          "value": 2.0069,
+          "shown": 2.0,
           "band": 1.4,
           "days_to_release": null,
           "advance_release": null,
@@ -190,7 +190,7 @@
               "raw": 1.508,
               "adjustment": -0.1355,
               "as_of": "2026-12-09",
-              "weight": 0.3
+              "weight": 0.45
             },
             {
               "key": "house",
@@ -208,36 +208,10 @@
               "raw": 3.0,
               "adjustment": -0.1355,
               "as_of": "2026-12-11",
-              "weight": 0.3
-            },
-            {
-              "key": "street",
-              "source": "Street median",
-              "value": 1.9221,
-              "raw": 2.0,
-              "adjustment": -0.0779,
-              "as_of": "2026-12-14",
-              "weight": 0.3,
-              "n": 3
+              "weight": 0.45
             }
           ],
-          "street_firms": [
-            {
-              "house": "Moody's Analytics",
-              "value": 1.4,
-              "as_of": "2026-12-11"
-            },
-            {
-              "house": "J.P. Morgan",
-              "value": 2.0,
-              "as_of": "2026-12-05"
-            },
-            {
-              "house": "Goldman Sachs",
-              "value": 2.3,
-              "as_of": "2026-12-14"
-            }
-          ],
+          "street_firms": null,
           "house": {
             "value": 1.0029,
             "as_of": "2026-12-15",
@@ -247,7 +221,7 @@
           "moved": "GDPNow \u22120.1 to 1.5 on 2026-12-09, mostly housing after Wholesale trade, Existing-home sales; NY Fed unchanged at 3.0 on 2026-12-11.",
           "target": "BEA advance estimate",
           "method": "Fixed weights by days to the advance estimate: Econvitals' own estimate 10%; of the rest, equal beyond 45 days, then GDPNow 0.5 at 15-45 days and 0.6 inside 15 days, the NY Fed model and the Street median sharing the remainder. Until a tracker updates after a release, it is moved by half of Econvitals' own estimate's change since its last update. Band = GDPNow's average miss at this horizon.",
-          "as_of": "2026-12-15"
+          "as_of": "2026-12-16"
         },
         "revision": {
           "quarter_label": "Q3 2026",
@@ -643,16 +617,16 @@
                 {
                   "label": "GDP",
                   "indent": 0,
-                  "latest_q": 1.9,
-                  "q4q4": 2.731444
+                  "latest_q": 2.0,
+                  "q4q4": 2.746279
                 },
                 {
                   "label": "Consumption",
                   "indent": 0,
                   "latest_q": 2.3,
-                  "q4q4": 2.719227,
-                  "contrib_q": 1.5,
-                  "contrib_y": 1.826776
+                  "q4q4": 2.734203,
+                  "contrib_q": 1.6,
+                  "contrib_y": 1.836756
                 },
                 {
                   "label": "Investment",
@@ -662,55 +636,55 @@
                   "label": "Business fixed investment",
                   "indent": 1,
                   "latest_q": 12.7,
-                  "q4q4": 11.872855,
+                  "q4q4": 11.876218,
                   "contrib_q": 1.8,
-                  "contrib_y": 1.663868
+                  "contrib_y": 1.664384
                 },
                 {
                   "label": "Equipment",
                   "indent": 2,
-                  "latest_q": 21.3,
-                  "q4q4": 17.966816
+                  "latest_q": 21.1,
+                  "q4q4": 17.90466
                 },
                 {
                   "label": "Non-residential structures",
                   "indent": 2,
-                  "latest_q": 4.8,
-                  "q4q4": 0.996526
+                  "latest_q": 5.1,
+                  "q4q4": 1.089533
                 },
                 {
                   "label": "Intellectual property products",
                   "indent": 2,
-                  "latest_q": 7.9,
-                  "q4q4": 11.526364
+                  "latest_q": 8.0,
+                  "q4q4": 11.546677
                 },
                 {
                   "label": "Residential",
                   "indent": 1,
-                  "latest_q": -7.6,
-                  "q4q4": -4.053402,
+                  "latest_q": -8.3,
+                  "q4q4": -4.217165,
                   "contrib_q": -0.3,
-                  "contrib_y": -0.150845
+                  "contrib_y": -0.156693
                 },
                 {
                   "label": "Change in inventories",
                   "indent": 1,
                   "contrib_q": 0.4,
-                  "contrib_y": 0.422744
+                  "contrib_y": 0.426073
                 },
                 {
                   "label": "Government",
                   "indent": 0,
                   "latest_q": 1.2,
-                  "q4q4": 2.840309,
+                  "q4q4": 2.857944,
                   "contrib_q": 0.2,
-                  "contrib_y": 0.490942
+                  "contrib_y": 0.493967
                 },
                 {
                   "label": "Net exports",
                   "indent": 0,
                   "contrib_q": -2.3,
-                  "contrib_y": -1.660549
+                  "contrib_y": -1.662942
                 }
               ]
             },
@@ -721,7 +695,7 @@
                   "label": "Real final sales to private domestic purchasers",
                   "indent": 0,
                   "latest_q": 3.6,
-                  "q4q4": 3.937528
+                  "q4q4": 3.942992
                 }
               ]
             }
@@ -7631,11 +7605,11 @@
             "rows": [
               {
                 "label": "VIX",
-                "value": 25.4,
-                "as_of": "2026-12-15",
-                "chg_1d": 0.79,
-                "chg_1w": 3.57,
-                "chg_ytd": 10.45,
+                "value": 24.6,
+                "as_of": "2026-12-16",
+                "chg_1d": -0.8,
+                "chg_1w": 3.87,
+                "chg_ytd": 9.65,
                 "is_yield": false,
                 "provenance": "hard"
               },
@@ -7656,77 +7630,77 @@
             "rows": [
               {
                 "label": "Dollar (DXY)",
-                "value": 105.8,
-                "as_of": "2026-12-15",
-                "chg_1d": -0.1,
-                "chg_1w": 1.0,
-                "chg_ytd": 7.7,
+                "value": 106.33,
+                "as_of": "2026-12-16",
+                "chg_1d": 0.4,
+                "chg_1w": 1.6,
+                "chg_ytd": 8.2,
                 "is_yield": false,
                 "provenance": "hard",
                 "pct_change": true
               },
               {
                 "label": "EUR/USD",
-                "value": 1.0764,
-                "as_of": "2026-12-15",
-                "chg_1d": 0.2,
-                "chg_1w": -0.9,
-                "chg_ytd": -8.4,
+                "value": 1.0703,
+                "as_of": "2026-12-16",
+                "chg_1d": -0.6,
+                "chg_1w": -1.8,
+                "chg_ytd": -8.9,
                 "is_yield": false,
                 "provenance": "hard",
                 "pct_change": true
               },
               {
                 "label": "GBP/USD",
-                "value": 1.2844,
-                "as_of": "2026-12-15",
-                "chg_1d": -0.0,
-                "chg_1w": -1.3,
-                "chg_ytd": -4.5,
+                "value": 1.2764,
+                "as_of": "2026-12-16",
+                "chg_1d": -0.6,
+                "chg_1w": -2.2,
+                "chg_ytd": -5.1,
                 "is_yield": false,
                 "provenance": "hard",
                 "pct_change": true
               },
               {
                 "label": "USD/JPY",
-                "value": 161.8,
-                "as_of": "2026-12-15",
-                "chg_1d": -0.0,
-                "chg_1w": 0.7,
-                "chg_ytd": 3.1,
+                "value": 162.1,
+                "as_of": "2026-12-16",
+                "chg_1d": 0.1,
+                "chg_1w": 0.6,
+                "chg_ytd": 3.3,
                 "is_yield": false,
                 "provenance": "hard",
                 "pct_change": true
               },
               {
                 "label": "USD/CHF",
-                "value": 0.8676,
-                "as_of": "2026-12-15",
-                "chg_1d": 0.1,
-                "chg_1w": 1.4,
-                "chg_ytd": 9.4,
+                "value": 0.871,
+                "as_of": "2026-12-16",
+                "chg_1d": 0.4,
+                "chg_1w": 2.1,
+                "chg_ytd": 9.8,
                 "is_yield": false,
                 "provenance": "hard",
                 "pct_change": true
               },
               {
                 "label": "USD/CAD",
-                "value": 1.442,
-                "as_of": "2026-12-15",
-                "chg_1d": -0.0,
+                "value": 1.4465,
+                "as_of": "2026-12-16",
+                "chg_1d": 0.3,
                 "chg_1w": 1.2,
-                "chg_ytd": 5.1,
+                "chg_ytd": 5.4,
                 "is_yield": false,
                 "provenance": "hard",
                 "pct_change": true
               },
               {
                 "label": "USD/CNY",
-                "value": 6.69,
-                "as_of": "2026-12-15",
-                "chg_1d": -0.1,
-                "chg_1w": 0.3,
-                "chg_ytd": -4.3,
+                "value": 6.7,
+                "as_of": "2026-12-16",
+                "chg_1d": 0.0,
+                "chg_1w": 0.4,
+                "chg_ytd": -4.2,
                 "is_yield": false,
                 "provenance": "hard",
                 "pct_change": true
@@ -7738,55 +7712,55 @@
             "rows": [
               {
                 "label": "WTI ($/bbl, front-month)",
-                "value": 76.2,
-                "as_of": "2026-12-15",
-                "chg_1d": -1.7,
-                "chg_1w": -7.4,
-                "chg_ytd": 32.7,
+                "value": 77.0,
+                "as_of": "2026-12-16",
+                "chg_1d": 1.2,
+                "chg_1w": -6.1,
+                "chg_ytd": 34.1,
                 "pct_change": true,
                 "is_yield": false,
                 "provenance": "hard"
               },
               {
                 "label": "Brent ($/bbl, front-month)",
-                "value": 81.9,
-                "as_of": "2026-12-15",
-                "chg_1d": -3.4,
-                "chg_1w": -9.8,
-                "chg_ytd": 34.6,
+                "value": 82.8,
+                "as_of": "2026-12-16",
+                "chg_1d": -0.4,
+                "chg_1w": -7.7,
+                "chg_ytd": 36.1,
                 "pct_change": true,
                 "is_yield": false,
                 "provenance": "hard"
               },
               {
                 "label": "Natural gas ($/MMBtu, front-month)",
-                "value": 3.87,
-                "as_of": "2026-12-15",
-                "chg_1d": -1.7,
-                "chg_1w": 7.4,
-                "chg_ytd": 5.1,
+                "value": 3.93,
+                "as_of": "2026-12-16",
+                "chg_1d": 2.1,
+                "chg_1w": 7.8,
+                "chg_ytd": 6.7,
                 "pct_change": true,
                 "is_yield": false,
                 "provenance": "hard"
               },
               {
                 "label": "Gold ($/oz, front-month)",
-                "value": 3724.0,
-                "as_of": "2026-12-15",
-                "chg_1d": 0.9,
-                "chg_1w": -1.9,
-                "chg_ytd": -14.2,
+                "value": 3676.0,
+                "as_of": "2026-12-16",
+                "chg_1d": -1.6,
+                "chg_1w": -3.3,
+                "chg_ytd": -15.3,
                 "pct_change": true,
                 "is_yield": false,
                 "provenance": "hard"
               },
               {
                 "label": "Silver ($/oz, front-month)",
-                "value": 42.97,
-                "as_of": "2026-12-15",
-                "chg_1d": 3.0,
-                "chg_1w": -4.3,
-                "chg_ytd": -38.7,
+                "value": 42.22,
+                "as_of": "2026-12-16",
+                "chg_1d": -1.7,
+                "chg_1w": -7.1,
+                "chg_ytd": -39.8,
                 "pct_change": true,
                 "is_yield": false,
                 "provenance": "hard"
@@ -7794,10 +7768,10 @@
               {
                 "label": "Copper ($/lb, front-month)",
                 "value": 5.32,
-                "as_of": "2026-12-15",
-                "chg_1d": 1.7,
-                "chg_1w": -3.3,
-                "chg_ytd": -5.5,
+                "as_of": "2026-12-16",
+                "chg_1d": 1.4,
+                "chg_1w": -4.7,
+                "chg_ytd": -5.6,
                 "pct_change": true,
                 "is_yield": false,
                 "provenance": "hard"
@@ -7809,11 +7783,11 @@
             "rows": [
               {
                 "label": "S&P 500",
-                "value": 6894.0,
+                "value": 6893.0,
                 "as_of": "2026-12-15",
-                "chg_1d": -90.0,
-                "chg_1w": -363.0,
-                "chg_ytd": 49.0,
+                "chg_1d": -91.0,
+                "chg_1w": -364.0,
+                "chg_ytd": 48.0,
                 "is_yield": false,
                 "provenance": "hard"
               }
@@ -7831,7 +7805,7 @@
         "upper": 4.25,
         "midpoint": 4.125,
         "display": "4.00\u20134.25%",
-        "as_of": "2026-12-15"
+        "as_of": "2026-12-16"
       },
       "actual_path": [
         {
@@ -9229,15 +9203,19 @@
         {
           "date": "2026-12-15",
           "midpoint": 4.125
+        },
+        {
+          "date": "2026-12-16",
+          "midpoint": 4.125
         }
       ],
       "replication": {
         "available": true,
         "source": "CME FedWatch End-of-Day API",
         "method": "CME FedWatch EOD \u2014 binary-tree probabilities (authoritative source)",
-        "reporting_date": "2026-12-14",
+        "reporting_date": "2026-12-15",
         "anchor_midpoint": 4.125,
-        "anchor_source": "FRED DFEDTARU/DFEDTARL (as of 2026-12-15)",
+        "anchor_source": "FRED DFEDTARU/DFEDTARL (as of 2026-12-16)",
         "current_range_bp": [
           400,
           425
@@ -9248,12 +9226,12 @@
           {
             "outcome": "1 hike",
             "moves": 1,
-            "prob": 0.8496
+            "prob": 0.8267
           },
           {
             "outcome": "Hold",
             "moves": 0,
-            "prob": 0.1504
+            "prob": 0.1733
           }
         ],
         "checkpoints": [
@@ -9262,23 +9240,23 @@
             "date": "2027-01-27",
             "implied_rate": 4.375,
             "net_moves": 1.0,
-            "expected_rate": 4.3374,
+            "expected_rate": 4.3317,
             "modal_rate": 4.375,
             "modal_range_bp": [
               425,
               450
             ],
-            "net_moves_expected": 0.85,
+            "net_moves_expected": 0.83,
             "distribution": [
               {
                 "outcome": "1 hike",
                 "moves": 1,
-                "prob": 0.8496
+                "prob": 0.8267
               },
               {
                 "outcome": "Hold",
                 "moves": 0,
-                "prob": 0.1504
+                "prob": 0.1733
               }
             ]
           }
@@ -9291,7 +9269,7 @@
         "moves_priced_year_end_expected": 0.0,
         "now_curve": [
           {
-            "date": "2026-12-15",
+            "date": "2026-12-16",
             "rate": 4.125
           },
           {
@@ -9324,12 +9302,12 @@
           },
           {
             "date": "2027-11-17",
-            "rate": 4.625
+            "rate": 4.375
           }
         ],
         "now_curve_modal": [
           {
-            "date": "2026-12-15",
+            "date": "2026-12-16",
             "rate": 4.125
           },
           {
@@ -9362,37 +9340,37 @@
           },
           {
             "date": "2027-11-17",
-            "rate": 4.625
+            "rate": 4.375
           }
         ],
         "now_curve_expected": [
           {
-            "date": "2026-12-15",
+            "date": "2026-12-16",
             "rate": 4.125
           },
           {
             "date": "2027-01-27",
-            "rate": 4.3374
+            "rate": 4.3317
           },
           {
             "date": "2027-03-17",
-            "rate": 4.4978
+            "rate": 4.487
           },
           {
             "date": "2027-04-28",
-            "rate": 4.5674
+            "rate": 4.5567
           },
           {
             "date": "2027-06-09",
-            "rate": 4.6424
+            "rate": 4.6227
           },
           {
             "date": "2027-07-28",
-            "rate": 4.6424
+            "rate": 4.6117
           },
           {
             "date": "2027-09-15",
-            "rate": 4.6274
+            "rate": 4.5767
           },
           {
             "date": "2027-10-27",
@@ -9400,354 +9378,369 @@
           },
           {
             "date": "2027-11-17",
-            "rate": 4.5351
+            "rate": 4.4728
           }
         ],
         "repricing_since_2025": null,
         "meetings": [
           {
             "date": "2027-01-27",
-            "reporting_date": "2026-12-14",
+            "reporting_date": "2026-12-15",
             "modal_range_bp": [
               425,
               450
             ],
             "modal_rate": 4.375,
-            "expected_rate": 4.3374,
-            "sigma": 0.0894,
-            "net_moves_expected": 0.85,
+            "expected_rate": 4.3317,
+            "sigma": 0.0946,
+            "net_moves_expected": 0.83,
             "distribution": [
               {
                 "outcome": "1 hike",
                 "moves": 1,
-                "prob": 0.8496
+                "prob": 0.8267
               },
               {
                 "outcome": "Hold",
                 "moves": 0,
-                "prob": 0.1504
+                "prob": 0.1733
               }
             ],
             "ranges": [
               {
                 "lo": 400,
                 "hi": 425,
-                "prob": 0.15037
+                "prob": 0.17333
               },
               {
                 "lo": 425,
                 "hi": 450,
-                "prob": 0.84963
+                "prob": 0.82667
               }
             ]
           },
           {
             "date": "2027-03-17",
-            "reporting_date": "2026-12-14",
+            "reporting_date": "2026-12-15",
             "modal_range_bp": [
               450,
               475
             ],
             "modal_rate": 4.625,
-            "expected_rate": 4.4978,
-            "sigma": 0.1495,
-            "net_moves_expected": 1.49,
+            "expected_rate": 4.487,
+            "sigma": 0.1538,
+            "net_moves_expected": 1.45,
             "distribution": [
               {
                 "outcome": "2 hikes",
                 "moves": 2,
-                "prob": 0.545
+                "prob": 0.5137
               },
               {
                 "outcome": "1 hike",
                 "moves": 1,
-                "prob": 0.4011
+                "prob": 0.4207
               },
               {
                 "outcome": "Hold",
                 "moves": 0,
-                "prob": 0.0539
+                "prob": 0.0656
               }
             ],
             "ranges": [
               {
                 "lo": 400,
                 "hi": 425,
-                "prob": 0.05392
+                "prob": 0.06562
               },
               {
                 "lo": 425,
                 "hi": 450,
-                "prob": 0.4011
+                "prob": 0.42067
               },
               {
                 "lo": 450,
                 "hi": 475,
-                "prob": 0.54498
+                "prob": 0.51371
               }
             ]
           },
           {
             "date": "2027-04-28",
-            "reporting_date": "2026-12-14",
+            "reporting_date": "2026-12-15",
             "modal_range_bp": [
               450,
               475
             ],
             "modal_rate": 4.625,
-            "expected_rate": 4.5674,
-            "sigma": 0.1869,
-            "net_moves_expected": 1.77,
+            "expected_rate": 4.5567,
+            "sigma": 0.1903,
+            "net_moves_expected": 1.73,
             "distribution": [
               {
                 "outcome": "2 hikes",
                 "moves": 2,
-                "prob": 0.5049
+                "prob": 0.4878
               },
               {
                 "outcome": "1 hike",
                 "moves": 1,
-                "prob": 0.3044
+                "prob": 0.3218
               },
               {
                 "outcome": "3 hikes",
                 "moves": 3,
-                "prob": 0.1518
+                "prob": 0.1431
               },
               {
                 "outcome": "Hold",
                 "moves": 0,
-                "prob": 0.0389
+                "prob": 0.0473
               }
             ],
             "ranges": [
               {
                 "lo": 400,
                 "hi": 425,
-                "prob": 0.0389
+                "prob": 0.04734
               },
               {
                 "lo": 425,
                 "hi": 450,
-                "prob": 0.30439
+                "prob": 0.32176
               },
               {
                 "lo": 450,
                 "hi": 475,
-                "prob": 0.5049
+                "prob": 0.48779
               },
               {
                 "lo": 475,
                 "hi": 500,
-                "prob": 0.15182
+                "prob": 0.14311
               }
             ]
           },
           {
             "date": "2027-06-09",
-            "reporting_date": "2026-12-14",
+            "reporting_date": "2026-12-15",
             "modal_range_bp": [
               450,
               475
             ],
             "modal_rate": 4.625,
-            "expected_rate": 4.6424,
-            "sigma": 0.2192,
-            "net_moves_expected": 2.07,
+            "expected_rate": 4.6227,
+            "sigma": 0.2199,
+            "net_moves_expected": 1.99,
             "distribution": [
               {
                 "outcome": "2 hikes",
                 "moves": 2,
-                "prob": 0.4447
-              },
-              {
-                "outcome": "3 hikes",
-                "moves": 3,
-                "prob": 0.2577
+                "prob": 0.4439
               },
               {
                 "outcome": "1 hike",
                 "moves": 1,
-                "prob": 0.2247
+                "prob": 0.2492
+              },
+              {
+                "outcome": "3 hikes",
+                "moves": 3,
+                "prob": 0.2342
               },
               {
                 "outcome": "4 hikes",
                 "moves": 4,
-                "prob": 0.0455
+                "prob": 0.0378
               },
               {
                 "outcome": "Hold",
                 "moves": 0,
-                "prob": 0.0272
+                "prob": 0.0348
               }
             ],
             "ranges": [
               {
                 "lo": 400,
                 "hi": 425,
-                "prob": 0.02723
+                "prob": 0.03483
               },
               {
                 "lo": 425,
                 "hi": 450,
-                "prob": 0.22474
+                "prob": 0.24924
               },
               {
                 "lo": 450,
                 "hi": 475,
-                "prob": 0.44475
+                "prob": 0.44391
               },
               {
                 "lo": 475,
                 "hi": 500,
-                "prob": 0.25774
+                "prob": 0.2342
               },
               {
                 "lo": 500,
                 "hi": 525,
-                "prob": 0.04554
+                "prob": 0.03782
               }
             ]
           },
           {
             "date": "2027-07-28",
-            "reporting_date": "2026-12-14",
+            "reporting_date": "2026-12-15",
             "modal_range_bp": [
               450,
               475
             ],
             "modal_rate": 4.625,
-            "expected_rate": 4.6424,
-            "sigma": 0.2192,
-            "net_moves_expected": 2.07,
+            "expected_rate": 4.6117,
+            "sigma": 0.2259,
+            "net_moves_expected": 1.95,
             "distribution": [
               {
                 "outcome": "2 hikes",
                 "moves": 2,
-                "prob": 0.4447
-              },
-              {
-                "outcome": "3 hikes",
-                "moves": 3,
-                "prob": 0.2577
+                "prob": 0.4346
               },
               {
                 "outcome": "1 hike",
                 "moves": 1,
-                "prob": 0.2247
-              },
-              {
-                "outcome": "4 hikes",
-                "moves": 4,
-                "prob": 0.0455
-              },
-              {
-                "outcome": "Hold",
-                "moves": 0,
-                "prob": 0.0272
-              }
-            ],
-            "ranges": [
-              {
-                "lo": 400,
-                "hi": 425,
-                "prob": 0.02723
-              },
-              {
-                "lo": 425,
-                "hi": 450,
-                "prob": 0.22474
-              },
-              {
-                "lo": 450,
-                "hi": 475,
-                "prob": 0.44475
-              },
-              {
-                "lo": 475,
-                "hi": 500,
-                "prob": 0.25774
-              },
-              {
-                "lo": 500,
-                "hi": 525,
-                "prob": 0.04554
-              }
-            ]
-          },
-          {
-            "date": "2027-09-15",
-            "reporting_date": "2026-12-14",
-            "modal_range_bp": [
-              450,
-              475
-            ],
-            "modal_rate": 4.625,
-            "expected_rate": 4.6274,
-            "sigma": 0.2271,
-            "net_moves_expected": 2.01,
-            "distribution": [
-              {
-                "outcome": "2 hikes",
-                "moves": 2,
-                "prob": 0.4335
+                "prob": 0.2579
               },
               {
                 "outcome": "3 hikes",
                 "moves": 3,
-                "prob": 0.245
-              },
-              {
-                "outcome": "1 hike",
-                "moves": 1,
-                "prob": 0.2379
-              },
-              {
-                "outcome": "4 hikes",
-                "moves": 4,
-                "prob": 0.0428
+                "prob": 0.2255
               },
               {
                 "outcome": "Hold",
                 "moves": 0,
-                "prob": 0.0391
+                "prob": 0.0443
+              },
+              {
+                "outcome": "4 hikes",
+                "moves": 4,
+                "prob": 0.0361
               },
               {
                 "outcome": "1 cut",
                 "moves": -1,
-                "prob": 0.0016
+                "prob": 0.0015
               }
             ],
             "ranges": [
               {
                 "lo": 375,
                 "hi": 400,
-                "prob": 0.00163
+                "prob": 0.00154
               },
               {
                 "lo": 400,
                 "hi": 425,
-                "prob": 0.03908
+                "prob": 0.04432
               },
               {
                 "lo": 425,
                 "hi": 450,
-                "prob": 0.23794
+                "prob": 0.25786
               },
               {
                 "lo": 450,
                 "hi": 475,
-                "prob": 0.43352
+                "prob": 0.43463
               },
               {
                 "lo": 475,
                 "hi": 500,
-                "prob": 0.24501
+                "prob": 0.22551
               },
               {
                 "lo": 500,
                 "hi": 525,
-                "prob": 0.04281
+                "prob": 0.03615
+              }
+            ]
+          },
+          {
+            "date": "2027-09-15",
+            "reporting_date": "2026-12-15",
+            "modal_range_bp": [
+              450,
+              475
+            ],
+            "modal_rate": 4.625,
+            "expected_rate": 4.5767,
+            "sigma": 0.242,
+            "net_moves_expected": 1.81,
+            "distribution": [
+              {
+                "outcome": "2 hikes",
+                "moves": 2,
+                "prob": 0.4053
+              },
+              {
+                "outcome": "1 hike",
+                "moves": 1,
+                "prob": 0.2826
+              },
+              {
+                "outcome": "3 hikes",
+                "moves": 3,
+                "prob": 0.199
+              },
+              {
+                "outcome": "Hold",
+                "moves": 0,
+                "prob": 0.0742
+              },
+              {
+                "outcome": "4 hikes",
+                "moves": 4,
+                "prob": 0.0311
+              },
+              {
+                "outcome": "1 cut",
+                "moves": -1,
+                "prob": 0.0075
+              }
+            ],
+            "ranges": [
+              {
+                "lo": 350,
+                "hi": 375,
+                "prob": 0.00022
+              },
+              {
+                "lo": 375,
+                "hi": 400,
+                "prob": 0.00753
+              },
+              {
+                "lo": 400,
+                "hi": 425,
+                "prob": 0.07422
+              },
+              {
+                "lo": 425,
+                "hi": 450,
+                "prob": 0.2826
+              },
+              {
+                "lo": 450,
+                "hi": 475,
+                "prob": 0.40535
+              },
+              {
+                "lo": 475,
+                "hi": 500,
+                "prob": 0.199
+              },
+              {
+                "lo": 500,
+                "hi": 525,
+                "prob": 0.03109
               }
             ]
           },
@@ -9844,82 +9837,87 @@
           },
           {
             "date": "2027-11-17",
-            "reporting_date": "2026-12-14",
+            "reporting_date": "2026-12-15",
             "modal_range_bp": [
-              450,
-              475
+              425,
+              450
             ],
-            "modal_rate": 4.625,
-            "expected_rate": 4.5351,
-            "sigma": 0.2572,
-            "net_moves_expected": 1.64,
+            "modal_rate": 4.375,
+            "expected_rate": 4.4728,
+            "sigma": 0.2715,
+            "net_moves_expected": 1.39,
             "distribution": [
-              {
-                "outcome": "2 hikes",
-                "moves": 2,
-                "prob": 0.3639
-              },
               {
                 "outcome": "1 hike",
                 "moves": 1,
-                "prob": 0.3102
+                "prob": 0.3336
               },
               {
-                "outcome": "3 hikes",
-                "moves": 3,
-                "prob": 0.1704
+                "outcome": "2 hikes",
+                "moves": 2,
+                "prob": 0.3196
               },
               {
                 "outcome": "Hold",
                 "moves": 0,
-                "prob": 0.1125
+                "prob": 0.1608
               },
               {
-                "outcome": "4 hikes",
-                "moves": 4,
-                "prob": 0.027
+                "outcome": "3 hikes",
+                "moves": 3,
+                "prob": 0.1292
               },
               {
                 "outcome": "1 cut",
                 "moves": -1,
-                "prob": 0.0155
+                "prob": 0.0352
+              },
+              {
+                "outcome": "4 hikes",
+                "moves": 4,
+                "prob": 0.0182
               }
             ],
             "ranges": [
               {
+                "lo": 325,
+                "hi": 350,
+                "prob": 9e-05
+              },
+              {
                 "lo": 350,
                 "hi": 375,
-                "prob": 0.0006
+                "prob": 0.00326
               },
               {
                 "lo": 375,
                 "hi": 400,
-                "prob": 0.01546
+                "prob": 0.03523
               },
               {
                 "lo": 400,
                 "hi": 425,
-                "prob": 0.11251
+                "prob": 0.16078
               },
               {
                 "lo": 425,
                 "hi": 450,
-                "prob": 0.31016
+                "prob": 0.33359
               },
               {
                 "lo": 450,
                 "hi": 475,
-                "prob": 0.36392
+                "prob": 0.31963
               },
               {
                 "lo": 475,
                 "hi": 500,
-                "prob": 0.17035
+                "prob": 0.12925
               },
               {
                 "lo": 500,
                 "hi": 525,
-                "prob": 0.027
+                "prob": 0.01817
               }
             ]
           }
@@ -9932,12 +9930,12 @@
         "label": "Chance of a rate hike at the Jan 27 meeting",
         "futures": {
           "source": "CME FedWatch (fed funds futures)",
-          "as_of": "2026-12-14",
-          "value": 0.8496,
-          "p_hike": 0.8496,
+          "as_of": "2026-12-15",
+          "value": 0.8267,
+          "p_hike": 0.8267,
           "p_cut": 0,
-          "p_hold": 0.1504,
-          "p_move": 0.8496
+          "p_hold": 0.1733,
+          "p_move": 0.8267
         },
         "kalshi": {
           "source": "Kalshi",
@@ -10861,7 +10859,7 @@
               "cpi": "2026-11-01",
               "core": "2026-11-01",
               "ten": "2026-12-15",
-              "pol": "2026-12-15"
+              "pol": "2026-12-16"
             },
             "pol_display": "4.00\u20134.25",
             "pol_range": {
@@ -10899,15 +10897,15 @@
             "core": 2.8,
             "ten": 5.2,
             "pol": 4.0,
-            "asof": "Oct 2026",
+            "asof": "Nov 2026",
             "dates": {
               "gdp_qq": "2026-07-01",
               "gdp": "2026-07-01",
               "unemp": "2026-09-01",
-              "cpi": "2026-10-01",
-              "core": "2026-10-01",
+              "cpi": "2026-11-01",
+              "core": "2026-11-01",
               "ten": "2026-11-01",
-              "pol": "2026-12-14"
+              "pol": "2026-12-15"
             }
           },
           {
@@ -11025,7 +11023,7 @@
               "gdp": "2026-07-01",
               "cpi": "2026-11-01",
               "ten": "2026-11-01",
-              "pol": "2026-12-15"
+              "pol": "2026-12-16"
             }
           },
           {
