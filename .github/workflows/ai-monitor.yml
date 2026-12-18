@@ -64,6 +64,7 @@ jobs:
           # (A file that does not exist yet is skipped rather than failing the step.)
           for f in lab/ai-monitor/markets.json lab/ai-monitor/jobs.json lab/ai-monitor/invest.json \
                    lab/ai-monitor/prod.json lab/ai-monitor/use.json lab/ai-monitor/booms.json \
+                   lab/ai-monitor/claims.json \
                    lab/ai-monitor-future/revenue.json; do
             [ -e "$f" ] && git add "$f"
           done
