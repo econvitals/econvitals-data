@@ -1,10 +1,10 @@
 {
  "meta": {
-  "generated_at": "2026-12-17T23:30:14+00:00",
+  "generated_at": "2026-12-18T11:40:21+00:00",
   "source": "Desk research received by the macro@ mailbox (named houses), read daily by macro-briefing reader.py; statements summarized from each bank's own release",
   "call_window_days": 45,
   "quote_window_days": 21,
-  "reader_updated": "2026-12-17",
+  "reader_updated": "2026-12-18",
   "banks_with_calls": 12,
   "banks_with_statement": 12,
   "banks_with_core": 12,
@@ -171,7 +171,7 @@
     "measure": "CPI excluding food and energy (BLS)",
     "source": "bls:CUSR0000SA0L1E|yoy",
     "is_core": true,
-    "fetched_at": "2026-12-17T23:30:02+00:00",
+    "fetched_at": "2026-12-18T11:40:05+00:00",
     "stale": false,
     "error": null
    }
@@ -182,13 +182,23 @@
    "window_from": "2026-12-17",
    "latest_decision": "2026-12-17",
    "lean": {
-    "hold": 3,
-    "hike": 5,
+    "hold": 4,
+    "hike": 4,
     "cut": 0
    },
    "n_desks": 8,
-   "consensus": "Hike",
+   "consensus": "Split",
    "calls": [
+    {
+     "institution": "Evercore ISI",
+     "person": null,
+     "call": "hold",
+     "size_bp": null,
+     "meeting": null,
+     "path": "Marginally more likely than not one more hike in March under De Cos; on hold, then one or two cuts in 2028",
+     "note": null,
+     "as_of": "2026-12-18"
+    },
     {
      "institution": "Underlying Inflation Analytics",
      "person": null,
@@ -240,16 +250,6 @@
      "as_of": "2026-12-17"
     },
     {
-     "institution": "Evercore ISI",
-     "person": null,
-     "call": "hike",
-     "size_bp": null,
-     "meeting": "2026-12-17",
-     "path": null,
-     "note": null,
-     "as_of": "2026-12-17"
-    },
-    {
      "institution": "Citi",
      "person": null,
      "call": "hike",
@@ -288,7 +288,7 @@
     "measure": "HICP excluding energy, food, alcohol and tobacco (Eurostat)",
     "source": "CORE_CPI/EA",
     "is_core": true,
-    "fetched_at": "2026-12-17T23:30:02+00:00",
+    "fetched_at": "2026-12-18T11:40:05+00:00",
     "stale": false,
     "error": null
    }
@@ -299,13 +299,23 @@
    "window_from": "2026-12-17",
    "latest_decision": "2026-12-17",
    "lean": {
-    "hold": 0,
+    "hold": 1,
     "hike": 4,
     "cut": 0
    },
-   "n_desks": 4,
+   "n_desks": 5,
    "consensus": "Hike",
    "calls": [
+    {
+     "institution": "Evercore ISI",
+     "person": null,
+     "call": "hold",
+     "size_bp": null,
+     "meeting": "2027-02",
+     "path": "No more than one more hike; more scope for cuts in 2028 than any other major central bank",
+     "note": null,
+     "as_of": "2026-12-18"
+    },
     {
      "institution": "J.P. Morgan",
      "person": null,
@@ -365,7 +375,7 @@
     "measure": "CPI excluding energy, food, alcohol and tobacco (ONS)",
     "source": "CORE_CPI/GBR",
     "is_core": true,
-    "fetched_at": "2026-12-17T23:30:02+00:00",
+    "fetched_at": "2026-12-18T11:40:05+00:00",
     "stale": false,
     "error": null
    }
@@ -422,7 +432,7 @@
     "measure": "CPI excluding food and energy (Statistics Canada)",
     "source": "CORE_CPI/CAN",
     "is_core": true,
-    "fetched_at": "2026-12-17T23:30:02+00:00",
+    "fetched_at": "2026-12-18T11:40:05+00:00",
     "stale": false,
     "error": null
    }
@@ -499,7 +509,7 @@
     "measure": "Trimmed mean CPI, monthly (ABS; the RBA's measure)",
     "source": "CORE_CPI/AUS",
     "is_core": true,
-    "fetched_at": "2026-12-17T23:30:02+00:00",
+    "fetched_at": "2026-12-18T11:40:05+00:00",
     "stale": false,
     "error": null
    }
@@ -556,7 +566,7 @@
     "measure": "Core inflation 1: CPI ex fresh and seasonal products, energy and fuel (FSO)",
     "source": "CORE_CPI/CHE",
     "is_core": true,
-    "fetched_at": "2026-12-17T23:30:02+00:00",
+    "fetched_at": "2026-12-18T11:40:05+00:00",
     "stale": false,
     "error": null
    }
@@ -613,7 +623,7 @@
     "measure": "CPIF excluding energy (Statistics Sweden; the Riksbank's measure)",
     "source": "CORE_CPI/SWE",
     "is_core": true,
-    "fetched_at": "2026-12-17T23:30:02+00:00",
+    "fetched_at": "2026-12-18T11:40:05+00:00",
     "stale": false,
     "error": null
    }
@@ -660,7 +670,7 @@
     "measure": "CPI-ATE: ex energy, adjusted for taxes (Statistics Norway; Norges Bank's measure)",
     "source": "CORE_CPI/NOR",
     "is_core": true,
-    "fetched_at": "2026-12-17T23:30:02+00:00",
+    "fetched_at": "2026-12-18T11:40:05+00:00",
     "stale": false,
     "error": null
    }
@@ -718,7 +728,7 @@
     "measure": "CPI ex food, household energy and vehicle fuels, quarterly (Stats NZ)",
     "source": "CORE_CPI/NZL",
     "is_core": true,
-    "fetched_at": "2026-12-17T23:30:02+00:00",
+    "fetched_at": "2026-12-18T11:40:05+00:00",
     "stale": false,
     "error": null
    }
@@ -726,116 +736,56 @@
   "JP": {
    "code": "JP",
    "name": "Bank of Japan",
-   "window_from": "2026-11-02",
-   "latest_decision": "2026-10-30",
+   "window_from": "2026-12-18",
+   "latest_decision": "2026-12-18",
    "lean": {
-    "hold": 1,
-    "hike": 7,
+    "hold": 0,
+    "hike": 2,
     "cut": 0
    },
-   "n_desks": 8,
+   "n_desks": 2,
    "consensus": "Hike",
    "calls": [
-    {
-     "institution": "Goldman Sachs",
-     "person": null,
-     "call": "hike",
-     "size_bp": 25,
-     "meeting": "2026-12-18",
-     "path": "to 1.5%",
-     "note": null,
-     "as_of": "2026-12-17"
-    },
-    {
-     "institution": "Evercore ISI",
-     "person": null,
-     "call": "hike",
-     "size_bp": null,
-     "meeting": "2026-12-18",
-     "path": null,
-     "note": null,
-     "as_of": "2026-12-17"
-    },
-    {
-     "institution": "Bank of America",
-     "person": null,
-     "call": "hike",
-     "size_bp": 25,
-     "meeting": "2026-12-18",
-     "path": "policy rate to 1.5%",
-     "note": null,
-     "as_of": "2026-12-11"
-    },
-    {
-     "institution": "Apollo",
-     "person": "Slok",
-     "call": "hold",
-     "size_bp": null,
-     "meeting": null,
-     "path": null,
-     "note": "placeholder",
-     "as_of": "2026-12-09"
-    },
-    {
-     "institution": "Citi",
-     "person": null,
-     "call": "hike",
-     "size_bp": null,
-     "meeting": "2026-12",
-     "path": null,
-     "note": null,
-     "as_of": "2026-12-08"
-    },
-    {
-     "institution": "The Asia Group",
-     "person": null,
-     "call": "hike",
-     "size_bp": 25,
-     "meeting": "2026-12-18",
-     "path": "policy rate from 1.25% to 1.5%",
-     "note": "Ueda signaled Nov 30; hike considered highly likely",
-     "as_of": "2026-12-07"
-    },
-    {
-     "institution": "J.P. Morgan",
-     "person": null,
-     "call": "hike",
-     "size_bp": null,
-     "meeting": null,
-     "path": null,
-     "note": null,
-     "as_of": "2026-12-05"
-    },
     {
      "institution": "Underlying Inflation Analytics",
      "person": null,
      "call": "hike",
      "size_bp": null,
-     "meeting": "2026-12",
-     "path": "possibly another hike in early 2027; beyond that a bet",
-     "note": "underlying inflation at or slightly above 2% target justifies further hikes",
-     "as_of": "2026-11-20"
+     "meeting": null,
+     "path": "BoJ will probably need to raise rates at least once, if not twice, more; gradual, data-dependent",
+     "note": "Inflation persistent around or above target, possibly accelerating slightly",
+     "as_of": "2026-12-18"
+    },
+    {
+     "institution": "Citi",
+     "person": null,
+     "call": "hike",
+     "size_bp": 25,
+     "meeting": null,
+     "path": "Hikes in March and July 2027, terminal rate 2%",
+     "note": null,
+     "as_of": "2026-12-18"
     }
    ],
    "market_quotes": [],
    "statement": {
-    "announced": "2026-10-30",
-    "title": "Statement on Monetary Policy",
-    "url": "http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261030a.pdf",
-    "summary": "The Bank of Japan kept its overnight call rate target at around 1.25 percent, with one member wanting 1.5 percent. It also raised its annual ETF sales pace to about 860 billion yen from 330 billion, starting January 2027.",
-    "quote": "The Bank will encourage the uncollateralized overnight call rate to remain at around 1.25 percent.",
-    "vote": "8-1; Takata Hajime preferred raising the rate to around 1.5 percent",
-    "tilt": "neutral",
-    "summarized_at": "2026-11-02T14:18:59+00:00",
+    "announced": "2026-12-18",
+    "title": "Change in the Guideline for Money Market Operations",
+    "url": "http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+    "summary": "The Bank of Japan raised its overnight call rate target to around 1.5 percent by a 7-2 vote. It said it will keep raising the policy rate as underlying inflation is near 2 percent, with timing and pace depending on the data and risks.",
+    "quote": "the Bank will continue to raise the policy interest rate and adjust the degree of monetary accommodation, in response to developments in economic activity and prices as well as financial conditions.",
+    "vote": "7-2; Asada Toichiro and Sato Ayano preferred to maintain the current guideline",
+    "tilt": "hawkish",
+    "summarized_at": "2026-12-18T11:40:21+00:00",
     "model": "claude-sonnet-5-5"
    },
    "core_inflation": {
-    "value": 2.2,
-    "period": "2026-10",
+    "value": 2.6,
+    "period": "2026-11",
     "measure": "CPI excluding fresh food (Statistics Bureau; the BoJ's 'core')",
     "source": "CORE_CPI/JPN",
     "is_core": true,
-    "fetched_at": "2026-12-17T23:30:02+00:00",
+    "fetched_at": "2026-12-18T11:40:05+00:00",
     "stale": false,
     "error": null
    }
@@ -902,7 +852,7 @@
     "measure": "CPI excluding food and energy (National Bureau of Statistics)",
     "source": "CORE_CPI/CHN",
     "is_core": true,
-    "fetched_at": "2026-12-17T23:30:02+00:00",
+    "fetched_at": "2026-12-18T11:40:05+00:00",
     "stale": false,
     "error": null
    }
@@ -959,7 +909,7 @@
     "measure": "HEADLINE CPI — India publishes no official core measure (MoSPI)",
     "source": "CPI/IND",
     "is_core": false,
-    "fetched_at": "2026-12-17T23:30:02+00:00",
+    "fetched_at": "2026-12-18T11:40:05+00:00",
     "stale": false,
     "error": null
    }
