@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generated_at": "2026-12-20T18:37:29+00:00",
+    "generated_at": "2026-12-20T21:34:12+00:00",
     "run_date": "2026-12-20",
-    "builder_commit": "7fe7a1bfc",
+    "builder_commit": "b6cc49185",
     "schema_version": "2.0",
     "source": "The statistical agencies (BEA, BLS, Census, Treasury) and FRED, with Atlanta Fed GDPNow, the New York Fed Staff Nowcast and CME ZQ futures",
     "gdp_quarter": {
@@ -13,7 +13,7 @@
       "in_progress_label": "Q4 2026",
       "in_progress_advance_date": "2027-01-28",
       "source": "store",
-      "as_of": "2026-12-20T13:38:15-05:00"
+      "as_of": "2026-12-20T16:34:56-05:00"
     }
   },
   "sections": {
@@ -155,7 +155,7 @@
             "source": "Econvitals estimate",
             "value": 1.5,
             "quarter": "Q4 2026",
-            "as_of": "2026-12-18",
+            "as_of": "2026-12-20",
             "provenance": "hard"
           },
           {
@@ -175,7 +175,7 @@
         ],
         "composite": {
           "quarter": "Q4 2026",
-          "value": 1.8907,
+          "value": 1.8816,
           "shown": 1.9,
           "band": 1.1,
           "days_to_release": 39,
@@ -185,36 +185,36 @@
             {
               "key": "gdpnow",
               "source": "Atlanta Fed GDPNow",
-              "value": 1.4654,
+              "value": 1.4572,
               "raw": 1.4654,
-              "adjustment": 0.0,
+              "adjustment": -0.0082,
               "as_of": "2026-12-17",
               "weight": 0.45
             },
             {
               "key": "house",
               "source": "Econvitals estimate",
-              "value": 1.5122,
-              "raw": 1.5122,
+              "value": 1.4958,
+              "raw": 1.4958,
               "adjustment": 0.0,
-              "as_of": "2026-12-18",
+              "as_of": "2026-12-20",
               "weight": 0.1
             },
             {
               "key": "nyfed",
               "source": "NY Fed Staff Nowcast",
-              "value": 3.0,
+              "value": 2.9918,
               "raw": 3.0,
-              "adjustment": 0.0,
+              "adjustment": -0.0082,
               "as_of": "2026-12-18",
               "weight": 0.225
             },
             {
               "key": "street",
               "source": "Street median",
-              "value": 1.8,
+              "value": 1.7918,
               "raw": 1.8,
-              "adjustment": 0.0,
+              "adjustment": -0.0082,
               "as_of": "2026-12-19",
               "weight": 0.225,
               "n": 4
@@ -243,8 +243,8 @@
             }
           ],
           "house": {
-            "value": 1.5122,
-            "as_of": "2026-12-18",
+            "value": 1.4958,
+            "as_of": "2026-12-20",
             "stage": "trade_prices",
             "withheld": false
           },
@@ -263,7 +263,7 @@
             "label": "second estimate",
             "value": 4.3
           },
-          "as_of": "2026-12-18",
+          "as_of": "2026-12-20",
           "stage_label": "after November retail sales",
           "method": "BEA's second estimate, moved half by the source data BEA had to assume or has since revised (construction spending, retail sales, trade, inventories, state and local jobs, software revenue, the Census services survey) and half by Econvitals' own GDP tracker's move since, each scaled by how far such news has moved BEA's third estimates in the past."
         }
@@ -648,7 +648,7 @@
                   "label": "GDP",
                   "indent": 0,
                   "latest_q": 1.9,
-                  "q4q4": 2.717006
+                  "q4q4": 2.714712
                 },
                 {
                   "label": "Consumption",
@@ -666,55 +666,55 @@
                   "label": "Business fixed investment",
                   "indent": 1,
                   "latest_q": 12.5,
-                  "q4q4": 11.832096,
+                  "q4q4": 11.831709,
                   "contrib_q": 1.8,
-                  "contrib_y": 1.65834
+                  "contrib_y": 1.658285
                 },
                 {
                   "label": "Equipment",
                   "indent": 2,
                   "latest_q": 20.7,
-                  "q4q4": 17.817114
+                  "q4q4": 17.814665
                 },
                 {
                   "label": "Non-residential structures",
                   "indent": 2,
                   "latest_q": 5.0,
-                  "q4q4": 1.048937
+                  "q4q4": 1.051536
                 },
                 {
                   "label": "Intellectual property products",
                   "indent": 2,
                   "latest_q": 8.0,
-                  "q4q4": 11.546173
+                  "q4q4": 11.546169
                 },
                 {
                   "label": "Residential",
                   "indent": 1,
-                  "latest_q": -10.6,
-                  "q4q4": -4.817755,
+                  "latest_q": -10.5,
+                  "q4q4": -4.815124,
                   "contrib_q": -0.4,
-                  "contrib_y": -0.178925
+                  "contrib_y": -0.178834
                 },
                 {
                   "label": "Change in inventories",
                   "indent": 1,
                   "contrib_q": 0.4,
-                  "contrib_y": 0.428415
+                  "contrib_y": 0.428174
                 },
                 {
                   "label": "Government",
                   "indent": 0,
                   "latest_q": 1.9,
-                  "q4q4": 3.016014,
+                  "q4q4": 3.01594,
                   "contrib_q": 0.3,
-                  "contrib_y": 0.520956
+                  "contrib_y": 0.520942
                 },
                 {
                   "label": "Net exports",
                   "indent": 0,
                   "contrib_q": -2.3,
-                  "contrib_y": -1.660093
+                  "contrib_y": -1.660611
                 }
               ]
             },
@@ -725,7 +725,7 @@
                   "label": "Real final sales to private domestic purchasers",
                   "indent": 0,
                   "latest_q": 3.5,
-                  "q4q4": 3.92168
+                  "q4q4": 3.921721
                 }
               ]
             }
@@ -7682,10 +7682,10 @@
               },
               {
                 "label": "GBP/USD",
-                "value": 1.2771,
-                "as_of": "2026-12-19",
+                "value": 1.2763,
+                "as_of": "2026-12-20",
                 "chg_1d": 0.0,
-                "chg_1w": -1.1,
+                "chg_1w": -1.2,
                 "chg_ytd": -5.1,
                 "is_yield": false,
                 "provenance": "hard",
@@ -7694,9 +7694,9 @@
               {
                 "label": "USD/JPY",
                 "value": 161.8,
-                "as_of": "2026-12-19",
+                "as_of": "2026-12-20",
                 "chg_1d": -0.0,
-                "chg_1w": 0.3,
+                "chg_1w": 0.2,
                 "chg_ytd": 3.1,
                 "is_yield": false,
                 "provenance": "hard",
@@ -7704,11 +7704,11 @@
               },
               {
                 "label": "USD/CHF",
-                "value": 0.8684,
+                "value": 0.8692,
                 "as_of": "2026-12-20",
-                "chg_1d": -0.1,
-                "chg_1w": 0.6,
-                "chg_ytd": 9.5,
+                "chg_1d": 0.0,
+                "chg_1w": 0.7,
+                "chg_ytd": 9.6,
                 "is_yield": false,
                 "provenance": "hard",
                 "pct_change": true
@@ -7728,9 +7728,9 @@
                 "label": "USD/CNY",
                 "value": 6.7,
                 "as_of": "2026-12-20",
-                "chg_1d": 0.0,
-                "chg_1w": 0.3,
-                "chg_ytd": -4.1,
+                "chg_1d": -0.1,
+                "chg_1w": 0.2,
+                "chg_ytd": -4.3,
                 "is_yield": false,
                 "provenance": "hard",
                 "pct_change": true
