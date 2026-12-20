@@ -16,7 +16,7 @@ housing-monitor describe how it worked.
 | central-bank-stance | tools/central-bank-stance/data.json | every 3 hours (:10), plus an off-peak tick (:47) | FRED_API_KEY (fallback only: the Fed's target range is read off the Board's own page) |
 | fed-dot-plot | tools/fed-dot-plot/data.json | Wed/Thu/Sun 20:30 UTC | FRED_API_KEY (fallback only: the realized rate is read from the Board's own pages) |
 | trend-gaps-industries | tools/trend-gaps/industries.json | twice a day (13:50, 18:50 UTC); rebuilds only when BLS's files are new | none (BLS's flat files are public) |
-| ai-monitor | lab/ai-monitor/markets.json, jobs.json, invest.json, prod.json, use.json, booms.json; lab/ai-monitor-future/revenue.json | daily 23:17 UTC, backstop 04:43 UTC | BEA_API_KEY |
+| ai-monitor | lab/ai-monitor/markets.json, jobs.json, invest.json, prod.json, use.json, booms.json, claims.json; lab/ai-monitor-future/revenue.json | daily 23:17 UTC, backstop 04:43 UTC | BEA_API_KEY |
 | how-americans-are-doing | lab/how-americans-are-doing/data.json | monthly, 1st 12:00 UTC | FRED_API_KEY |
 | poverty-safety-net | lab/poverty-safety-net/data.json | monthly, 3rd 08:30 UTC | CENSUS_API_KEY |
 
@@ -38,8 +38,9 @@ is what the Action runs:
 | `prod` | `prod.json` | see the part’s docstring (productivity; “who is using AI” moved to `use` on 2026-12-10) | `requests` |
 | `use` | `use.json` | Census BTOS, Ramp AI Index, Anthropic Economic Index, OpenAI Signals, Google’s ATLAS | `requests` |
 | `booms` | `booms.json` | BEA’s NIPA flat file, BLS flat files, Robert Shiller’s workbook | `xlrd` |
+| `claims` | `claims.json` (Jobs → Other, added 2026-12-13) | the California Policy Lab’s monthly AI-unemployment workbook | nothing |
 
-- **Six parts, and the Overview tab has none of its own.** Since 2026-12-10 the Overview draws the other tabs’
+- **Seven parts, and the Overview tab has none of its own.** Since 2026-12-10 the Overview draws the other tabs’
   own charts, so `overview.json` and `parts/overview.py` were retired (both are in git history); the
   stock-market-value series it used to build is `markets.json` → `stock_value`, and its “Who is using
   AI” section reads `use.json`. No part reads another part’s file, so the fixed order is only for a steady log.
