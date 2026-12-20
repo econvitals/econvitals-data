@@ -182,10 +182,26 @@ def _covers(out: dict, what: str) -> dict:
     return out
 
 
+def nasdaq_get(url: str, timeout: float = 60) -> bytes:
+    """Nasdaq's API with a Chrome-impersonating handshake (curl_cffi). Since 2026-12-17 ~10:15 ET the
+    service stalls plain `requests` until it times out while answering a browser-like handshake in
+    0.3s (the macro-briefing lib/nasdaq._get fix, b801b2e4). Plain `requests` stays as the fallback."""
+    try:
+        from curl_cffi import requests as cffi_requests
+    except ImportError:
+        return http_get(url, headers={"User-Agent": BROWSER_UA, "Accept": "application/json"}, timeout=timeout)
+    r = cffi_requests.get(url, timeout=timeout, impersonate="chrome", headers={
+        "Accept": "application/json, text/plain, */*", "Origin": "https://www.nasdaq.com",
+        "Referer": "https://www.nasdaq.com/"})
+    if r.status_code != 200 or not r.content:
+        raise RuntimeError(f"could not fetch {url}: HTTP {r.status_code}")
+    return r.content
+
+
 def nasdaq_closes(sym: str, cls: str = "stocks", start: str = PRICES_FROM) -> dict:
     """{ISO day: close} from Nasdaq's historical quotes (split-adjusted, not dividend-adjusted)."""
     url = NASDAQ_API.format(sym=sym, cls=cls, a=start, b=dt.date.today().isoformat())
-    j = json.loads(http_get(url, headers={"User-Agent": BROWSER_UA, "Accept": "application/json"}, timeout=60))
+    j = json.loads(nasdaq_get(url))
     rows = ((j.get("data") or {}).get("tradesTable") or {}).get("rows") or []
     out = {}
     for r in rows:

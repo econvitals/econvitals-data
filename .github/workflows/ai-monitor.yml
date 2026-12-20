@@ -51,7 +51,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install the two packages the parts need
-        run: pip install requests xlrd
+        run: pip install requests xlrd curl_cffi
       - name: Build the data files
         env:
           BEA_API_KEY: ${{ secrets.BEA_API_KEY }}
