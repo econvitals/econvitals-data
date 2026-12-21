@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generated_at": "2026-12-20T21:34:12+00:00",
-    "run_date": "2026-12-20",
-    "builder_commit": "b6cc49185",
+    "generated_at": "2026-12-21T11:41:05+00:00",
+    "run_date": "2026-12-21",
+    "builder_commit": "690eba5ec",
     "schema_version": "2.0",
     "source": "The statistical agencies (BEA, BLS, Census, Treasury) and FRED, with Atlanta Fed GDPNow, the New York Fed Staff Nowcast and CME ZQ futures",
     "gdp_quarter": {
@@ -13,7 +13,7 @@
       "in_progress_label": "Q4 2026",
       "in_progress_advance_date": "2027-01-28",
       "source": "store",
-      "as_of": "2026-12-20T16:34:56-05:00"
+      "as_of": "2026-12-21T06:41:59-05:00"
     }
   },
   "sections": {
@@ -79,7 +79,7 @@
           "label": "Fed funds target",
           "value": 4.125,
           "display": "4.00\u20134.25%",
-          "period": "2026-12-20",
+          "period": "2026-12-21",
           "change": null,
           "change_display": null,
           "provenance": "hard"
@@ -117,11 +117,11 @@
         },
         {
           "label": "Brent",
-          "value": 87.800003,
+          "value": 88.059998,
           "display": "$88",
-          "period": "2026-12-18",
-          "change": 44.3,
-          "change_display": "+44.3% YTD",
+          "period": "2026-12-21",
+          "change": 44.7,
+          "change_display": "+44.7% YTD",
           "provenance": "hard"
         },
         {
@@ -145,7 +145,7 @@
             "source": "Econvitals Composite",
             "value": 1.9,
             "quarter": "Q4 2026",
-            "as_of": "2026-12-20",
+            "as_of": "2026-12-21",
             "provenance": "hard",
             "band": 1.1,
             "legs": 4,
@@ -178,7 +178,7 @@
           "value": 1.8816,
           "shown": 1.9,
           "band": 1.1,
-          "days_to_release": 39,
+          "days_to_release": 38,
           "advance_release": "2027-01-28",
           "advance_release_status": "scheduled",
           "legs": [
@@ -251,7 +251,7 @@
           "moved": "GDPNow \u22120.2 to 1.5 on 2026-12-17, mostly housing after Housing starts, Import and export prices; NY Fed unchanged at 3.0 on 2026-12-18.",
           "target": "BEA advance estimate",
           "method": "Fixed weights by days to the advance estimate: Econvitals' own estimate 10%; of the rest, equal beyond 45 days, then GDPNow 0.5 at 15-45 days and 0.6 inside 15 days, the NY Fed model and the Street median sharing the remainder. Until a tracker updates after a release, it is moved by half of Econvitals' own estimate's change since its last update. Band = GDPNow's average miss at this horizon.",
-          "as_of": "2026-12-20"
+          "as_of": "2026-12-21"
         },
         "revision": {
           "quarter_label": "Q3 2026",
@@ -7635,13 +7635,25 @@
             "rows": [
               {
                 "label": "VIX",
-                "value": 17.39,
-                "as_of": "2026-12-18",
-                "chg_1d": -2.99,
-                "chg_1w": -5.86,
-                "chg_ytd": 2.44,
+                "value": 17.72,
+                "as_of": "2026-12-21",
+                "chg_1d": 0.33,
+                "chg_1w": -6.89,
+                "chg_ytd": 2.77,
                 "is_yield": false,
                 "provenance": "hard"
+              },
+              {
+                "label": "Baa\u201310y spread",
+                "value": 159.0,
+                "as_of": "2026-12-17",
+                "chg_1d": -6.0,
+                "chg_1w": 3.0,
+                "chg_ytd": -13.0,
+                "is_yield": false,
+                "provenance": "hard",
+                "unit": "bp",
+                "source": "Moody\u2019s via FRED"
               },
               {
                 "label": "NFCI",
@@ -7660,65 +7672,65 @@
             "rows": [
               {
                 "label": "Dollar (DXY)",
-                "value": 106.29,
-                "as_of": "2026-12-18",
-                "chg_1d": 0.2,
-                "chg_1w": 0.7,
-                "chg_ytd": 8.2,
+                "value": 106.12,
+                "as_of": "2026-12-21",
+                "chg_1d": -0.2,
+                "chg_1w": 0.2,
+                "chg_ytd": 8.0,
                 "is_yield": false,
                 "provenance": "hard",
                 "pct_change": true
               },
               {
                 "label": "EUR/USD",
-                "value": 1.067,
-                "as_of": "2026-12-19",
-                "chg_1d": 0.0,
-                "chg_1w": -1.1,
-                "chg_ytd": -9.2,
+                "value": 1.0705,
+                "as_of": "2026-12-21",
+                "chg_1d": 0.2,
+                "chg_1w": -0.3,
+                "chg_ytd": -8.9,
                 "is_yield": false,
                 "provenance": "hard",
                 "pct_change": true
               },
               {
                 "label": "GBP/USD",
-                "value": 1.2763,
-                "as_of": "2026-12-20",
-                "chg_1d": 0.0,
-                "chg_1w": -1.2,
-                "chg_ytd": -5.1,
+                "value": 1.2783,
+                "as_of": "2026-12-21",
+                "chg_1d": 0.1,
+                "chg_1w": -0.5,
+                "chg_ytd": -5.0,
                 "is_yield": false,
                 "provenance": "hard",
                 "pct_change": true
               },
               {
                 "label": "USD/JPY",
-                "value": 161.8,
-                "as_of": "2026-12-20",
-                "chg_1d": -0.0,
-                "chg_1w": 0.2,
-                "chg_ytd": 3.1,
+                "value": 161.6,
+                "as_of": "2026-12-21",
+                "chg_1d": -0.1,
+                "chg_1w": -0.1,
+                "chg_ytd": 3.0,
                 "is_yield": false,
                 "provenance": "hard",
                 "pct_change": true
               },
               {
                 "label": "USD/CHF",
-                "value": 0.8692,
-                "as_of": "2026-12-20",
-                "chg_1d": 0.0,
-                "chg_1w": 0.7,
-                "chg_ytd": 9.6,
+                "value": 0.8666,
+                "as_of": "2026-12-21",
+                "chg_1d": -0.1,
+                "chg_1w": -0.0,
+                "chg_ytd": 9.3,
                 "is_yield": false,
                 "provenance": "hard",
                 "pct_change": true
               },
               {
                 "label": "USD/CAD",
-                "value": 1.4423,
-                "as_of": "2026-12-20",
+                "value": 1.4415,
+                "as_of": "2026-12-21",
                 "chg_1d": 0.0,
-                "chg_1w": 0.3,
+                "chg_1w": -0.1,
                 "chg_ytd": 5.1,
                 "is_yield": false,
                 "provenance": "hard",
@@ -7726,10 +7738,10 @@
               },
               {
                 "label": "USD/CNY",
-                "value": 6.7,
-                "as_of": "2026-12-20",
-                "chg_1d": -0.1,
-                "chg_1w": 0.2,
+                "value": 6.69,
+                "as_of": "2026-12-21",
+                "chg_1d": -0.2,
+                "chg_1w": -0.0,
                 "chg_ytd": -4.3,
                 "is_yield": false,
                 "provenance": "hard",
@@ -7742,66 +7754,66 @@
             "rows": [
               {
                 "label": "WTI ($/bbl, front-month)",
-                "value": 80.7,
-                "as_of": "2026-12-18",
-                "chg_1d": -1.0,
+                "value": 81.0,
+                "as_of": "2026-12-21",
+                "chg_1d": -0.3,
                 "chg_1w": 4.5,
-                "chg_ytd": 40.5,
+                "chg_ytd": 41.0,
                 "pct_change": true,
                 "is_yield": false,
                 "provenance": "hard"
               },
               {
                 "label": "Brent ($/bbl, front-month)",
-                "value": 87.8,
-                "as_of": "2026-12-18",
-                "chg_1d": -2.1,
-                "chg_1w": 3.6,
-                "chg_ytd": 44.3,
+                "value": 88.1,
+                "as_of": "2026-12-21",
+                "chg_1d": -2.2,
+                "chg_1w": 3.9,
+                "chg_ytd": 44.7,
                 "pct_change": true,
                 "is_yield": false,
                 "provenance": "hard"
               },
               {
                 "label": "Natural gas ($/MMBtu, front-month)",
-                "value": 3.57,
-                "as_of": "2026-12-18",
-                "chg_1d": -1.0,
-                "chg_1w": -10.1,
-                "chg_ytd": -3.1,
+                "value": 3.53,
+                "as_of": "2026-12-21",
+                "chg_1d": -1.1,
+                "chg_1w": -10.3,
+                "chg_ytd": -4.2,
                 "pct_change": true,
                 "is_yield": false,
                 "provenance": "hard"
               },
               {
                 "label": "Gold ($/oz, front-month)",
-                "value": 3678.0,
-                "as_of": "2026-12-18",
-                "chg_1d": -1.5,
-                "chg_1w": -1.8,
-                "chg_ytd": -15.3,
+                "value": 3665.0,
+                "as_of": "2026-12-21",
+                "chg_1d": -0.3,
+                "chg_1w": -0.7,
+                "chg_ytd": -15.6,
                 "pct_change": true,
                 "is_yield": false,
                 "provenance": "hard"
               },
               {
                 "label": "Silver ($/oz, front-month)",
-                "value": 43.14,
-                "as_of": "2026-12-18",
-                "chg_1d": -0.4,
-                "chg_1w": -0.4,
-                "chg_ytd": -38.5,
+                "value": 42.97,
+                "as_of": "2026-12-21",
+                "chg_1d": 0.5,
+                "chg_1w": 3.0,
+                "chg_ytd": -38.7,
                 "pct_change": true,
                 "is_yield": false,
                 "provenance": "hard"
               },
               {
                 "label": "Copper ($/lb, front-month)",
-                "value": 5.45,
-                "as_of": "2026-12-18",
-                "chg_1d": 0.7,
-                "chg_1w": 1.1,
-                "chg_ytd": -3.2,
+                "value": 5.51,
+                "as_of": "2026-12-21",
+                "chg_1d": 2.3,
+                "chg_1w": 5.2,
+                "chg_ytd": -2.1,
                 "pct_change": true,
                 "is_yield": false,
                 "provenance": "hard"
@@ -7824,7 +7836,7 @@
             ]
           }
         ],
-        "footnote": "All rows are live/intraday, the publisher\u2019s own same-day close, or weekly-by-nature (mortgage, NFCI). The 2-year, 2s10s, real 10y and the two breakevens are the U.S. Treasury\u2019s official curve for the last completed session \u2014 there is no intraday quote for a 2-year or for TIPS \u2014 so the slope is that session\u2019s 10-year less that session\u2019s 2-year. During the trading day the 5-, 10- and 30-year are live quotes of the Cboe Treasury yield indexes, and after the close they are the Treasury\u2019s official close, the figure in the Key Indicators. Every year-to-date change in a Treasury yield is measured from the Treasury\u2019s official close on the last trading day of the prior year. Dollar (DXY) is the ICE dollar index. FX rows are market quotes: EUR/USD and GBP/USD are dollars per euro or pound, USD/JPY, USD/CHF, USD/CAD and USD/CNY are foreign currency per dollar, and each change is the change in the quote shown."
+        "footnote": "All rows are live/intraday, the publisher\u2019s own same-day close, or weekly-by-nature (mortgage, NFCI), except the Baa\u201310y spread (Moody\u2019s seasoned Baa corporate yield less the 10-year Treasury; source: Moody\u2019s via FRED), which posts a business day late and is dated in the table. The 2-year, 2s10s, real 10y and the two breakevens are the U.S. Treasury\u2019s official curve for the last completed session \u2014 there is no intraday quote for a 2-year or for TIPS \u2014 so the slope is that session\u2019s 10-year less that session\u2019s 2-year. During the trading day the 5-, 10- and 30-year are live quotes of the Cboe Treasury yield indexes, and after the close they are the Treasury\u2019s official close, the figure in the Key Indicators. Every year-to-date change in a Treasury yield is measured from the Treasury\u2019s official close on the last trading day of the prior year. Dollar (DXY) is the ICE dollar index. FX rows are market quotes: EUR/USD and GBP/USD are dollars per euro or pound, USD/JPY, USD/CHF, USD/CAD and USD/CNY are foreign currency per dollar, and each change is the change in the quote shown."
       }
     },
     "fed": {
@@ -7835,7 +7847,7 @@
         "upper": 4.25,
         "midpoint": 4.125,
         "display": "4.00\u20134.25%",
-        "as_of": "2026-12-20"
+        "as_of": "2026-12-21"
       },
       "actual_path": [
         {
@@ -9253,6 +9265,10 @@
         {
           "date": "2026-12-20",
           "midpoint": 4.125
+        },
+        {
+          "date": "2026-12-21",
+          "midpoint": 4.125
         }
       ],
       "replication": {
@@ -9263,7 +9279,7 @@
         "path_year": 2027,
         "path_rolled": true,
         "anchor_midpoint": 4.125,
-        "anchor_source": "FRED DFEDTARU/DFEDTARL (as of 2026-12-20)",
+        "anchor_source": "FRED DFEDTARU/DFEDTARL (as of 2026-12-21)",
         "current_range_bp": [
           400,
           425
@@ -9407,7 +9423,7 @@
         "moves_priced_year_end_expected": 2.06,
         "now_curve": [
           {
-            "date": "2026-12-20",
+            "date": "2026-12-21",
             "rate": 4.125
           },
           {
@@ -9445,7 +9461,7 @@
         ],
         "now_curve_modal": [
           {
-            "date": "2026-12-20",
+            "date": "2026-12-21",
             "rate": 4.125
           },
           {
@@ -9483,7 +9499,7 @@
         ],
         "now_curve_expected": [
           {
-            "date": "2026-12-20",
+            "date": "2026-12-21",
             "rate": 4.125
           },
           {
@@ -10993,7 +11009,7 @@
               "cpi": "2026-11-01",
               "core": "2026-11-01",
               "ten": "2026-12-18",
-              "pol": "2026-12-20"
+              "pol": "2026-12-21"
             },
             "pol_display": "4.00\u20134.25",
             "pol_range": {
@@ -11039,7 +11055,7 @@
               "cpi": "2026-11-01",
               "core": "2026-11-01",
               "ten": "2026-11-01",
-              "pol": "2026-12-17"
+              "pol": "2026-12-18"
             }
           },
           {
@@ -11059,7 +11075,7 @@
               "cpi": "2026-11-01",
               "core": "2026-11-01",
               "ten": "2026-11-01",
-              "pol": "2026-12-20"
+              "pol": "2026-12-21"
             }
           },
           {
@@ -11079,7 +11095,7 @@
               "cpi": "2026-11-01",
               "core": "2026-11-01",
               "ten": "2026-11-01",
-              "pol": "2026-12-20"
+              "pol": "2026-12-21"
             }
           },
           {
@@ -11099,7 +11115,7 @@
               "cpi": "2026-11-01",
               "core": "2026-11-01",
               "ten": "2026-10-01",
-              "pol": "2026-12-20"
+              "pol": "2026-12-21"
             }
           },
           {
@@ -11110,7 +11126,7 @@
             "cpi": 2.5,
             "core": 2.6,
             "ten": 2.81,
-            "pol": 1.25,
+            "pol": 1.5,
             "asof": "Nov 2026",
             "dates": {
               "gdp_qq": "2026-07-01",
@@ -11119,7 +11135,7 @@
               "cpi": "2026-11-01",
               "core": "2026-11-01",
               "ten": "2026-11-01",
-              "pol": "2026-12-15"
+              "pol": "2026-12-18"
             }
           },
           {
@@ -11139,7 +11155,7 @@
               "cpi": "2026-11-01",
               "core": "2026-11-01",
               "ten": "2026-11-01",
-              "pol": "2026-12-20"
+              "pol": "2026-12-21"
             }
           },
           {
@@ -11157,7 +11173,7 @@
               "gdp": "2026-07-01",
               "cpi": "2026-11-01",
               "ten": "2026-11-01",
-              "pol": "2026-12-20"
+              "pol": "2026-12-21"
             }
           },
           {
