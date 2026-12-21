@@ -191,7 +191,15 @@ def prior_fast_row(code: str, fast, series: list[tuple[str, float]], prior: dict
 #: days), so the rate cell read "2.50% through Dec 9" beside the bank's own "raised … to 2.75%".
 #: The RBNZ ("OCR increased by 25 basis points to 3%") and the Riksbank ("Policy rate raised to
 #: 2 per cent") read through BIS, which ran five days behind the RBNZ's 2026-12-09 hike.
-DECISION_TOPUP = {"CA", "NZ", "SE"}
+#: The Bank of Japan's change release is titled only "Change in the Guideline for Money Market
+#: Operations"; the rate is in its body, which the feed's excerpt carries ("The Bank will encourage
+#: the uncollateralized overnight call rate to remain at around 1.5 percent"). BIS read 1.25
+#: through Dec 15 beside the bank's own 2026-12-18 move to 1.5 (econvitals patrol, 2026-12-21).
+DECISION_TOPUP = {"CA", "NZ", "SE", "JP"}
+DECISION_FROM_EXCERPT = {"JP"}
+_GUIDELINE_RATE = __import__("re").compile(
+    r"uncollateralized\s+overnight\s+call\s+rate\s+to\s+remain\s+at\s+around\s+(-?\d+(?:\.\d+)?)\s*percent",
+    __import__("re").I)
 _FRAC = {"¼": 0.25, "½": 0.5, "¾": 0.75}
 _DECISION_RATE = __import__("re").compile(
     r"\b(raise[sd]|increase[sd]|lower(?:s|ed)|cuts?|reduce[sd])\b.*?\bto\s+(\d+)?([¼½¾]|\.\d+)?\s*(?:per\s*cent|%)",
@@ -208,6 +216,13 @@ def decision_rate(title: str):
     return whole + (_FRAC[part] if part in _FRAC else float(part or 0))
 
 
+def guideline_rate(excerpt: str):
+    """The call-rate target a Bank of Japan statement names, or None. A hold statement names the
+    unchanged rate, which apply_decision ignores because it equals the last value."""
+    m = _GUIDELINE_RATE.search(excerpt or "")
+    return float(m.group(1)) if m else None
+
+
 def apply_decision(code: str, series: list[tuple[str, float]], dec: dict):
     """Append the bank's own announced rate when its decision is newer than the rate data.
     Only for DECISION_TOPUP banks, only a change of at most one point, and only when the
@@ -216,7 +231,8 @@ def apply_decision(code: str, series: list[tuple[str, float]], dec: dict):
         return series, None
     ann = str(dec["announced"])[:10]
     last_d, last_v = series[-1]
-    new = decision_rate(dec.get("title") or "")
+    new = (guideline_rate(dec.get("excerpt") or "") if code in DECISION_FROM_EXCERPT
+           else decision_rate(dec.get("title") or ""))
     if new is None or ann < last_d or abs(new - last_v) < 1e-9 or abs(new - last_v) > 1.0:
         return series, None
     # Same day as the feed's last print (the feed carried the old rate for announcement day):

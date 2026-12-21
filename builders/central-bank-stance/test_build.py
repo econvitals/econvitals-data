@@ -522,6 +522,22 @@ class DecisionTopUp(unittest.TestCase):
         self.assertEqual(ann, "2026-12-09")
         self.assertEqual(s[-1], ("2026-12-09", 3.0))
 
+    def test_boj_rate_read_from_the_statement_body(self):
+        """BIS read 1.25 through Dec 15 beside the BoJ's own Dec 18 move to "around 1.5 percent"."""
+        dec = {"announced": "2026-12-18", "title": "Change in the Guideline for Money Market Operations",
+               "excerpt": ("December 18, 2026\nBank of Japan\n[Note]\nThe Bank will encourage the "
+                           "uncollateralized overnight call rate to remain at around 1.5\npercent.\n"
+                           "The interest rate applied to the complementary deposit facility ... will be "
+                           "1.5 percent.\nThe basic loan rate ... will be 1.75\npercent.")}
+        self.assertEqual(build.guideline_rate(dec["excerpt"]), 1.5)
+        s, ann = build.apply_decision("JP", [("2026-09-24", 1.25), ("2026-12-15", 1.25)], dec)
+        self.assertEqual(ann, "2026-12-18")
+        self.assertEqual(s[-1], ("2026-12-18", 1.5))
+        hold = {"announced": "2026-10-30", "title": "Statement on Monetary Policy",
+                "excerpt": "The Bank will encourage the uncollateralized overnight call rate to remain at around 1.25 percent."}
+        self.assertIsNone(build.apply_decision("JP", [("2026-10-29", 1.25)], hold)[1])
+        self.assertIsNone(build.apply_decision("JP", [("2026-12-15", 1.25)], {"announced": "2026-12-18", "title": "x"})[1])
+
     def test_feed_refused_this_run_uses_the_prior_decision(self):
         prior = {"NZ": {"decision": {"announced": "2026-12-09",
                                      "title": "OCR increased by 25 basis points to 3%"}}}
