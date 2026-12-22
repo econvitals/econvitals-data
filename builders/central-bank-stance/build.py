@@ -241,6 +241,35 @@ def apply_decision(code: str, series: list[tuple[str, float]], dec: dict):
     return head + [(ann, new)], ann
 
 
+#: The ECB announces on a Thursday and its new rate takes effect the next Wednesday. For those days
+#: the rate in force is still the old one, so the row must also say what has been decided: on
+#: 2026-12-22 it read "2.50%, last move Sep 2026" beside the 2026-12-17 increase to 2.75%
+#: (Econvitals patrol). The deposit facility is the first of the three rates the statement lists.
+PENDING_BANKS = {"XM"}
+_ECB_EFFECT = __import__("re").compile(
+    r"interest\s+rates?\s+on\s+the\s+deposit\s+facility[^.]*?\bto\s+(-?\d+(?:\.\d+)?)\s*%"
+    r".{0,120}?with\s+effect\s+from\s+(\d{1,2})\s+([A-Z][a-z]+)\s+(\d{4})",
+    __import__("re").S)
+
+
+def pending_move(code: str, text: str, rate: float, today: date):
+    """{rate, rate_display, delta_bps, direction, effective} for a decided move that is not yet in
+    force, or None: a hold, a move already in effect, or a statement not in the known form."""
+    m = _ECB_EFFECT.search(text or "") if code in PENDING_BANKS else None
+    if not m:
+        return None
+    try:
+        eff = datetime.strptime(f"{m.group(2)} {m.group(3)} {m.group(4)}", "%d %B %Y").date()
+    except ValueError:
+        return None
+    new = float(m.group(1))
+    delta = round((new - rate) * 100)
+    if eff <= today or not delta or abs(delta) > 100:
+        return None
+    return {"rate": new, "rate_display": fmt_rate(new), "delta_bps": delta,
+            "direction": "up" if delta > 0 else "down", "effective": eff.isoformat()}
+
+
 def decision_for_rate(code: str, decisions: dict, prior: dict) -> dict:
     """This run's decision for the bank, or — when its feed did not answer — the prior run's,
     which is the one the page keeps showing (main(): a failed feed keeps the prior decision)."""
@@ -731,6 +760,11 @@ def main() -> None:
                 "source_url": dec.get("source_url"), "label": dec.get("label")}
             decision["error"] = err
             decision["fetched_at"] = dec.get("fetched_at")
+        pending = pending_move(code, dec.get("text") or dec.get("excerpt") or "", rate,
+                               date.fromisoformat(today))
+        if pending is None and not dec.get("announced"):       # feed down: keep the prior run's
+            was = (prior.get(code) or {}).get("pending_move")
+            pending = was if was and str(was.get("effective")) > today and was.get("rate") != rate else None
         mv_display = None
         if mv:
             arrow = "▲" if mv["direction"] == "up" else "▼"
@@ -751,6 +785,7 @@ def main() -> None:
             "fast": bool(fast),
             "manual": bool(manual),
             "last_move": (mv | {"display": mv_display}) if mv else None,
+            "pending_move": pending,
             "phase": phase,
             "phase_source": phase_source,
             "override_expired": override_dropped,

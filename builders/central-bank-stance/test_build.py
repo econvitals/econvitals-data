@@ -547,6 +547,21 @@ class DecisionTopUp(unittest.TestCase):
         self.assertEqual(build.decision_for_rate("NZ", fresh, prior)["announced"], "2026-12-10")
         self.assertEqual(build.decision_for_rate("NZ", {}, {}), {})
 
+    def test_ecb_decided_move_not_yet_in_force(self):
+        text = ("The Governing Council decided to raise the three key ECB interest rates by 25 basis points. "
+                "Accordingly, the interest rates on the deposit facility, the main refinancing operations and the "
+                "marginal lending facility will be increased to 2.75%, 2.90% and 3.15% respectively, with effect "
+                "from 23 December 2026.")
+        day = build.date
+        got = build.pending_move("XM", text, 2.5, day(2026, 12, 22))
+        self.assertEqual((got["rate"], got["rate_display"], got["delta_bps"], got["direction"], got["effective"]),
+                         (2.75, "2.75%", 25, "up", "2026-12-23"))
+        self.assertIsNone(build.pending_move("XM", text, 2.75, day(2026, 12, 23)))    # in force
+        self.assertIsNone(build.pending_move("GB", text, 2.5, day(2026, 12, 22)))
+        hold = ("The interest rates on the deposit facility, the main refinancing operations and the marginal "
+                "lending facility will remain unchanged at 2.50%, 2.65% and 2.90% respectively.")
+        self.assertIsNone(build.pending_move("XM", hold, 2.5, day(2026, 10, 30)))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)
