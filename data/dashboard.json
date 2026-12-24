@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generated_at": "2026-12-24T17:25:04+00:00",
+    "generated_at": "2026-12-24T19:41:03+00:00",
     "run_date": "2026-12-24",
-    "builder_commit": "db2393929",
+    "builder_commit": "2105059e4",
     "schema_version": "2.0",
     "source": "The statistical agencies (BEA, BLS, Census, Treasury) and FRED, with Atlanta Fed GDPNow, the New York Fed Staff Nowcast and CME ZQ futures",
     "gdp_quarter": {
@@ -13,18 +13,8 @@
       "in_progress_label": "Q4 2026",
       "in_progress_advance_date": "2027-01-28",
       "source": "store",
-      "as_of": "2026-12-24T12:26:07-05:00"
-    },
-    "source_failures": [
-      {
-        "source": "last-good carry-forward",
-        "reason": "1 of 1 lost rows/values restored from the last good build (2026-12-24T16:09:25+00:00) \u2014 a source this build reads live (FRED?) answered nothing; see the per-item entries"
-      },
-      {
-        "source": "sections.international.table.rows[Euro area].unemp",
-        "reason": "value null in this build \u2014 restored from the last good build of 2026-12-24T16:09:25+00:00"
-      }
-    ]
+      "as_of": "2026-12-24T14:42:09-05:00"
+    }
   },
   "sections": {
     "quick_lookup": {
@@ -118,8 +108,8 @@
         },
         {
           "label": "S&P 500",
-          "value": 7434.0,
-          "display": "7,434",
+          "value": 7431.0,
+          "display": "7,431",
           "period": "2026-12-24",
           "change": 8.6,
           "change_display": "+8.6% YTD",
@@ -127,7 +117,7 @@
         },
         {
           "label": "Brent",
-          "value": 88.239998,
+          "value": 88.220001,
           "display": "$88",
           "period": "2026-12-24",
           "change": 45.0,
@@ -179,13 +169,13 @@
             "source": "NY Fed Staff Nowcast",
             "value": 3.0,
             "quarter": "Q4 2026",
-            "as_of": "2026-12-18",
+            "as_of": "2026-12-25",
             "provenance": "hard"
           }
         ],
         "composite": {
           "quarter": "Q4 2026",
-          "value": 1.4755,
+          "value": 1.4623,
           "shown": 1.5,
           "band": 1.1,
           "days_to_release": 35,
@@ -213,21 +203,21 @@
             {
               "key": "nyfed",
               "source": "NY Fed Staff Nowcast",
-              "value": 2.8546,
-              "raw": 3.0,
-              "adjustment": -0.1454,
-              "as_of": "2026-12-18",
+              "value": 2.95,
+              "raw": 2.95,
+              "adjustment": 0.0,
+              "as_of": "2026-12-25",
               "weight": 0.225
             },
             {
               "key": "street",
               "source": "Street median",
-              "value": 1.6087,
-              "raw": 1.75,
-              "adjustment": -0.1413,
+              "value": 1.4546,
+              "raw": 1.6,
+              "adjustment": -0.1454,
               "as_of": "2026-12-23",
               "weight": 0.225,
-              "n": 4
+              "n": 5
             }
           ],
           "street_firms": [
@@ -240,6 +230,11 @@
               "house": "Pantheon Macro",
               "value": 1.5,
               "as_of": "2026-12-21"
+            },
+            {
+              "house": "Morgan Stanley",
+              "value": 1.6,
+              "as_of": "2026-12-18"
             },
             {
               "house": "J.P. Morgan",
@@ -258,7 +253,7 @@
             "stage": "m3_adv",
             "withheld": false
           },
-          "moved": "GDPNow \u22120.7 to 0.8 on 2026-12-23, mostly consumer spending after GDP (Q3 3rd estimate), Personal income and outlays, Advance Census manufacturing (M3-1), New-home sales; NY Fed unchanged at 3.0 on 2026-12-18.",
+          "moved": "GDPNow \u22120.7 to 0.8 on 2026-12-23, mostly consumer spending after GDP (Q3 3rd estimate), Personal income and outlays, Advance Census manufacturing (M3-1), New-home sales; NY Fed unchanged at 3.0 on 2026-12-25.",
           "target": "BEA advance estimate",
           "method": "Fixed weights by days to the advance estimate: Econvitals' own estimate 10%; of the rest, equal beyond 45 days, then GDPNow 0.5 at 15-45 days and 0.6 inside 15 days, the NY Fed model and the Street median sharing the remainder. Until a tracker updates after a release, it is moved by half of Econvitals' own estimate's change since its last update. Band = GDPNow's average miss at this horizon.",
           "as_of": "2026-12-24"
@@ -629,114 +624,6 @@
           "Latest quarter (ar.)",
           "4-quarter"
         ]
-      },
-      "tracker": {
-        "quarter": "Q4 2026",
-        "actual_through": "Q3 2026",
-        "show_until": "2027-01-28T08:30:00-05:00",
-        "note": "Q4 2026 is Econvitals' tracking estimate: GDP is the Econvitals Composite of all the trackers above; the components blend the two that publish a breakdown, GDPNow and Econvitals' estimate, at their composite weights. BEA publishes its advance estimate Jan 28.",
-        "table": {
-          "groups": [
-            {
-              "name": "Expenditure",
-              "rows": [
-                {
-                  "label": "GDP",
-                  "indent": 0,
-                  "latest_q": 1.5,
-                  "q4q4": 2.604545
-                },
-                {
-                  "label": "Consumption",
-                  "indent": 0,
-                  "latest_q": 1.8,
-                  "q4q4": 2.551318,
-                  "contrib_q": 1.2,
-                  "contrib_y": 1.714895
-                },
-                {
-                  "label": "Investment",
-                  "indent": 0
-                },
-                {
-                  "label": "Business fixed investment",
-                  "indent": 1,
-                  "latest_q": 12.7,
-                  "q4q4": 11.733622,
-                  "contrib_q": 1.8,
-                  "contrib_y": 1.645238
-                },
-                {
-                  "label": "Equipment",
-                  "indent": 2,
-                  "latest_q": 21.6,
-                  "q4q4": 18.092181
-                },
-                {
-                  "label": "Non-residential structures",
-                  "indent": 2,
-                  "latest_q": 5.0,
-                  "q4q4": 1.210037
-                },
-                {
-                  "label": "Intellectual property products",
-                  "indent": 2,
-                  "latest_q": 7.6,
-                  "q4q4": 10.92349
-                },
-                {
-                  "label": "Residential",
-                  "indent": 1,
-                  "latest_q": -9.9,
-                  "q4q4": -4.863359,
-                  "contrib_q": -0.4,
-                  "contrib_y": -0.179678
-                },
-                {
-                  "label": "Change in inventories",
-                  "indent": 1,
-                  "contrib_q": 0.1,
-                  "contrib_y": 0.403039
-                },
-                {
-                  "label": "Government",
-                  "indent": 0,
-                  "latest_q": 1.8,
-                  "q4q4": 2.990101,
-                  "contrib_q": 0.3,
-                  "contrib_y": 0.514626
-                },
-                {
-                  "label": "Net exports",
-                  "indent": 0,
-                  "contrib_q": -2.3,
-                  "contrib_y": -1.641412
-                }
-              ]
-            },
-            {
-              "name": "Other measures",
-              "rows": [
-                {
-                  "label": "Real final sales to private domestic purchasers",
-                  "indent": 0,
-                  "latest_q": 3.1,
-                  "q4q4": 3.746936
-                }
-              ]
-            }
-          ]
-        },
-        "charts": {
-          "real-gdp": "real-gdp-tracker",
-          "gdp-contributions-summary": "gdp-contributions-summary-tracker",
-          "real-final-sales-pdp": "real-final-sales-pdp-tracker",
-          "real-pce": "real-pce-tracker",
-          "real-nonres-fixed-investment": "real-nonres-fixed-investment-tracker",
-          "real-residential-investment": "real-residential-investment-tracker",
-          "real-government": "real-government-tracker",
-          "gdp-contrib-net-exports": "gdp-contrib-net-exports-tracker"
-        }
       }
     },
     "labor": {
@@ -7338,11 +7225,11 @@
               },
               {
                 "label": "5-year",
-                "value": 4.87,
+                "value": 4.86,
                 "as_of": "2026-12-24",
-                "chg_1d": 0.0,
-                "chg_1w": 0.07,
-                "chg_ytd": 1.14,
+                "chg_1d": -0.01,
+                "chg_1w": 0.06,
+                "chg_ytd": 1.13,
                 "is_yield": true,
                 "provenance": "hard",
                 "basis": "live quote",
@@ -7359,11 +7246,11 @@
               },
               {
                 "label": "10-year",
-                "value": 5.04,
+                "value": 5.03,
                 "as_of": "2026-12-24",
-                "chg_1d": 0.01,
-                "chg_1w": 0.07,
-                "chg_ytd": 0.86,
+                "chg_1d": 0.0,
+                "chg_1w": 0.06,
+                "chg_ytd": 0.85,
                 "is_yield": true,
                 "provenance": "hard",
                 "basis": "live quote",
@@ -7380,11 +7267,11 @@
               },
               {
                 "label": "30-year",
-                "value": 5.44,
+                "value": 5.43,
                 "as_of": "2026-12-24",
                 "chg_1d": 0.01,
                 "chg_1w": 0.07,
-                "chg_ytd": 0.6,
+                "chg_ytd": 0.59,
                 "is_yield": true,
                 "provenance": "hard",
                 "basis": "live quote",
@@ -7470,11 +7357,11 @@
             "rows": [
               {
                 "label": "VIX",
-                "value": 14.93,
+                "value": 14.82,
                 "as_of": "2026-12-24",
-                "chg_1d": -0.75,
-                "chg_1w": -5.45,
-                "chg_ytd": -0.02,
+                "chg_1d": -0.86,
+                "chg_1w": -5.56,
+                "chg_ytd": -0.13,
                 "is_yield": false,
                 "provenance": "hard"
               },
@@ -7518,18 +7405,18 @@
               },
               {
                 "label": "EUR/USD",
-                "value": 1.0708,
+                "value": 1.0706,
                 "as_of": "2026-12-24",
-                "chg_1d": 0.3,
+                "chg_1d": 0.2,
                 "chg_1w": -0.2,
-                "chg_ytd": -8.8,
+                "chg_ytd": -8.9,
                 "is_yield": false,
                 "provenance": "hard",
                 "pct_change": true
               },
               {
                 "label": "GBP/USD",
-                "value": 1.28,
+                "value": 1.2798,
                 "as_of": "2026-12-24",
                 "chg_1d": 0.4,
                 "chg_1w": 0.1,
@@ -7543,7 +7430,7 @@
                 "value": 161.9,
                 "as_of": "2026-12-24",
                 "chg_1d": 0.1,
-                "chg_1w": 0.2,
+                "chg_1w": 0.3,
                 "chg_ytd": 3.2,
                 "is_yield": false,
                 "provenance": "hard",
@@ -7551,7 +7438,7 @@
               },
               {
                 "label": "USD/CHF",
-                "value": 0.8623,
+                "value": 0.8624,
                 "as_of": "2026-12-24",
                 "chg_1d": -0.3,
                 "chg_1w": -0.5,
@@ -7562,7 +7449,7 @@
               },
               {
                 "label": "USD/CAD",
-                "value": 1.4335,
+                "value": 1.4341,
                 "as_of": "2026-12-24",
                 "chg_1d": -0.2,
                 "chg_1w": -0.7,
@@ -7589,54 +7476,54 @@
             "rows": [
               {
                 "label": "WTI ($/bbl, front-month)",
-                "value": 81.1,
+                "value": 80.93,
                 "as_of": "2026-12-24",
-                "chg_1d": -0.1,
-                "chg_1w": 0.7,
-                "chg_ytd": 41.2,
+                "chg_1d": -0.3,
+                "chg_1w": 0.5,
+                "chg_ytd": 40.9,
                 "pct_change": true,
                 "is_yield": false,
                 "provenance": "hard"
               },
               {
                 "label": "Brent ($/bbl, front-month)",
-                "value": 88.28,
+                "value": 88.22,
                 "as_of": "2026-12-24",
-                "chg_1d": -0.0,
+                "chg_1d": -0.1,
                 "chg_1w": 0.9,
-                "chg_ytd": 45.1,
+                "chg_ytd": 45.0,
                 "pct_change": true,
                 "is_yield": false,
                 "provenance": "hard"
               },
               {
                 "label": "Natural gas ($/MMBtu, front-month)",
-                "value": 3.11,
+                "value": 3.12,
                 "as_of": "2026-12-24",
-                "chg_1d": -12.1,
-                "chg_1w": -13.7,
-                "chg_ytd": -15.5,
+                "chg_1d": -11.8,
+                "chg_1w": -13.4,
+                "chg_ytd": -15.2,
                 "pct_change": true,
                 "is_yield": false,
                 "provenance": "hard"
               },
               {
                 "label": "Gold ($/oz, front-month)",
-                "value": 3649.0,
+                "value": 3647.0,
                 "as_of": "2026-12-24",
                 "chg_1d": 0.2,
-                "chg_1w": -1.7,
-                "chg_ytd": -15.9,
+                "chg_1w": -1.8,
+                "chg_ytd": -16.0,
                 "pct_change": true,
                 "is_yield": false,
                 "provenance": "hard"
               },
               {
                 "label": "Silver ($/oz, front-month)",
-                "value": 42.8,
+                "value": 42.75,
                 "as_of": "2026-12-24",
-                "chg_1d": 3.2,
-                "chg_1w": -1.2,
+                "chg_1d": 3.1,
+                "chg_1w": -1.3,
                 "chg_ytd": -39.0,
                 "pct_change": true,
                 "is_yield": false,
@@ -7644,11 +7531,11 @@
               },
               {
                 "label": "Copper ($/lb, front-month)",
-                "value": 5.52,
+                "value": 5.51,
                 "as_of": "2026-12-24",
-                "chg_1d": 2.0,
-                "chg_1w": 2.0,
-                "chg_ytd": -2.0,
+                "chg_1d": 1.9,
+                "chg_1w": 1.9,
+                "chg_ytd": -2.1,
                 "pct_change": true,
                 "is_yield": false,
                 "provenance": "hard"
@@ -7660,11 +7547,11 @@
             "rows": [
               {
                 "label": "S&P 500",
-                "value": 7434.0,
+                "value": 7433.0,
                 "as_of": "2026-12-24",
-                "chg_1d": 55.0,
-                "chg_1w": 237.0,
-                "chg_ytd": 588.0,
+                "chg_1d": 54.0,
+                "chg_1w": 236.0,
+                "chg_ytd": 587.0,
                 "is_yield": false,
                 "provenance": "hard"
               }
@@ -10330,7 +10217,7 @@
             {
               "date": "2026-11-01",
               "starts": 1191.0,
-              "permits": 1191.0
+              "permits": 1214.0
             }
           ],
           "series": [
@@ -10455,8 +10342,8 @@
             },
             {
               "label": "Permits (k)",
-              "c1": 1191.0,
-              "c2": -15.8,
+              "c1": 1214.0,
+              "c2": -14.1,
               "c1pct": false,
               "c2pct": true,
               "decimals": 0,
@@ -11008,6 +10895,7 @@
             "dates": {
               "gdp_qq": "2026-07-01",
               "gdp": "2026-07-01",
+              "unemp": "2026-10-01",
               "cpi": "2026-11-01",
               "core": "2026-11-01",
               "ten": "2026-11-01",
