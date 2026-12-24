@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-24T16:09:25+00:00",
+    "generated_at": "2026-12-24T17:25:04+00:00",
     "run_date": "2026-12-24",
     "builder_commit": "db2393929",
     "schema_version": "2.0",
@@ -13,8 +13,18 @@
       "in_progress_label": "Q4 2026",
       "in_progress_advance_date": "2027-01-28",
       "source": "store",
-      "as_of": "2026-12-24T11:10:57-05:00"
-    }
+      "as_of": "2026-12-24T12:26:07-05:00"
+    },
+    "source_failures": [
+      {
+        "source": "last-good carry-forward",
+        "reason": "1 of 1 lost rows/values restored from the last good build (2026-12-24T16:09:25+00:00) \u2014 a source this build reads live (FRED?) answered nothing; see the per-item entries"
+      },
+      {
+        "source": "sections.international.table.rows[Euro area].unemp",
+        "reason": "value null in this build \u2014 restored from the last good build of 2026-12-24T16:09:25+00:00"
+      }
+    ]
   },
   "sections": {
     "quick_lookup": {
@@ -108,20 +118,20 @@
         },
         {
           "label": "S&P 500",
-          "value": 7428.0,
-          "display": "7,428",
+          "value": 7434.0,
+          "display": "7,434",
           "period": "2026-12-24",
-          "change": 8.5,
-          "change_display": "+8.5% YTD",
+          "change": 8.6,
+          "change_display": "+8.6% YTD",
           "provenance": "hard"
         },
         {
           "label": "Brent",
-          "value": 88.040001,
+          "value": 88.239998,
           "display": "$88",
           "period": "2026-12-24",
-          "change": 44.7,
-          "change_display": "+44.7% YTD",
+          "change": 45.0,
+          "change_display": "+45.0% YTD",
           "provenance": "hard"
         },
         {
@@ -7328,11 +7338,11 @@
               },
               {
                 "label": "5-year",
-                "value": 4.86,
+                "value": 4.87,
                 "as_of": "2026-12-24",
-                "chg_1d": -0.01,
-                "chg_1w": 0.06,
-                "chg_ytd": 1.13,
+                "chg_1d": 0.0,
+                "chg_1w": 0.07,
+                "chg_ytd": 1.14,
                 "is_yield": true,
                 "provenance": "hard",
                 "basis": "live quote",
@@ -7349,11 +7359,11 @@
               },
               {
                 "label": "10-year",
-                "value": 5.03,
+                "value": 5.04,
                 "as_of": "2026-12-24",
-                "chg_1d": -0.0,
-                "chg_1w": 0.05,
-                "chg_ytd": 0.85,
+                "chg_1d": 0.01,
+                "chg_1w": 0.07,
+                "chg_ytd": 0.86,
                 "is_yield": true,
                 "provenance": "hard",
                 "basis": "live quote",
@@ -7370,11 +7380,11 @@
               },
               {
                 "label": "30-year",
-                "value": 5.43,
+                "value": 5.44,
                 "as_of": "2026-12-24",
-                "chg_1d": 0.0,
-                "chg_1w": 0.06,
-                "chg_ytd": 0.59,
+                "chg_1d": 0.01,
+                "chg_1w": 0.07,
+                "chg_ytd": 0.6,
                 "is_yield": true,
                 "provenance": "hard",
                 "basis": "live quote",
@@ -7404,11 +7414,11 @@
               },
               {
                 "label": "30-year mortgage",
-                "value": 7.15,
-                "as_of": "2026-12-17",
+                "value": 7.21,
+                "as_of": "2026-12-24",
                 "chg_1d": null,
-                "chg_1w": -0.08,
-                "chg_ytd": 1.0,
+                "chg_1w": 0.06,
+                "chg_ytd": 1.06,
                 "is_yield": true,
                 "provenance": "hard"
               }
@@ -7460,11 +7470,11 @@
             "rows": [
               {
                 "label": "VIX",
-                "value": 15.02,
+                "value": 14.93,
                 "as_of": "2026-12-24",
-                "chg_1d": -0.66,
-                "chg_1w": -5.36,
-                "chg_ytd": 0.07,
+                "chg_1d": -0.75,
+                "chg_1w": -5.45,
+                "chg_ytd": -0.02,
                 "is_yield": false,
                 "provenance": "hard"
               },
@@ -7497,31 +7507,31 @@
             "rows": [
               {
                 "label": "Dollar (DXY)",
-                "value": 106.12,
+                "value": 106.06,
                 "as_of": "2026-12-24",
-                "chg_1d": -0.2,
-                "chg_1w": 0.1,
-                "chg_ytd": 8.0,
+                "chg_1d": -0.3,
+                "chg_1w": 0.0,
+                "chg_ytd": 7.9,
                 "is_yield": false,
                 "provenance": "hard",
                 "pct_change": true
               },
               {
                 "label": "EUR/USD",
-                "value": 1.0705,
+                "value": 1.0708,
                 "as_of": "2026-12-24",
-                "chg_1d": 0.2,
+                "chg_1d": 0.3,
                 "chg_1w": -0.2,
-                "chg_ytd": -8.9,
+                "chg_ytd": -8.8,
                 "is_yield": false,
                 "provenance": "hard",
                 "pct_change": true
               },
               {
                 "label": "GBP/USD",
-                "value": 1.2797,
+                "value": 1.28,
                 "as_of": "2026-12-24",
-                "chg_1d": 0.3,
+                "chg_1d": 0.4,
                 "chg_1w": 0.1,
                 "chg_ytd": -4.9,
                 "is_yield": false,
@@ -7530,18 +7540,18 @@
               },
               {
                 "label": "USD/JPY",
-                "value": 162.0,
+                "value": 161.9,
                 "as_of": "2026-12-24",
                 "chg_1d": 0.1,
-                "chg_1w": 0.3,
-                "chg_ytd": 3.3,
+                "chg_1w": 0.2,
+                "chg_ytd": 3.2,
                 "is_yield": false,
                 "provenance": "hard",
                 "pct_change": true
               },
               {
                 "label": "USD/CHF",
-                "value": 0.8626,
+                "value": 0.8623,
                 "as_of": "2026-12-24",
                 "chg_1d": -0.3,
                 "chg_1w": -0.5,
@@ -7552,11 +7562,11 @@
               },
               {
                 "label": "USD/CAD",
-                "value": 1.4348,
+                "value": 1.4335,
                 "as_of": "2026-12-24",
-                "chg_1d": -0.1,
-                "chg_1w": -0.6,
-                "chg_ytd": 4.6,
+                "chg_1d": -0.2,
+                "chg_1w": -0.7,
+                "chg_ytd": 4.5,
                 "is_yield": false,
                 "provenance": "hard",
                 "pct_change": true
@@ -7579,40 +7589,40 @@
             "rows": [
               {
                 "label": "WTI ($/bbl, front-month)",
-                "value": 80.84,
+                "value": 81.1,
                 "as_of": "2026-12-24",
-                "chg_1d": -0.4,
-                "chg_1w": 0.4,
-                "chg_ytd": 40.8,
+                "chg_1d": -0.1,
+                "chg_1w": 0.7,
+                "chg_ytd": 41.2,
                 "pct_change": true,
                 "is_yield": false,
                 "provenance": "hard"
               },
               {
                 "label": "Brent ($/bbl, front-month)",
-                "value": 88.04,
+                "value": 88.28,
                 "as_of": "2026-12-24",
-                "chg_1d": -0.3,
-                "chg_1w": 0.7,
-                "chg_ytd": 44.7,
+                "chg_1d": -0.0,
+                "chg_1w": 0.9,
+                "chg_ytd": 45.1,
                 "pct_change": true,
                 "is_yield": false,
                 "provenance": "hard"
               },
               {
                 "label": "Natural gas ($/MMBtu, front-month)",
-                "value": 3.08,
+                "value": 3.11,
                 "as_of": "2026-12-24",
-                "chg_1d": -13.1,
-                "chg_1w": -14.7,
-                "chg_ytd": -16.5,
+                "chg_1d": -12.1,
+                "chg_1w": -13.7,
+                "chg_ytd": -15.5,
                 "pct_change": true,
                 "is_yield": false,
                 "provenance": "hard"
               },
               {
                 "label": "Gold ($/oz, front-month)",
-                "value": 3650.0,
+                "value": 3649.0,
                 "as_of": "2026-12-24",
                 "chg_1d": 0.2,
                 "chg_1w": -1.7,
@@ -7623,11 +7633,11 @@
               },
               {
                 "label": "Silver ($/oz, front-month)",
-                "value": 42.74,
+                "value": 42.8,
                 "as_of": "2026-12-24",
-                "chg_1d": 3.1,
-                "chg_1w": -1.3,
-                "chg_ytd": -39.1,
+                "chg_1d": 3.2,
+                "chg_1w": -1.2,
+                "chg_ytd": -39.0,
                 "pct_change": true,
                 "is_yield": false,
                 "provenance": "hard"
@@ -7650,11 +7660,11 @@
             "rows": [
               {
                 "label": "S&P 500",
-                "value": 7428.0,
+                "value": 7434.0,
                 "as_of": "2026-12-24",
-                "chg_1d": 49.0,
-                "chg_1w": 231.0,
-                "chg_ytd": 582.0,
+                "chg_1d": 55.0,
+                "chg_1w": 237.0,
+                "chg_ytd": 588.0,
                 "is_yield": false,
                 "provenance": "hard"
               }
@@ -10622,8 +10632,8 @@
           "rows": [
             {
               "label": "30-year mortgage rate (%)",
-              "c1": 7.15,
-              "c2": 6.22,
+              "c1": 7.21,
+              "c2": 6.18,
               "c1pct": false,
               "c2pct": false,
               "decimals": 2,
@@ -10998,7 +11008,6 @@
             "dates": {
               "gdp_qq": "2026-07-01",
               "gdp": "2026-07-01",
-              "unemp": "2026-10-01",
               "cpi": "2026-11-01",
               "core": "2026-11-01",
               "ten": "2026-11-01",
