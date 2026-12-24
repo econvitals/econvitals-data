@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-24T19:41:03+00:00",
+    "generated_at": "2026-12-24T19:44:29+00:00",
     "run_date": "2026-12-24",
     "builder_commit": "2105059e4",
     "schema_version": "2.0",
@@ -13,7 +13,7 @@
       "in_progress_label": "Q4 2026",
       "in_progress_advance_date": "2027-01-28",
       "source": "store",
-      "as_of": "2026-12-24T14:42:09-05:00"
+      "as_of": "2026-12-24T14:45:28-05:00"
     }
   },
   "sections": {
@@ -624,6 +624,114 @@
           "Latest quarter (ar.)",
           "4-quarter"
         ]
+      },
+      "tracker": {
+        "quarter": "Q4 2026",
+        "actual_through": "Q3 2026",
+        "show_until": "2027-01-28T08:30:00-05:00",
+        "note": "Q4 2026 is Econvitals' tracking estimate: GDP is the Econvitals Composite of all the trackers above; the components blend the two that publish a breakdown, GDPNow and Econvitals' estimate, at their composite weights. BEA publishes its advance estimate Jan 28.",
+        "table": {
+          "groups": [
+            {
+              "name": "Expenditure",
+              "rows": [
+                {
+                  "label": "GDP",
+                  "indent": 0,
+                  "latest_q": 1.5,
+                  "q4q4": 2.601208
+                },
+                {
+                  "label": "Consumption",
+                  "indent": 0,
+                  "latest_q": 1.8,
+                  "q4q4": 2.551318,
+                  "contrib_q": 1.2,
+                  "contrib_y": 1.714895
+                },
+                {
+                  "label": "Investment",
+                  "indent": 0
+                },
+                {
+                  "label": "Business fixed investment",
+                  "indent": 1,
+                  "latest_q": 12.7,
+                  "q4q4": 11.733622,
+                  "contrib_q": 1.8,
+                  "contrib_y": 1.645238
+                },
+                {
+                  "label": "Equipment",
+                  "indent": 2,
+                  "latest_q": 21.6,
+                  "q4q4": 18.092181
+                },
+                {
+                  "label": "Non-residential structures",
+                  "indent": 2,
+                  "latest_q": 5.0,
+                  "q4q4": 1.210037
+                },
+                {
+                  "label": "Intellectual property products",
+                  "indent": 2,
+                  "latest_q": 7.6,
+                  "q4q4": 10.92349
+                },
+                {
+                  "label": "Residential",
+                  "indent": 1,
+                  "latest_q": -9.9,
+                  "q4q4": -4.863359,
+                  "contrib_q": -0.4,
+                  "contrib_y": -0.179678
+                },
+                {
+                  "label": "Change in inventories",
+                  "indent": 1,
+                  "contrib_q": 0.1,
+                  "contrib_y": 0.403039
+                },
+                {
+                  "label": "Government",
+                  "indent": 0,
+                  "latest_q": 1.8,
+                  "q4q4": 2.990101,
+                  "contrib_q": 0.3,
+                  "contrib_y": 0.514626
+                },
+                {
+                  "label": "Net exports",
+                  "indent": 0,
+                  "contrib_q": -2.3,
+                  "contrib_y": -1.641412
+                }
+              ]
+            },
+            {
+              "name": "Other measures",
+              "rows": [
+                {
+                  "label": "Real final sales to private domestic purchasers",
+                  "indent": 0,
+                  "latest_q": 3.1,
+                  "q4q4": 3.746936
+                }
+              ]
+            }
+          ]
+        },
+        "charts": {
+          "real-gdp": "real-gdp-tracker",
+          "gdp-contributions-summary": "gdp-contributions-summary-tracker",
+          "real-final-sales-pdp": "real-final-sales-pdp-tracker",
+          "real-pce": "real-pce-tracker",
+          "real-nonres-fixed-investment": "real-nonres-fixed-investment-tracker",
+          "real-residential-investment": "real-residential-investment-tracker",
+          "real-government": "real-government-tracker",
+          "gdp-contrib-net-exports": "gdp-contrib-net-exports-tracker"
+        }
       }
     },
     "labor": {
@@ -7225,11 +7333,11 @@
               },
               {
                 "label": "5-year",
-                "value": 4.86,
+                "value": 4.87,
                 "as_of": "2026-12-24",
-                "chg_1d": -0.01,
+                "chg_1d": -0.0,
                 "chg_1w": 0.06,
-                "chg_ytd": 1.13,
+                "chg_ytd": 1.14,
                 "is_yield": true,
                 "provenance": "hard",
                 "basis": "live quote",
@@ -7248,7 +7356,7 @@
                 "label": "10-year",
                 "value": 5.03,
                 "as_of": "2026-12-24",
-                "chg_1d": 0.0,
+                "chg_1d": 0.01,
                 "chg_1w": 0.06,
                 "chg_ytd": 0.85,
                 "is_yield": true,
@@ -7267,11 +7375,11 @@
               },
               {
                 "label": "30-year",
-                "value": 5.43,
+                "value": 5.44,
                 "as_of": "2026-12-24",
                 "chg_1d": 0.01,
-                "chg_1w": 0.07,
-                "chg_ytd": 0.59,
+                "chg_1w": 0.08,
+                "chg_ytd": 0.6,
                 "is_yield": true,
                 "provenance": "hard",
                 "basis": "live quote",
@@ -7407,7 +7515,7 @@
                 "label": "EUR/USD",
                 "value": 1.0706,
                 "as_of": "2026-12-24",
-                "chg_1d": 0.2,
+                "chg_1d": 0.3,
                 "chg_1w": -0.2,
                 "chg_ytd": -8.9,
                 "is_yield": false,
@@ -7430,7 +7538,7 @@
                 "value": 161.9,
                 "as_of": "2026-12-24",
                 "chg_1d": 0.1,
-                "chg_1w": 0.3,
+                "chg_1w": 0.2,
                 "chg_ytd": 3.2,
                 "is_yield": false,
                 "provenance": "hard",
@@ -7438,7 +7546,7 @@
               },
               {
                 "label": "USD/CHF",
-                "value": 0.8624,
+                "value": 0.8623,
                 "as_of": "2026-12-24",
                 "chg_1d": -0.3,
                 "chg_1w": -0.5,
@@ -7449,7 +7557,7 @@
               },
               {
                 "label": "USD/CAD",
-                "value": 1.4341,
+                "value": 1.4343,
                 "as_of": "2026-12-24",
                 "chg_1d": -0.2,
                 "chg_1w": -0.7,
