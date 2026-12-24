@@ -320,6 +320,24 @@ parse_rbi_resolution = _rbi.parse_rbi_resolution
 rbi_in = _rbi.rbi_in                  # (start, fetch=None, post=None, today=None) -> [(iso, rate)]
 
 
+# ----------------------------------------------------------------------- Brazil
+def bcb_br(start: str) -> list[tuple[str, float]]:
+    """The Selic target (SGS 432), % a year, from the Central Bank of Brazil. The series is filled
+    FORWARD to the next Copom meeting, so days after today are not readings and are dropped."""
+    frm = datetime.strptime(start, "%Y-%m-%d").strftime("%d/%m/%Y")
+    today = date.today().isoformat()
+    url = ("https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados"
+           f"?formato=json&dataInicial={frm}&dataFinal={date.today():%d/%m/%Y}")
+    rows = _clean((datetime.strptime(o["data"], "%d/%m/%Y").date().isoformat(), o.get("valor"))
+                  for o in json.loads(_get(url)))
+    return [(d, v) for d, v in rows if d <= today]
+
+
+# Banks in the policy-rate table (data/policy_rates.json) that the page's twelve do not include.
+TABLE_ONLY = {
+    "BR": ("Central Bank of Brazil — Selic target (SGS 432)", bcb_br),
+}
+
 FAST = {
     "US": (FED_BOARD_LABEL, fed_us),
     "XM": ("ECB Data Portal — deposit facility rate", ecb_xm),

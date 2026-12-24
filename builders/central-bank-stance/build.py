@@ -68,6 +68,13 @@ REPO = HERE.parent.parent  # builders/central-bank-stance/ -> repo root
 CONFIG = HERE / "cb_matrix_config.yaml"
 MEETINGS = HERE / "meetings.yaml"
 OUT = REPO / "tools" / "central-bank-stance" / "data.json"
+#: THE one table of policy rates (2026-12-24): country -> the rate in force, the day it was last read, the
+#: last move, a decided move not yet in force. The home page's and the International page's tables
+#: read it (chartbook build_dashboard `_policy_rate`, econvitals-site applyPolicyRates), so no page
+#: looks a rate up for itself. Written from the same rows as OUT, in the same run.
+RATES = REPO / "data" / "policy_rates.json"
+#: Countries in that table beyond the page's twelve banks: (BIS area, country, bank).
+TABLE_ONLY = [("BR", "Brazil", "Central Bank of Brazil")]
 # The full text of each bank's latest decision statement, for the fleet host's desk job to
 # summarize (macro-briefing cb_desk.py); the page never reads it.
 STATEMENTS = REPO / "tools" / "central-bank-stance" / "statements.json"
@@ -135,7 +142,7 @@ def apply_fast(code: str, series: list[tuple[str, float]]):
     last date. A feed that is late, broken or reporting a different concept is dropped
     and the row silently falls back to BIS — today's behavior, not a blank row.
     """
-    entry = fast_sources.FAST.get(code)
+    entry = fast_sources.FAST.get(code) or fast_sources.TABLE_ONLY.get(code)
     if not entry:
         return series, None
     label, fn = entry
@@ -209,8 +216,12 @@ def prior_fast_row(code: str, fast, series: list[tuple[str, float]], prior: dict
 #: Operations"; the rate is in its body, which the feed's excerpt carries ("The Bank will encourage
 #: the uncollateralized overnight call rate to remain at around 1.5 percent"). BIS read 1.25
 #: through Dec 15 beside the bank's own 2026-12-18 move to 1.5 (econvitals patrol, 2026-12-21).
-DECISION_TOPUP = {"CA", "NZ", "SE", "JP"}
-DECISION_FROM_EXCERPT = {"JP"}
+#: Since 2026-12-24 every bank whose rate feed can trail its decision is here, not only the ones
+#: caught doing it: the Bank of England and Norges Bank name the rate in the headline, the RBA, the
+#: SNB and the PBoC in the statement's opening. (The Fed, the ECB and the RBI are read the same day
+#: from their own rate pages.)
+DECISION_TOPUP = {"CA", "NZ", "SE", "JP", "GB", "NO", "AU", "CH", "CN"}
+DECISION_FROM_EXCERPT = {"JP", "AU", "CH", "CN"}
 _GUIDELINE_RATE = __import__("re").compile(
     r"uncollateralized\s+overnight\s+call\s+rate\s+to\s+remain\s+at\s+around\s+(-?\d+(?:\.\d+)?)\s*percent",
     __import__("re").I)
@@ -230,6 +241,26 @@ def decision_rate(title: str):
     return whole + (_FRAC[part] if part in _FRAC else float(part or 0))
 
 
+_NUM = r"([-\u2212\u2013]?\d+(?:\.\d+)?)\s*(?:%|per\s*cent|percent)"
+#: The sentence of the decision itself, in each bank's own fixed form. A hold matches none of them (the
+#: PBoC restates its rate every month, and an unchanged rate is ignored by apply_decision).
+_STATEMENT_RATE = {
+    "AU": r"decided\s+to\s+(?:increase|raise|lower|decrease|reduce|cut)\s+the\s+cash\s+rate\s+target\s+by\s+"
+          r"[^.]{0,40}?\s+to\s+" + _NUM,
+    "CH": r"(?:lower|rais|cut|reduc|increas)(?:s|es|ts|ing|ting)?\s+(?:the\s+)?SNB\s+policy\s+rate\s+"
+          r"(?:by\s+\d+(?:\.\d+)?\s+(?:percentage\s+points?|basis\s+points)\s+)?to\s+" + _NUM,
+    "CN": r"one-year\s+LPR\s+is\s+" + _NUM,
+}
+
+
+def statement_rate(code: str, excerpt: str):
+    """The new rate the opening of a bank's statement names, or None."""
+    if code == "JP":
+        return guideline_rate(excerpt)
+    m = __import__("re").search(_STATEMENT_RATE[code], (excerpt or "")[:600], __import__("re").I)
+    return float(m.group(1).replace("\u2212", "-").replace("\u2013", "-")) if m else None
+
+
 def guideline_rate(excerpt: str):
     """The call-rate target a Bank of Japan statement names, or None. A hold statement names the
     unchanged rate, which apply_decision ignores because it equals the last value."""
@@ -245,7 +276,7 @@ def apply_decision(code: str, series: list[tuple[str, float]], dec: dict):
         return series, None
     ann = str(dec["announced"])[:10]
     last_d, last_v = series[-1]
-    new = (guideline_rate(dec.get("excerpt") or "") if code in DECISION_FROM_EXCERPT
+    new = (statement_rate(code, dec.get("excerpt") or "") if code in DECISION_FROM_EXCERPT
            else decision_rate(dec.get("title") or ""))
     if new is None or ann < last_d or abs(new - last_v) < 1e-9 or abs(new - last_v) > 1.0:
         return series, None
@@ -652,6 +683,56 @@ def dated_feed_errors(errors: list[dict], prior: list[dict], now: str) -> list[d
     return [{**e, "since": first.get(e.get("code")) or now} for e in errors]
 
 
+def policy_table(banks: list[dict], extra: dict, generated_at: str) -> dict:
+    """The one table of policy rates (RATES), from the page's own rows plus TABLE_ONLY's records."""
+    out = {}
+    for b in banks:
+        mv, pend = b.get("last_move") or {}, b.get("pending_move")
+        rec = {"code": b["code"], "bank": b["name"], "rate": b["rate"], "display": b["rate_display"],
+               "as_of": b["as_of"], "last_move": mv.get("date"), "move_bps": mv.get("delta_bps"),
+               "pending": {k: pend[k] for k in ("rate", "effective")} if pend else None,
+               "source": b["as_of_source"], "manual": b["manual"]}
+        if b["code"] == "US":         # `rate` is the midpoint; the target range is what is printed
+            rec["lower"], rec["upper"] = round(b["rate"] - 0.125, 3), round(b["rate"] + 0.125, 3)
+        out[b["country"]] = rec
+    out.update(extra)
+    return {"generated_at": generated_at,
+            "about": "Policy rates in force, one row per economy; `pending` is a decided move and the day "
+                     "it takes effect. Built by builders/central-bank-stance/build.py.",
+            "rates": out}
+
+
+def table_only_rates() -> dict:
+    """{country: record} for the banks in the table but not on the page. BIS checked against the bank's
+    own series, as for the twelve; with BIS down the bank's series alone; with both down the record
+    the last run published."""
+    out = {}
+    try:
+        prior = json.loads(RATES.read_text()).get("rates") or {}
+    except Exception:  # noqa: BLE001
+        prior = {}
+    for code, country, bank in TABLE_ONLY:
+        label, fn = fast_sources.TABLE_ONLY[code]
+        try:
+            try:
+                series, fast = apply_fast(code, fetch_series(code))
+            except Exception as e:  # noqa: BLE001
+                print(f"[{code}] BIS fetch failed ({e!r}); the bank's own series alone", file=sys.stderr)
+                series, fast = fn(fast_sources.lookback_start(400)), {"label": label}
+            as_of, rate = series[-1]
+        except Exception as e:  # noqa: BLE001
+            print(f"[{code}] no policy rate this run ({e!r}); the last one stands", file=sys.stderr)
+            if prior.get(country):
+                out[country] = prior[country]
+            continue
+        mv = last_move(series) or {}
+        out[country] = {"code": code, "bank": bank, "rate": round(rate, 3), "display": fmt_rate(rate),
+                        "as_of": as_of, "last_move": mv.get("date"), "move_bps": mv.get("delta_bps"),
+                        "pending": None, "manual": False,
+                        "source": fast["label"] if fast else "BIS — Central bank policy rates (WS_CBPOL)"}
+    return out
+
+
 def main() -> None:
     cfg = yaml.safe_load(CONFIG.read_text())
     lookback = int(cfg.get("lookback_months", 6))
@@ -865,6 +946,8 @@ def main() -> None:
     }
 
     OUT.write_text(json.dumps(payload, indent=2, ensure_ascii=False))
+    RATES.write_text(json.dumps(policy_table(banks_out, table_only_rates(), generated_at),
+                                indent=1, ensure_ascii=False) + "\n")
     # statements.json keeps the previous text for a bank whose feed failed this run, so the desk
     # job always has something to summarize and never re-summarizes an unchanged statement.
     prior_st = {}

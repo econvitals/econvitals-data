@@ -7,6 +7,7 @@ fixtures/fomc_openmarket.htm, read 2026-11-15) and its FRED fallback, the India 
 Standard library only, no network:  python3 builders/central-bank-stance/test_build.py
 """
 import io
+import json
 import os
 import sys
 import unittest
@@ -537,6 +538,41 @@ class CalendarRunwayWaitsForTheNextSchedule(unittest.TestCase):
         self.assertEqual(build.load_meetings()["IN"]["next_schedule_due"], "2027-03-31")
 
 
+class PolicyTable(unittest.TestCase):
+    """data/policy_rates.json, the one table the home and International pages read."""
+    ROW = {"code": "XM", "name": "European Central Bank", "country": "Euro area", "rate": 2.5,
+           "rate_display": "2.50%", "as_of": "2026-12-21", "as_of_source": "ECB", "manual": False,
+           "last_move": {"date": "2026-09-16", "delta_bps": 25},
+           "pending_move": {"rate": 2.75, "effective": "2026-12-23", "rate_display": "2.75%"}}
+
+    def test_rate_in_force_and_the_decided_move(self):
+        r = build.policy_table([self.ROW], {}, "t")["rates"]["Euro area"]
+        self.assertEqual((r["rate"], r["pending"]), (2.5, {"rate": 2.75, "effective": "2026-12-23"}))
+
+    def test_the_fed_is_a_range(self):
+        us = dict(self.ROW, code="US", country="United States", rate=4.125, pending_move=None)
+        r = build.policy_table([us], {}, "t")["rates"]["United States"]
+        self.assertEqual((r["lower"], r["upper"], r["pending"]), (4.0, 4.25, None))
+
+    def test_brazil_survives_either_source_failing(self):
+        def down(*a):
+            raise OSError("503")
+        keep = build.fetch_series, build.RATES, dict(build.fast_sources.TABLE_ONLY)
+        try:
+            build.fetch_series = down
+            build.fast_sources.TABLE_ONLY["BR"] = ("BCB", lambda s: [("2026-11-01", 14.0), ("2026-12-10", 13.75)])
+            r = build.table_only_rates()["Brazil"]
+            self.assertEqual((r["rate"], r["as_of"], r["move_bps"]), (13.75, "2026-12-10", -25))
+            import tempfile
+            build.RATES = Path(tempfile.mkdtemp()) / "r.json"
+            build.RATES.write_text(json.dumps({"rates": {"Brazil": r}}))
+            build.fast_sources.TABLE_ONLY["BR"] = ("BCB", down)
+            self.assertEqual(build.table_only_rates()["Brazil"], r)
+        finally:
+            build.fetch_series, build.RATES = keep[:2]
+            build.fast_sources.TABLE_ONLY.update(keep[2])
+
+
 class DecisionTopUp(unittest.TestCase):
     """The Bank of Canada's Valet feed lagged its 2026-12-09 hike (2.50 printed for the day,
     nothing after for two days) while the page showed the bank's own "raises … to 2¾%"."""
@@ -559,7 +595,40 @@ class DecisionTopUp(unittest.TestCase):
         self.assertEqual(s, [("2026-12-10", 2.75)])
 
     def test_only_listed_banks(self):
-        self.assertIsNone(build.apply_decision("GB", [("2026-12-09", 2.5)], self.HIKE)[1])
+        self.assertIsNone(build.apply_decision("IN", [("2026-12-09", 2.5)], self.HIKE)[1])
+
+    def test_every_lagging_bank_moves_on_its_own_words(self):
+        """The banks' own 2026 headlines and opening lines (the SNB's from its last move, June 2025):
+        a source still a decision behind never keeps the old rate on a page."""
+        rba = "Statement by the Monetary Policy Board: Monetary Policy Decision"
+        cases = [
+            ("GB", 3.75, 4.0, "Bank rate increased to 4% - November 2026 Monetary Policy Summary and Minutes", ""),
+            ("NO", 4.25, 4.5, "Policy rate raised to 4.50%", ""),
+            ("SE", 1.75, 2.0, "Policy rate raised to 2 per cent", ""),
+            ("AU", 4.6, 4.85, rba, "At its meeting today, the Board decided to increase the cash rate target by "
+                                   "25 basis points to 4.85 per cent. Inflation remains elevated"),
+            ("CH", 0.25, 0.0, "x", "Swiss National Bank eases monetary policy and lowers SNB policy rate to 0% The "
+                                   "SNB is lowering the SNB policy rate by 0.25 percentage points to 0%."),
+            ("CH", 0.0, -0.25, "x", "The SNB is lowering the SNB policy rate by 0.25 percentage points to \u22120.25%."),
+            ("CN", 3.0, 2.9, "x", "as follows: the one-year LPR is 2.9% and the over-five-year LPR is 3.4%."),
+        ]
+        for code, old, new, title, excerpt in cases:
+            s, ann = build.apply_decision(code, [("2026-11-01", old)],
+                                          {"announced": "2026-11-05", "title": title, "excerpt": excerpt})
+            self.assertEqual((code, s[-1], ann), (code, ("2026-11-05", new), "2026-11-05"))
+        holds = [
+            ("GB", 4.0, "Bank Rate maintained at 4% - December 2026 Monetary Policy Summary and Minutes",
+             "voted by a majority of 5-4 to maintain Bank Rate at 4%. Four members voted to increase Bank Rate by "
+             "0.25 percentage points, to 4.25%."),
+            ("AU", 4.85, rba, "the Board decided to leave the cash rate target unchanged at 4.85 per cent."),
+            ("NO", 4.5, "Policy rate kept unchanged at 4.5%", ""),
+            ("CH", 0.0, "x", "Swiss National Bank leaves SNB policy rate unchanged at 0%. The discount is unchanged at "
+                             "0.25 percentage points."),
+            ("CN", 3.0, "x", "the one-year LPR is 3.0% and the over-five-year LPR is 3.5%."),
+        ]
+        for code, rate, title, excerpt in holds:
+            self.assertIsNone(build.apply_decision(code, [("2026-11-01", rate)], {
+                "announced": "2026-12-17", "title": title, "excerpt": excerpt})[1], code)
 
     def test_rbnz_past_tense_headline_tops_up_lagging_bis(self):
         """BIS read 2.75 through Dec 4 beside the RBNZ's own Dec 9 "OCR increased … to 3%"."""
