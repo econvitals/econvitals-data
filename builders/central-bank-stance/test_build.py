@@ -471,6 +471,56 @@ class FeedHiccupKeepsPriorRow(unittest.TestCase):
         self.assertIsNone(build.prior_fast_row("IN", None, self.bis, old))
 
 
+class BisDownStillRefreshesTheRest(unittest.TestCase):
+    """2026-12-23: BIS answered 503 for over a day. Every row was carried whole, so the Fed's Kalshi odds
+    stood at the last good build's 83% and the page's date read "Data through —"."""
+    row = {"code": "US", "rate": 4.125, "as_of": "2026-12-23", "fast": True,
+           "path": [{"date": "2023-01-01", "value": 4.375}, {"date": "2026-09-17", "value": 3.875},
+                    {"date": "2026-12-10", "value": 4.125}, {"date": "2026-12-23", "value": 4.125}]}
+
+    def test_the_history_comes_back_from_the_published_row(self):
+        s = build.prior_series(self.row)
+        self.assertEqual(s[-1], ("2026-12-23", 4.125))
+        self.assertEqual(build.last_move(s), {"date": "2026-12-10", "delta_bps": 25, "direction": "up"})
+        self.assertEqual(build.prior_series(None), [])
+
+    def test_a_build_with_bis_down_has_new_odds_and_a_date(self):
+        import json
+        import tempfile
+        d = Path(tempfile.mkdtemp())
+        live = json.loads(build.OUT.read_text())
+        for b in live["banks"]:
+            b["market"] = {"sources": [{"source": "Kalshi", "p_hike": 0.83}]}
+        live["summary"]["as_of"] = live["summary"]["as_of_min"] = None
+        (d / "data.json").write_text(json.dumps(live))
+        def down(*a, **k):
+            raise OSError("HTTP Error 503: Service Unavailable")
+        codes = [b["code"] for b in live["banks"]]
+        new = {c: {"sources": [{"source": "Kalshi", "p_hike": 0.86}]} for c in codes}
+        saved = (build.OUT, build.STATEMENTS, build.fetch_series, build.markets_mod.all_markets,
+                 build.diffusion_mod.build_diffusion, build.feeds_mod.all_decisions, build.fast_sources.FAST)
+        try:
+            build.OUT, build.STATEMENTS = d / "data.json", d / "statements.json"
+            build.fetch_series = down
+            build.markets_mod.all_markets = lambda today: new
+            build.diffusion_mod.build_diffusion = down
+            build.feeds_mod.all_decisions = lambda today: {}
+            build.fast_sources.FAST = {c: (l, down) for c, (l, _) in build.fast_sources.FAST.items()}
+            with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+                build.main()
+            out = json.loads((d / "data.json").read_text())
+        finally:
+            (build.OUT, build.STATEMENTS, build.fetch_series, build.markets_mod.all_markets,
+             build.diffusion_mod.build_diffusion, build.feeds_mod.all_decisions, build.fast_sources.FAST) = saved
+        self.assertEqual([b["code"] for b in out["banks"]], codes)
+        for was, now in zip(live["banks"], out["banks"]):
+            self.assertEqual(now["market"]["sources"][0]["p_hike"], 0.86)
+            for k in ("rate", "as_of", "as_of_source", "fast", "last_move", "path"):
+                self.assertEqual(now[k], was[k], f"{was['code']} {k}")
+        self.assertEqual(out["summary"]["as_of"], max(b["as_of"] for b in live["banks"]))
+        self.assertEqual(out["summary"]["as_of_min"], min(b["as_of"] for b in live["banks"]))
+
+
 class CalendarRunwayWaitsForTheNextSchedule(unittest.TestCase):
     """2026-12-08: the RBI's published dates end 2027-02-05 and its next schedule is not out until March."""
     m = {"IN": {"dates": ["2026-12-04", "2027-02-05"], "next_schedule_due": "2027-03-31"},

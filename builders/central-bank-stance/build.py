@@ -168,6 +168,20 @@ def apply_fast(code: str, series: list[tuple[str, float]]):
     return series + newer, {"label": label, "through": newer[-1][0], "gained_days": gained}
 
 
+def prior_series(row: dict | None) -> list[tuple[str, float]]:
+    """The rate history the last build published for a bank (its `path`: every change since 2023 and
+    the latest reading), as a series the build can start from, or [].
+
+    BIS answering nothing used to freeze the whole row: on 2026-12-23 its API went to 503 for more
+    than a day, and with it stopped the market odds, the desk text, the meeting count-down and the
+    page's "Data through" date, none of which come from BIS."""
+    pts = [(p["date"], float(p["value"])) for p in (row or {}).get("path") or []]
+    if pts and row.get("rate") is not None and str(row.get("as_of") or "") >= pts[-1][0]:
+        # `path` rounds nothing the page shows, but the row's own date and rate are the record
+        pts = [p for p in pts if p[0] != row["as_of"]] + [(row["as_of"], float(row["rate"]))]
+    return pts
+
+
 def prior_fast_row(code: str, fast, series: list[tuple[str, float]], prior: dict):
     """The prior run's row for a bank whose own feed served it last time but did not answer
     this run, when that row is newer than anything BIS holds — else None.
@@ -682,15 +696,19 @@ def main() -> None:
     manual_entries = []
     for spec in cfg["banks"]:
         code = spec["code"]
+        carried = None          # the last build's row, when its rate history stands in this run
         try:
             series = fetch_series(code)
             if not series:
                 raise ValueError("empty series")
         except Exception as e:  # noqa: BLE001
-            print(f"[{code}] fetch failed ({e!r}); keeping prior row", file=sys.stderr)
-            if code in prior:
-                banks_out.append(prior[code])
-            continue
+            series = prior_series(prior.get(code))
+            print(f"[{code}] BIS fetch failed ({e!r}); "
+                  + (f"rate history carried from the last build ({series[-1][0]})" if series
+                     else "no earlier build to carry"), file=sys.stderr)
+            if not series:
+                continue
+            carried = prior[code]
 
         series, fast = apply_fast(code, series)
         kept = prior_fast_row(code, fast, series, prior)
@@ -698,8 +716,7 @@ def main() -> None:
             print(f"[{code}] fast source did not answer; keeping the prior row "
                   f"({kept.get('rate')} as of {kept.get('as_of')}) over BIS's {series[-1][0]}",
                   file=sys.stderr)
-            banks_out.append(kept)
-            continue
+            series, carried = prior_series(kept) or series, kept
         series, manual = apply_manual(code, spec, series)
         # A feed that refused this run (the RBNZ answers 403 to scripts more often than not) still
         # has its last decision on the page from the prior run; the rate must agree with it.
@@ -710,7 +727,9 @@ def main() -> None:
                                    "source_url": manual["url"]})
         as_of, rate = series[-1]
         as_of_dates.append(as_of)
-        mv = last_move(series)
+        # A carried history starts in 2023; a bank flat since then keeps the last move it had.
+        mv = last_move(series) or ({k: carried["last_move"][k] for k in ("date", "delta_bps", "direction")}
+                                   if carried and carried.get("last_move") else None)
 
         phase, phase_source, ov_reason = resolve_phase(spec, mv, date.fromisoformat(today), lookback)
         override_dropped = ({"edited": str(spec.get("phase_override_edited", "") or ""),
@@ -737,6 +756,8 @@ def main() -> None:
         # always anchored by a starting point and the latest reading
         cutoff = f"{int(today[:4]) - HIST_YEARS_ON_PAGE}-01-01"
         win = [(d, v) for d, v in series if d >= cutoff] or series[-2:]
+        if carried and win[0][0] > cutoff and value_on_or_before(series, cutoff) is not None:
+            win.insert(0, (cutoff, value_on_or_before(series, cutoff)))   # steps, not days: keep the opening level
         path = change_points(win)
         if path[-1][0] != win[-1][0]:
             path.append(win[-1])
@@ -781,8 +802,9 @@ def main() -> None:
             "as_of": as_of,
             "as_of_source": (f"{spec['name']} — decision announced {topped}" if topped else
                              fast["label"] if fast else manual["label"] if manual else
+                             carried["as_of_source"] if carried and carried.get("as_of_source") else
                              "BIS — Central bank policy rates (WS_CBPOL)"),
-            "fast": bool(fast),
+            "fast": bool(fast or (carried and carried.get("fast") and not manual)),
             "manual": bool(manual),
             "last_move": (mv | {"display": mv_display}) if mv else None,
             "pending_move": pending,
@@ -829,6 +851,7 @@ def main() -> None:
                      "desk views are set by the editor, and BIS publishes no forward path."),
         },
         "summary": {
+            # over the rows the page shows; an empty date here printed "Data through —" (2026-12-24)
             "as_of": max(as_of_dates) if as_of_dates else None,
             "as_of_min": min(as_of_dates) if as_of_dates else None,
             "total": len(banks_out),
