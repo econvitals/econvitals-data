@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-25T08:07:37+00:00",
+    "generated_at": "2026-12-25T10:09:09+00:00",
     "title": "Global Central Bank Stance Matrix",
     "source": "BIS — Central bank policy rates (WS_CBPOL), daily, end of period",
     "fast_sources": [
@@ -48,7 +48,7 @@
   },
   "summary": {
     "as_of": "2026-12-25",
-    "as_of_min": "2026-12-10",
+    "as_of_min": "2026-12-16",
     "total": 12,
     "cutting": 0,
     "hold": 2,
@@ -94,7 +94,7 @@
         "label": "Federal Reserve monetary policy press releases (RSS)",
         "note": null,
         "items_seen": 15,
-        "fetched_at": "2026-12-25T08:06:49+00:00",
+        "fetched_at": "2026-12-25T05:08:27-05:00",
         "error": null
       },
       "next_meeting": {
@@ -111,35 +111,35 @@
         "sources": [
           {
             "source": "Kalshi",
-            "asof": "2026-12-25T08:06:35.618Z",
+            "asof": "2026-12-25T10:08:18.282Z",
             "decision_date": "2027-01-27",
-            "p_cut": 0.0194,
-            "p_hold": 0.1165,
-            "p_hike": 0.8641,
+            "p_cut": 0.0192,
+            "p_hold": 0.1154,
+            "p_hike": 0.8654,
             "outcomes": [
               {
                 "label": "Cut >25 bp",
-                "prob": 0.0097,
+                "prob": 0.0096,
                 "moves": -2
               },
               {
                 "label": "Cut 25 bp",
-                "prob": 0.0097,
+                "prob": 0.0096,
                 "moves": -1
               },
               {
                 "label": "Hold",
-                "prob": 0.1165,
+                "prob": 0.1154,
                 "moves": 0
               },
               {
                 "label": "Hike 25 bp",
-                "prob": 0.8544,
+                "prob": 0.8462,
                 "moves": 1
               },
               {
                 "label": "Hike >25 bp",
-                "prob": 0.0097,
+                "prob": 0.0192,
                 "moves": 2
               }
             ],
@@ -150,7 +150,7 @@
           },
           {
             "source": "CME futures",
-            "asof": "2026-12-25T08:06:35Z",
+            "asof": "2026-12-25T10:08:18Z",
             "decision_date": null,
             "p_cut": null,
             "p_hold": null,
@@ -214,10 +214,10 @@
           },
           {
             "source": "Polymarket",
-            "asof": "2026-12-25T08:06:36Z",
+            "asof": "2026-12-25T10:08:19Z",
             "decision_date": "2027-01-27",
             "p_cut": 0.008,
-            "p_hold": 0.115,
+            "p_hold": 0.105,
             "p_hike": 0.8835,
             "outcomes": [
               {
@@ -232,7 +232,7 @@
               },
               {
                 "label": "Hold",
-                "prob": 0.115,
+                "prob": 0.105,
                 "moves": 0
               },
               {
@@ -250,9 +250,9 @@
             "thin": false,
             "url": "https://polymarket.com/event/fed-decision-in-january-20260729233815502",
             "event_title": "Fed Decision in January?",
-            "liquidity_usd": 3805221,
-            "volume_usd": 24995180,
-            "prob_sum": 1.0065
+            "liquidity_usd": 3871278,
+            "volume_usd": 24999966,
+            "prob_sum": 0.9965
           }
         ],
         "errors": {},
@@ -356,7 +356,7 @@
         "label": "European Central Bank press releases (RSS) + Governing Council decisions listing",
         "note": null,
         "items_seen": 15,
-        "fetched_at": "2026-12-25T08:06:51+00:00",
+        "fetched_at": "2026-12-25T05:08:27-05:00",
         "error": null
       },
       "next_meeting": {
@@ -373,7 +373,7 @@
         "sources": [
           {
             "source": "Polymarket",
-            "asof": "2026-12-25T08:06:36Z",
+            "asof": "2026-12-25T10:08:19Z",
             "decision_date": "2027-02-04",
             "p_cut": 0.0085,
             "p_hold": 0.95,
@@ -409,13 +409,13 @@
             "thin": false,
             "url": "https://polymarket.com/event/ecb-interest-rates-february-2027",
             "event_title": "ECB Interest Rates: February 2027",
-            "liquidity_usd": 215058,
+            "liquidity_usd": 220487,
             "volume_usd": 113013,
             "prob_sum": 1.0035
           },
           {
             "source": "Kalshi",
-            "asof": "2026-12-25T08:06:36Z",
+            "asof": "2026-12-25T10:08:19Z",
             "decision_date": "2027-02-04",
             "p_cut": 0.01,
             "p_hold": 0.955,
@@ -547,12 +547,12 @@
       "instrument": "Overnight Call Rate",
       "rate": 1.5,
       "rate_display": "1.50%",
-      "as_of": "2026-12-18",
-      "as_of_source": "Bank of Japan — decision announced 2026-12-18",
+      "as_of": "2026-12-21",
+      "as_of_source": "BIS — Central bank policy rates (WS_CBPOL)",
       "fast": false,
       "manual": false,
       "last_move": {
-        "date": "2026-12-18",
+        "date": "2026-12-21",
         "delta_bps": 25,
         "direction": "up",
         "display": "▲ 25 bp · Dec 2026"
@@ -577,7 +577,7 @@
         "label": "Bank of Japan What's New (RSS) + Monetary Policy Releases listing",
         "note": "the feed's 52 items held no decision; read the bank's listing page instead",
         "items_seen": 97,
-        "fetched_at": "2026-12-25T08:06:56+00:00",
+        "fetched_at": "2026-12-25T05:08:33-05:00",
         "error": null
       },
       "next_meeting": {
@@ -594,10 +594,10 @@
         "sources": [
           {
             "source": "Polymarket",
-            "asof": "2026-12-25T08:06:37Z",
+            "asof": "2026-12-25T10:08:19Z",
             "decision_date": "2027-01-22",
             "p_cut": 0.003,
-            "p_hold": 0.9685,
+            "p_hold": 0.9655,
             "p_hike": 0.0345,
             "outcomes": [
               {
@@ -612,7 +612,7 @@
               },
               {
                 "label": "Hold",
-                "prob": 0.9685,
+                "prob": 0.9655,
                 "moves": 0
               },
               {
@@ -630,13 +630,13 @@
             "thin": false,
             "url": "https://polymarket.com/event/bank-of-japan-decision-in-january-2027",
             "event_title": "Bank of Japan Decision in January?",
-            "liquidity_usd": 54296,
+            "liquidity_usd": 53412,
             "volume_usd": 61158,
-            "prob_sum": 1.006
+            "prob_sum": 1.003
           },
           {
             "source": "Kalshi",
-            "asof": "2026-12-25T08:06:38Z",
+            "asof": "2026-12-25T10:08:19Z",
             "decision_date": "2027-01-22",
             "p_cut": 0.01,
             "p_hold": 0.965,
@@ -745,7 +745,7 @@
           "value": 1.25
         },
         {
-          "date": "2026-12-18",
+          "date": "2026-12-21",
           "value": 1.5
         }
       ]
@@ -788,7 +788,7 @@
         "label": "Bank of England news (RSS)",
         "note": null,
         "items_seen": 50,
-        "fetched_at": "2026-12-25T08:06:52+00:00",
+        "fetched_at": "2026-12-25T05:08:28-05:00",
         "error": null
       },
       "next_meeting": {
@@ -805,7 +805,7 @@
         "sources": [
           {
             "source": "Polymarket",
-            "asof": "2026-12-25T08:06:36Z",
+            "asof": "2026-12-25T10:08:19Z",
             "decision_date": "2027-02-04",
             "p_cut": 0.011,
             "p_hold": 0.205,
@@ -841,16 +841,16 @@
             "thin": false,
             "url": "https://polymarket.com/event/bank-of-england-decision-in-february-2027",
             "event_title": "Bank of England Decision in February?",
-            "liquidity_usd": 50316,
+            "liquidity_usd": 51219,
             "volume_usd": 99004,
             "prob_sum": 1.015
           },
           {
             "source": "Kalshi",
-            "asof": "2026-12-25T08:06:36Z",
+            "asof": "2026-12-25T10:08:19Z",
             "decision_date": "2027-02-04",
             "p_cut": 0.01,
-            "p_hold": 0.195,
+            "p_hold": 0.2,
             "p_hike": 0.77,
             "outcomes": [
               {
@@ -865,7 +865,7 @@
               },
               {
                 "label": "Hold",
-                "prob": 0.195,
+                "prob": 0.2,
                 "moves": 0
               },
               {
@@ -885,7 +885,7 @@
             "ticker": "KXCBDECISIONENGLAND-27FEB04",
             "event_title": "Bank of England rate decision in February",
             "volume_contracts": 6142,
-            "prob_sum": 0.975
+            "prob_sum": 0.98
           },
           {
             "source": "Bank of England OIS curve",
@@ -1024,7 +1024,7 @@
         "label": "Bank of Canada press releases (RSS)",
         "note": null,
         "items_seen": 10,
-        "fetched_at": "2026-12-25T08:06:52+00:00",
+        "fetched_at": "2026-12-25T05:08:28-05:00",
         "error": null
       },
       "next_meeting": {
@@ -1041,7 +1041,7 @@
         "sources": [
           {
             "source": "Polymarket",
-            "asof": "2026-12-25T08:06:39Z",
+            "asof": "2026-12-25T10:08:20Z",
             "decision_date": "2027-01-27",
             "p_cut": 0.0025,
             "p_hold": 0.885,
@@ -1077,13 +1077,13 @@
             "thin": false,
             "url": "https://polymarket.com/event/bank-of-canada-decision-in-january-2027",
             "event_title": "Bank of Canada Decision in January?",
-            "liquidity_usd": 23411,
+            "liquidity_usd": 25417,
             "volume_usd": 55833,
             "prob_sum": 1.0085
           },
           {
             "source": "Kalshi",
-            "asof": "2026-12-25T08:06:39Z",
+            "asof": "2026-12-25T10:08:20Z",
             "decision_date": "2027-01-27",
             "p_cut": 0.01,
             "p_hold": 0.875,
@@ -1205,7 +1205,7 @@
       "instrument": "Cash Rate",
       "rate": 4.85,
       "rate_display": "4.85%",
-      "as_of": "2026-12-10",
+      "as_of": "2026-12-17",
       "as_of_source": "BIS — Central bank policy rates (WS_CBPOL)",
       "fast": false,
       "manual": false,
@@ -1235,7 +1235,7 @@
         "label": "Reserve Bank of Australia media releases (RSS) + media-releases listing",
         "note": "the feed's 1 items held no decision; read the bank's listing page instead",
         "items_seen": 16,
-        "fetched_at": "2026-12-25T08:06:53+00:00",
+        "fetched_at": "2026-12-25T05:08:30-05:00",
         "error": null
       },
       "next_meeting": {
@@ -1277,20 +1277,20 @@
           },
           {
             "source": "Polymarket",
-            "asof": "2026-12-25T08:06:41Z",
+            "asof": "2026-12-25T10:08:21Z",
             "decision_date": "2027-02-09",
-            "p_cut": 0.018,
+            "p_cut": 0.025,
             "p_hold": 0.89,
-            "p_hike": 0.079,
+            "p_hike": 0.0765,
             "outcomes": [
               {
                 "label": "Cut >25 bp",
-                "prob": 0.0025,
+                "prob": 0.002,
                 "moves": -2
               },
               {
                 "label": "Cut 25 bp",
-                "prob": 0.0155,
+                "prob": 0.023,
                 "moves": -1
               },
               {
@@ -1300,7 +1300,7 @@
               },
               {
                 "label": "Hike 25 bp",
-                "prob": 0.0755,
+                "prob": 0.073,
                 "moves": 1
               },
               {
@@ -1313,17 +1313,17 @@
             "thin": false,
             "url": "https://polymarket.com/event/reserve-bank-of-australia-decision-in-february-2027",
             "event_title": "Reserve Bank of Australia Decision in February?",
-            "liquidity_usd": 41740,
+            "liquidity_usd": 44594,
             "volume_usd": 93554,
-            "prob_sum": 0.987
+            "prob_sum": 0.9915
           },
           {
             "source": "Kalshi",
-            "asof": "2026-12-25T08:06:41Z",
+            "asof": "2026-12-25T10:08:21Z",
             "decision_date": "2027-02-09",
-            "p_cut": 0.055,
+            "p_cut": 0.05,
             "p_hold": 0.89,
-            "p_hike": 0.1,
+            "p_hike": 0.095,
             "outcomes": [
               {
                 "label": "Cut >25 bp",
@@ -1332,7 +1332,7 @@
               },
               {
                 "label": "Cut 25 bp",
-                "prob": 0.025,
+                "prob": 0.02,
                 "moves": -1
               },
               {
@@ -1342,7 +1342,7 @@
               },
               {
                 "label": "Hike 25 bp",
-                "prob": 0.085,
+                "prob": 0.08,
                 "moves": 1
               },
               {
@@ -1357,7 +1357,7 @@
             "ticker": "KXCBDECISIONAUSTRALIA-27FEB08",
             "event_title": "Reserve Bank of Australia rate decision in February",
             "volume_contracts": 7675,
-            "prob_sum": 1.045
+            "prob_sum": 1.035
           },
           {
             "source": "ASX futures curve",
@@ -1451,7 +1451,7 @@
           "value": 4.85
         },
         {
-          "date": "2026-12-10",
+          "date": "2026-12-17",
           "value": 4.85
         }
       ]
@@ -1464,7 +1464,7 @@
       "instrument": "SNB Policy Rate",
       "rate": 0.0,
       "rate_display": "0.00%",
-      "as_of": "2026-12-15",
+      "as_of": "2026-12-21",
       "as_of_source": "BIS — Central bank policy rates (WS_CBPOL)",
       "fast": false,
       "manual": false,
@@ -1494,7 +1494,7 @@
         "label": "Swiss National Bank monetary policy releases (RSS)",
         "note": null,
         "items_seen": 17,
-        "fetched_at": "2026-12-25T08:07:02+00:00",
+        "fetched_at": "2026-12-25T05:08:37-05:00",
         "error": null
       },
       "next_meeting": {
@@ -1511,10 +1511,10 @@
         "sources": [
           {
             "source": "Polymarket",
-            "asof": "2026-12-25T08:06:42Z",
+            "asof": "2026-12-25T10:08:22Z",
             "decision_date": "2027-03-18",
             "p_cut": 0.008,
-            "p_hold": 0.56,
+            "p_hold": 0.555,
             "p_hike": 0.4335,
             "outcomes": [
               {
@@ -1529,7 +1529,7 @@
               },
               {
                 "label": "Hold",
-                "prob": 0.56,
+                "prob": 0.555,
                 "moves": 0
               },
               {
@@ -1547,16 +1547,16 @@
             "thin": false,
             "url": "https://polymarket.com/event/swiss-national-bank-decision-in-march-2027",
             "event_title": "Swiss National Bank Decision in March?",
-            "liquidity_usd": 46454,
+            "liquidity_usd": 47969,
             "volume_usd": 101124,
-            "prob_sum": 1.0015
+            "prob_sum": 0.9965
           },
           {
             "source": "Kalshi",
-            "asof": "2026-12-25T08:06:42Z",
+            "asof": "2026-12-25T10:08:22Z",
             "decision_date": "2027-03-18",
             "p_cut": 0.02,
-            "p_hold": 0.57,
+            "p_hold": 0.585,
             "p_hike": 0.445,
             "outcomes": [
               {
@@ -1571,7 +1571,7 @@
               },
               {
                 "label": "Hold",
-                "prob": 0.57,
+                "prob": 0.585,
                 "moves": 0
               },
               {
@@ -1591,7 +1591,8 @@
             "ticker": "KXCBDSWISS-27MAR18",
             "event_title": "Swiss National Bank rate decision in March",
             "volume_contracts": 20304,
-            "prob_sum": 1.035
+            "prob_sum": 1.05,
+            "note": "bracket prices sum to 1.050, not 1"
           }
         ],
         "errors": {},
@@ -1636,7 +1637,7 @@
           "value": 0.0
         },
         {
-          "date": "2026-12-15",
+          "date": "2026-12-21",
           "value": 0.0
         }
       ]
@@ -1649,7 +1650,7 @@
       "instrument": "Policy Rate",
       "rate": 2.0,
       "rate_display": "2.00%",
-      "as_of": "2026-12-15",
+      "as_of": "2026-12-21",
       "as_of_source": "BIS — Central bank policy rates (WS_CBPOL)",
       "fast": false,
       "manual": false,
@@ -1679,7 +1680,7 @@
         "label": "Sveriges Riksbank press releases (RSS)",
         "note": null,
         "items_seen": 10,
-        "fetched_at": "2026-12-25T08:06:55+00:00",
+        "fetched_at": "2026-12-25T05:08:30-05:00",
         "error": null
       },
       "next_meeting": {
@@ -1696,7 +1697,7 @@
         "sources": [
           {
             "source": "Kalshi",
-            "asof": "2026-12-25T08:06:42Z",
+            "asof": "2026-12-25T10:08:22Z",
             "decision_date": "2027-02-03",
             "p_cut": 0.03,
             "p_hold": 0.805,
@@ -1834,7 +1835,7 @@
           "value": 2.0
         },
         {
-          "date": "2026-12-15",
+          "date": "2026-12-21",
           "value": 2.0
         }
       ]
@@ -1847,7 +1848,7 @@
       "instrument": "Policy Rate",
       "rate": 4.5,
       "rate_display": "4.50%",
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-16",
       "as_of_source": "BIS — Central bank policy rates (WS_CBPOL)",
       "fast": false,
       "manual": false,
@@ -1877,7 +1878,7 @@
         "label": "Norges Bank press releases (RSS)",
         "note": null,
         "items_seen": 5,
-        "fetched_at": "2026-12-25T08:07:03+00:00",
+        "fetched_at": "2026-12-25T05:08:38-05:00",
         "error": null
       },
       "next_meeting": {
@@ -1894,7 +1895,7 @@
         "sources": [
           {
             "source": "Kalshi",
-            "asof": "2026-12-25T08:06:44Z",
+            "asof": "2026-12-25T10:08:23Z",
             "decision_date": "2027-01-21",
             "p_cut": 0.01,
             "p_hold": 0.78,
@@ -1985,7 +1986,7 @@
           "value": 4.5
         },
         {
-          "date": "2026-12-14",
+          "date": "2026-12-16",
           "value": 4.5
         }
       ]
@@ -1998,7 +1999,7 @@
       "instrument": "Official Cash Rate",
       "rate": 3.0,
       "rate_display": "3.00%",
-      "as_of": "2026-12-11",
+      "as_of": "2026-12-18",
       "as_of_source": "BIS — Central bank policy rates (WS_CBPOL)",
       "fast": false,
       "manual": false,
@@ -2028,7 +2029,7 @@
         "label": "Reserve Bank of New Zealand news (RSS)",
         "note": "statement page not read (HTTPError: HTTP Error 403: Forbidden); excerpt is the feed's summary",
         "items_seen": 200,
-        "fetched_at": "2026-12-25T08:06:55+00:00",
+        "fetched_at": "2026-12-25T05:08:31-05:00",
         "error": null
       },
       "next_meeting": {
@@ -2045,7 +2046,7 @@
         "sources": [
           {
             "source": "Polymarket",
-            "asof": "2026-12-25T08:06:44Z",
+            "asof": "2026-12-25T10:08:23Z",
             "decision_date": "2027-02-10",
             "p_cut": 0.004,
             "p_hold": 0.72,
@@ -2081,17 +2082,17 @@
             "thin": false,
             "url": "https://polymarket.com/event/reserve-bank-of-new-zealand-decision-in-february-2027",
             "event_title": "Reserve Bank of New Zealand Decision in February?",
-            "liquidity_usd": 37723,
+            "liquidity_usd": 37899,
             "volume_usd": 76906,
             "prob_sum": 1.003
           },
           {
             "source": "Kalshi",
-            "asof": "2026-12-25T08:06:44Z",
+            "asof": "2026-12-25T10:08:23Z",
             "decision_date": "2027-02-10",
             "p_cut": 0.02,
-            "p_hold": 0.725,
-            "p_hike": 0.285,
+            "p_hold": 0.72,
+            "p_hike": 0.295,
             "outcomes": [
               {
                 "label": "Cut >25 bp",
@@ -2105,17 +2106,17 @@
               },
               {
                 "label": "Hold",
-                "prob": 0.725,
+                "prob": 0.72,
                 "moves": 0
               },
               {
                 "label": "Hike 25 bp",
-                "prob": 0.26,
+                "prob": 0.275,
                 "moves": 1
               },
               {
                 "label": "Hike >25 bp",
-                "prob": 0.025,
+                "prob": 0.02,
                 "moves": 2
               }
             ],
@@ -2125,7 +2126,7 @@
             "ticker": "KXCBDECISIONNZ-27FEB09",
             "event_title": "New Zealand rate decision in February",
             "volume_contracts": 8993,
-            "prob_sum": 1.03
+            "prob_sum": 1.035
           }
         ],
         "errors": {},
@@ -2198,7 +2199,7 @@
           "value": 3.0
         },
         {
-          "date": "2026-12-11",
+          "date": "2026-12-18",
           "value": 3.0
         }
       ]
@@ -2211,7 +2212,7 @@
       "instrument": "1-Year Loan Prime Rate (LPR)",
       "rate": 3.0,
       "rate_display": "3.00%",
-      "as_of": "2026-12-15",
+      "as_of": "2026-12-19",
       "as_of_source": "BIS — Central bank policy rates (WS_CBPOL)",
       "fast": false,
       "manual": false,
@@ -2241,7 +2242,7 @@
         "label": "People's Bank of China — Loan Prime Rate announcements (listing page, no feed)",
         "note": null,
         "items_seen": 10,
-        "fetched_at": "2026-12-25T08:07:10+00:00",
+        "fetched_at": "2026-12-25T05:08:43-05:00",
         "error": null
       },
       "next_meeting": {
@@ -2286,7 +2287,7 @@
           "value": 3.0
         },
         {
-          "date": "2026-12-15",
+          "date": "2026-12-19",
           "value": 3.0
         }
       ]
@@ -2329,7 +2330,7 @@
         "label": "Reserve Bank of India press releases (RSS) + Monetary Policy Statements listing",
         "note": "the feed's 10 items held no decision; read the bank's listing page instead",
         "items_seen": 15,
-        "fetched_at": "2026-12-25T08:07:00+00:00",
+        "fetched_at": "2026-12-25T05:08:36-05:00",
         "error": null
       },
       "next_meeting": {
@@ -2346,11 +2347,11 @@
         "sources": [
           {
             "source": "Polymarket",
-            "asof": "2026-12-25T08:06:37Z",
+            "asof": "2026-12-25T10:08:19Z",
             "decision_date": "2027-02-05",
-            "p_cut": 0.0765,
-            "p_hold": 0.415,
-            "p_hike": 0.5915,
+            "p_cut": 0.077,
+            "p_hold": 0.4055,
+            "p_hike": 0.59,
             "outcomes": [
               {
                 "label": "Cut >25 bp",
@@ -2359,12 +2360,12 @@
               },
               {
                 "label": "Cut 25 bp",
-                "prob": 0.061,
+                "prob": 0.0615,
                 "moves": -1
               },
               {
                 "label": "Hold",
-                "prob": 0.415,
+                "prob": 0.4055,
                 "moves": 0
               },
               {
@@ -2374,7 +2375,7 @@
               },
               {
                 "label": "Hike >25 bp",
-                "prob": 0.1115,
+                "prob": 0.11,
                 "moves": 2
               }
             ],
@@ -2382,14 +2383,14 @@
             "thin": true,
             "url": "https://polymarket.com/event/reserve-bank-of-india-decision-in-february-2027",
             "event_title": "Reserve Bank of India Decision in February?",
-            "liquidity_usd": 7004,
+            "liquidity_usd": 8179,
             "volume_usd": 47425,
-            "prob_sum": 1.083,
-            "note": "bracket prices sum to 1.083, not 1"
+            "prob_sum": 1.0725,
+            "note": "bracket prices sum to 1.073, not 1"
           },
           {
             "source": "Kalshi",
-            "asof": "2026-12-25T08:06:37Z",
+            "asof": "2026-12-25T10:08:19Z",
             "decision_date": "2027-02-05",
             "p_cut": 0.03,
             "p_hold": 0.435,

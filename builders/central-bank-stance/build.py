@@ -46,10 +46,12 @@ heuristic, not an official central-bank characterization.
 from __future__ import annotations
 
 import csv
+import functools
 import io
 import json
 import sys
 import urllib.request
+import zipfile
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -83,6 +85,7 @@ BIS_URL = (
     "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/"
     "D.{area}?startPeriod=2015-01-01&format=csv"
 )
+BIS_BULK_URL = "https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip"   # same dataset, another server
 SOURCE_URL = "https://data.bis.org/topics/CBPOL"
 HIST_YEARS_ON_PAGE = 3  # how much of the step path to ship for the sparkline
 BASIS_TOL = 0.011       # max |fast - BIS| on BIS's own last date before we refuse to splice
@@ -112,11 +115,48 @@ CALENDAR_RUNWAY_DAYS = 60
 
 
 # ----------------------------------------------------------------------------- fetch
+@functools.lru_cache(maxsize=1)
+def bulk_rates() -> dict[str, list[tuple[str, float]]]:
+    """Every daily series from 2015 in the BIS's own bulk file (a 4 MB zip on its separate file
+    server), by REF_AREA. Headings and coded values there read "CODE:Label"."""
+    req = urllib.request.Request(BIS_BULK_URL, headers={"User-Agent": "jfmacro-lab/1.0"})
+    body = urllib.request.urlopen(req, timeout=120).read()
+    out: dict[str, list[tuple[str, float]]] = {}
+    with zipfile.ZipFile(io.BytesIO(body)) as z, z.open(z.namelist()[0]) as f:
+        rows = csv.reader(io.TextIOWrapper(f, encoding="utf-8", newline=""))
+        head = [h.split(":")[0] for h in next(rows)]
+        fq, ar, tp, ov = (head.index(k) for k in ("FREQ", "REF_AREA", "TIME_PERIOD", "OBS_VALUE"))
+        for row in rows:
+            if row[fq].split(":")[0] != "D" or row[tp] < "2015" or row[ov] in ("", "NaN"):
+                continue
+            try:
+                out.setdefault(row[ar].split(":")[0], []).append((row[tp], float(row[ov])))
+            except ValueError:
+                continue
+    for s in out.values():
+        s.sort(key=lambda t: t[0])
+    return out
+
+
 def fetch_series(area: str) -> list[tuple[str, float]]:
-    """Daily BIS policy rate for one REF_AREA -> chronological [(iso_date, value)]."""
+    """Daily BIS policy rate for one REF_AREA -> chronological [(iso_date, value)]. When the data
+    service does not answer (503 from 2026-12-23 for two days and more), the same series is read
+    from the bulk file; if that fails too, the service's own error is raised."""
     url = BIS_URL.format(area=area)
     req = urllib.request.Request(url, headers={"User-Agent": "jfmacro-lab/1.0"})
-    raw = urllib.request.urlopen(req, timeout=60).read().decode("utf-8")
+    try:
+        raw = urllib.request.urlopen(req, timeout=60).read().decode("utf-8")
+    except Exception as e:  # noqa: BLE001
+        try:
+            series = bulk_rates().get(area)
+        except Exception as e2:  # noqa: BLE001
+            print(f"[{area}] BIS bulk file failed too ({e2!r})", file=sys.stderr)
+            series = None
+        if not series:
+            raise
+        print(f"[{area}] BIS data service failed ({e!r}); read from its bulk file, through "
+              f"{series[-1][0]}", file=sys.stderr)
+        return list(series)
     out: list[tuple[str, float]] = []
     for row in csv.DictReader(io.StringIO(raw)):
         d, v = row.get("TIME_PERIOD"), row.get("OBS_VALUE")

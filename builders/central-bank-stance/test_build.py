@@ -682,5 +682,40 @@ class DecisionTopUp(unittest.TestCase):
         self.assertIsNone(build.pending_move("XM", hold, 2.5, day(2026, 10, 30)))
 
 
+class BisServiceDown(unittest.TestCase):
+    """2026-12-23 to 12-25: the BIS data service answered 503, so the Bank of Japan's row kept its
+    announcement day while the BIS's bulk file, on another server, already had the change."""
+    ROWS = ("STRUCTURE,FREQ:Frequency,REF_AREA:Reference area,TIME_PERIOD:Time period or range,OBS_VALUE:Observation Value\n"
+            "dataflow,D: Daily,JP: Japan,2026-12-21,1.5\n"
+            "dataflow,D: Daily,JP: Japan,2026-12-18,1.25\n"
+            "dataflow,D: Daily,JP: Japan,2026-12-20,NaN\n"
+            "dataflow,D: Daily,JP: Japan,2014-12-31,0.1\n"
+            "dataflow,M: Monthly,JP: Japan,2026-11,1.25\n"
+            "dataflow,D: Daily,US: United States,2026-12-21,4.125\n")
+
+    def run_with(self, bulk_ok):
+        import io, zipfile
+        from unittest import mock
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as z:
+            z.writestr("WS_CBPOL_csv_flat.csv", self.ROWS)
+
+        def opened(req, timeout=None):
+            if "bulk" in req.full_url and bulk_ok:
+                return io.BytesIO(buf.getvalue())
+            raise OSError("HTTP Error 503")
+        build.bulk_rates.cache_clear()
+        self.addCleanup(build.bulk_rates.cache_clear)
+        with mock.patch.object(build.urllib.request, "urlopen", opened):
+            return build.fetch_series("JP")
+
+    def test_the_bulk_file_stands_in(self):
+        self.assertEqual(self.run_with(True), [("2026-12-18", 1.25), ("2026-12-21", 1.5)])
+
+    def test_both_down_still_raises_so_the_prior_row_is_carried(self):
+        with self.assertRaises(OSError):
+            self.run_with(False)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)
