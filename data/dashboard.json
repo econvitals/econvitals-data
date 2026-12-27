@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-27T10:04:24+00:00",
+    "generated_at": "2026-12-27T11:45:09+00:00",
     "run_date": "2026-12-27",
     "builder_commit": "19ee83dd5",
     "schema_version": "2.0",
@@ -13,7 +13,7 @@
       "in_progress_label": "Q4 2026",
       "in_progress_advance_date": "2027-01-28",
       "source": "store",
-      "as_of": "2026-12-27T05:05:05-05:00"
+      "as_of": "2026-12-27T06:45:58-05:00"
     }
   },
   "sections": {
@@ -619,6 +619,114 @@
           "Latest quarter (ar.)",
           "4-quarter"
         ]
+      },
+      "tracker": {
+        "quarter": "Q4 2026",
+        "actual_through": "Q3 2026",
+        "show_until": "2027-01-28T08:30:00-05:00",
+        "note": "Q4 2026 is Econvitals' tracking estimate: GDP is the Econvitals Composite of all the trackers above; the components blend the two that publish a breakdown, GDPNow and Econvitals' estimate, at their composite weights. BEA publishes its advance estimate Jan 28.",
+        "table": {
+          "groups": [
+            {
+              "name": "Expenditure",
+              "rows": [
+                {
+                  "label": "GDP",
+                  "indent": 0,
+                  "latest_q": 1.5,
+                  "q4q4": 2.612582
+                },
+                {
+                  "label": "Consumption",
+                  "indent": 0,
+                  "latest_q": 1.8,
+                  "q4q4": 2.551318,
+                  "contrib_q": 1.2,
+                  "contrib_y": 1.714895
+                },
+                {
+                  "label": "Investment",
+                  "indent": 0
+                },
+                {
+                  "label": "Business fixed investment",
+                  "indent": 1,
+                  "latest_q": 12.7,
+                  "q4q4": 11.733622,
+                  "contrib_q": 1.8,
+                  "contrib_y": 1.645238
+                },
+                {
+                  "label": "Equipment",
+                  "indent": 2,
+                  "latest_q": 21.6,
+                  "q4q4": 18.092181
+                },
+                {
+                  "label": "Non-residential structures",
+                  "indent": 2,
+                  "latest_q": 5.0,
+                  "q4q4": 1.210037
+                },
+                {
+                  "label": "Intellectual property products",
+                  "indent": 2,
+                  "latest_q": 7.6,
+                  "q4q4": 10.92349
+                },
+                {
+                  "label": "Residential",
+                  "indent": 1,
+                  "latest_q": -9.9,
+                  "q4q4": -4.863359,
+                  "contrib_q": -0.4,
+                  "contrib_y": -0.179678
+                },
+                {
+                  "label": "Change in inventories",
+                  "indent": 1,
+                  "contrib_q": 0.1,
+                  "contrib_y": 0.403039
+                },
+                {
+                  "label": "Government",
+                  "indent": 0,
+                  "latest_q": 1.8,
+                  "q4q4": 2.990101,
+                  "contrib_q": 0.3,
+                  "contrib_y": 0.514626
+                },
+                {
+                  "label": "Net exports",
+                  "indent": 0,
+                  "contrib_q": -2.3,
+                  "contrib_y": -1.641412
+                }
+              ]
+            },
+            {
+              "name": "Other measures",
+              "rows": [
+                {
+                  "label": "Real final sales to private domestic purchasers",
+                  "indent": 0,
+                  "latest_q": 3.1,
+                  "q4q4": 3.746936
+                }
+              ]
+            }
+          ]
+        },
+        "charts": {
+          "real-gdp": "real-gdp-tracker",
+          "gdp-contributions-summary": "gdp-contributions-summary-tracker",
+          "real-final-sales-pdp": "real-final-sales-pdp-tracker",
+          "real-pce": "real-pce-tracker",
+          "real-nonres-fixed-investment": "real-nonres-fixed-investment-tracker",
+          "real-residential-investment": "real-residential-investment-tracker",
+          "real-government": "real-government-tracker",
+          "gdp-contrib-net-exports": "gdp-contrib-net-exports-tracker"
+        }
       }
     },
     "labor": {
@@ -6961,6 +7069,18 @@
               "breakeven": 2.16,
               "real": 2.86,
               "nominal": 5.02
+            },
+            {
+              "date": "2026-12-23",
+              "breakeven": 2.17,
+              "real": 2.86,
+              "nominal": 5.03
+            },
+            {
+              "date": "2026-12-24",
+              "breakeven": 2.17,
+              "real": 2.87,
+              "nominal": 5.04
             }
           ],
           "series": [
