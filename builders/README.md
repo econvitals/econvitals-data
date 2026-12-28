@@ -14,7 +14,7 @@ housing-monitor describe how it worked.
 | Builder | Output | Schedule | Repo secret |
 |:---:|:---:|:---:|:---:|
 | central-bank-stance | tools/central-bank-stance/data.json | every 3 hours (:10), plus an off-peak tick (:47) | FRED_API_KEY (fallback only: the Fed's target range is read off the Board's own page) |
-| fed-dot-plot | tools/fed-dot-plot/data.json | Wed/Thu/Sun 20:30 UTC | FRED_API_KEY (fallback only: the realized rate is read from the Board's own pages) |
+| fed-dot-plot | tools/fed-dot-plot/data.json (on change) + last-run.txt (every clean run) | Wed/Thu/Sun 20:30 UTC | FRED_API_KEY (fallback only: the realized rate is read from the Board's own pages) |
 | trend-gaps-industries | tools/trend-gaps/industries.json | twice a day (13:50, 18:50 UTC); rebuilds only when BLS's files are new | none (BLS's flat files are public) |
 | ai-monitor | lab/ai-monitor/markets.json, jobs.json, invest.json, prod.json, use.json, booms.json, claims.json; lab/ai-monitor-future/revenue.json | daily 23:17 UTC, backstop 04:43 UTC | BEA_API_KEY |
 | how-americans-are-doing | lab/how-americans-are-doing/data.json | monthly, 1st 12:00 UTC | FRED_API_KEY |
