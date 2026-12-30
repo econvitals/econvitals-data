@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-12-30T11:40:23+00:00",
+  "generated_at": "2026-12-30T23:30:16+00:00",
   "source": "Desk research received by the macro@ mailbox (named houses), read daily by macro-briefing reader.py; statements summarized from each bank's own release",
   "call_window_days": 45,
   "quote_window_days": 21,
@@ -18,13 +18,33 @@
    "window_from": "2026-12-09",
    "latest_decision": "2026-12-09",
    "lean": {
-    "hold": 1,
-    "hike": 11,
+    "hold": 2,
+    "hike": 12,
     "cut": 0
    },
-   "n_desks": 12,
+   "n_desks": 14,
    "consensus": "Hike",
    "calls": [
+    {
+     "institution": "Morgan Stanley",
+     "person": null,
+     "call": "hike",
+     "size_bp": 25,
+     "meeting": null,
+     "path": "further 25bp hikes March and April",
+     "note": null,
+     "as_of": "2026-12-30"
+    },
+    {
+     "institution": "Moody's Analytics",
+     "person": null,
+     "call": "hold",
+     "size_bp": 0,
+     "meeting": null,
+     "path": "no hikes or cuts 2027; 3.5-3.75% by May 2028",
+     "note": null,
+     "as_of": "2026-12-30"
+    },
     {
      "institution": "Goldman Sachs",
      "person": null,
@@ -33,7 +53,27 @@
      "meeting": null,
      "path": "first cut November 2027",
      "note": null,
-     "as_of": "2026-12-27"
+     "as_of": "2026-12-30"
+    },
+    {
+     "institution": "Front Harbor",
+     "person": "MacDonell",
+     "call": "hike",
+     "size_bp": 25,
+     "meeting": null,
+     "path": "hike March; skip likelier than 50bp",
+     "note": "Fed must focus on prices at full employment",
+     "as_of": "2026-12-30"
+    },
+    {
+     "institution": "Evercore ISI",
+     "person": null,
+     "call": "hike",
+     "size_bp": 25,
+     "meeting": null,
+     "path": "hike March; June option ultimately dropped",
+     "note": null,
+     "as_of": "2026-12-30"
     },
     {
      "institution": "Frontharbor",
@@ -44,26 +84,6 @@
      "path": "another hike in March",
      "note": "secure demand moderation to speed limit",
      "as_of": "2026-12-27"
-    },
-    {
-     "institution": "Morgan Stanley",
-     "person": null,
-     "call": "hike",
-     "size_bp": 25,
-     "meeting": null,
-     "path": "further 25bp hikes in March and April",
-     "note": null,
-     "as_of": "2026-12-23"
-    },
-    {
-     "institution": "Evercore ISI",
-     "person": null,
-     "call": "hike",
-     "size_bp": null,
-     "meeting": null,
-     "path": null,
-     "note": null,
-     "as_of": "2026-12-23"
     },
     {
      "institution": "Citi",
@@ -181,7 +201,7 @@
     "measure": "CPI excluding food and energy (BLS)",
     "source": "bls:CUSR0000SA0L1E|yoy",
     "is_core": true,
-    "fetched_at": "2026-12-30T11:40:03+00:00",
+    "fetched_at": "2026-12-30T23:30:04+00:00",
     "stale": false,
     "error": null
    }
@@ -307,7 +327,7 @@
     "measure": "HICP excluding energy, food, alcohol and tobacco (Eurostat)",
     "source": "CORE_CPI/EA",
     "is_core": true,
-    "fetched_at": "2026-12-30T11:40:03+00:00",
+    "fetched_at": "2026-12-30T23:30:04+00:00",
     "stale": false,
     "error": null
    }
@@ -394,7 +414,7 @@
     "measure": "CPI excluding energy, food, alcohol and tobacco (ONS)",
     "source": "CORE_CPI/GBR",
     "is_core": true,
-    "fetched_at": "2026-12-30T11:40:03+00:00",
+    "fetched_at": "2026-12-30T23:30:04+00:00",
     "stale": false,
     "error": null
    }
@@ -461,7 +481,7 @@
     "measure": "CPI excluding food and energy (Statistics Canada)",
     "source": "CORE_CPI/CAN",
     "is_core": true,
-    "fetched_at": "2026-12-30T11:40:03+00:00",
+    "fetched_at": "2026-12-30T23:30:04+00:00",
     "stale": false,
     "error": null
    }
@@ -538,7 +558,7 @@
     "measure": "Trimmed mean CPI, monthly (ABS; the RBA's measure)",
     "source": "CORE_CPI/AUS",
     "is_core": true,
-    "fetched_at": "2026-12-30T11:40:03+00:00",
+    "fetched_at": "2026-12-30T23:30:04+00:00",
     "stale": false,
     "error": null
    }
@@ -595,7 +615,7 @@
     "measure": "Core inflation 1: CPI ex fresh and seasonal products, energy and fuel (FSO)",
     "source": "CORE_CPI/CHE",
     "is_core": true,
-    "fetched_at": "2026-12-30T11:40:03+00:00",
+    "fetched_at": "2026-12-30T23:30:04+00:00",
     "stale": false,
     "error": null
    }
@@ -652,7 +672,7 @@
     "measure": "CPIF excluding energy (Statistics Sweden; the Riksbank's measure)",
     "source": "CORE_CPI/SWE",
     "is_core": true,
-    "fetched_at": "2026-12-30T11:40:03+00:00",
+    "fetched_at": "2026-12-30T23:30:04+00:00",
     "stale": false,
     "error": null
    }
@@ -699,7 +719,7 @@
     "measure": "CPI-ATE: ex energy, adjusted for taxes (Statistics Norway; Norges Bank's measure)",
     "source": "CORE_CPI/NOR",
     "is_core": true,
-    "fetched_at": "2026-12-30T11:40:03+00:00",
+    "fetched_at": "2026-12-30T23:30:04+00:00",
     "stale": false,
     "error": null
    }
@@ -757,7 +777,7 @@
     "measure": "CPI ex food, household energy and vehicle fuels, quarterly (Stats NZ)",
     "source": "CORE_CPI/NZL",
     "is_core": true,
-    "fetched_at": "2026-12-30T11:40:03+00:00",
+    "fetched_at": "2026-12-30T23:30:04+00:00",
     "stale": false,
     "error": null
    }
@@ -834,7 +854,7 @@
     "measure": "CPI excluding fresh food (Statistics Bureau; the BoJ's 'core')",
     "source": "CORE_CPI/JPN",
     "is_core": true,
-    "fetched_at": "2026-12-30T11:40:03+00:00",
+    "fetched_at": "2026-12-30T23:30:04+00:00",
     "stale": false,
     "error": null
    }
@@ -891,7 +911,7 @@
     "measure": "CPI excluding food and energy (National Bureau of Statistics)",
     "source": "CORE_CPI/CHN",
     "is_core": true,
-    "fetched_at": "2026-12-30T11:40:03+00:00",
+    "fetched_at": "2026-12-30T23:30:04+00:00",
     "stale": false,
     "error": null
    }
@@ -948,7 +968,7 @@
     "measure": "HEADLINE CPI — India publishes no official core measure (MoSPI)",
     "source": "CPI/IND",
     "is_core": false,
-    "fetched_at": "2026-12-30T11:40:03+00:00",
+    "fetched_at": "2026-12-30T23:30:04+00:00",
     "stale": false,
     "error": null
    }
