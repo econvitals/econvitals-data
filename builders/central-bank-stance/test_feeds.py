@@ -86,9 +86,9 @@ def fake_fetch(url: str):
         if url == feeds.listing_urls(code, TODAY)[0]:
             return _read(f"{code}_listing.html")
     if url == feeds.RBI_LISTING:
-        return (OLD / "rbi_listing_fy2026-27.html").read_text(errors="replace")
-    if url.endswith("prid=63742"):
-        return _read("IN_statement.html")          # the full ASP.NET page, body inside one <form>
+        return (OLD / "rbi_listing_p1.html").read_text(errors="replace")
+    if url.endswith("-63742"):
+        return _read("IN_statement.html")          # the release article off the RBI's new website
     if url.endswith("k260918a.pdf"):
         return (FIX / "JP_statement.pdf").read_bytes()
     if "rbnz.govt.nz" in url:
@@ -107,7 +107,7 @@ class Patterns(unittest.TestCase):
                 self.assertFalse(feeds.is_decision(code, other), f"{code}: {other!r} must not match")
 
     def test_feed_fixtures_have_exactly_the_decision_items(self):
-        want = {"US": 4, "GB": 2, "CA": 3, "SE": 3, "NZ": 4, "CH": 7, "NO": 1, "XM": 0, "AU": 0, "JP": 0, "IN": 0}
+        want = {"US": 4, "GB": 2, "CA": 3, "SE": 3, "NZ": 4, "CH": 7, "NO": 1, "XM": 0, "AU": 0, "JP": 0}
         for code, n in want.items():
             items = feeds.parse_feed(_read(f"{code}.xml"))
             hits = [it["title"] for it in items if feeds.is_decision(code, it["title"])]
@@ -124,9 +124,10 @@ class Patterns(unittest.TestCase):
             hit = feeds._pick(code, rows)
             self.assertEqual((hit["date"], hit["title"]), EXPECTED[code], code)
             self.assertTrue(hit["url"].startswith("https://"), hit["url"])
-        rows = feeds.parse_listing("IN", (OLD / "rbi_listing_fy2026-27.html").read_text(errors="replace"), feeds.RBI_LISTING)
-        self.assertEqual([r["date"] for r in rows], ["2026-10-07", "2026-08-05", "2026-06-05", "2026-04-08"])
-        self.assertTrue(rows[0]["url"].endswith("prid=63742"))
+        rows = feeds.parse_listing("IN", (OLD / "rbi_listing_p1.html").read_text(errors="replace"), feeds.RBI_LISTING)
+        rows = [r for r in rows if feeds.is_decision("IN", r["title"])]
+        self.assertEqual([(r["date"], r["title"]) for r in rows], [EXPECTED["IN"]])
+        self.assertTrue(rows[0]["url"].endswith("-63742"))
 
     def test_boj_listing_skips_the_reference_note_and_strips_the_pdf_tag(self):
         rows = feeds.parse_listing("JP", _read("JP_listing.html"), feeds.listing_urls("JP", TODAY)[0])
@@ -140,7 +141,7 @@ class Patterns(unittest.TestCase):
     def test_listing_urls_try_this_year_then_last(self):
         self.assertEqual(feeds.listing_urls("AU", date(2027, 1, 3)),
                          ["https://www.rba.gov.au/media-releases/2027/", "https://www.rba.gov.au/media-releases/2026/"])
-        self.assertEqual(feeds.listing_urls("IN", TODAY), [feeds.RBI_LISTING])
+        self.assertEqual(feeds.listing_urls("IN", TODAY), [])
         self.assertEqual(feeds.listing_urls("GB", TODAY), [])
 
 
@@ -219,7 +220,7 @@ class Decisions(unittest.TestCase):
         self.assertTrue(r["excerpt"].startswith("Monetary Policy Statement media release"))
 
     def test_short_feeds_say_they_read_the_listing(self):
-        for code in ("XM", "AU", "JP", "IN"):
+        for code in ("XM", "AU", "JP"):
             self.assertIn("listing page", self.res[code]["note"], code)
             self.assertNotEqual(self.res[code]["source_url"], feeds.FEEDS[code]["url"], code)
         for code in ("US", "GB", "CA", "SE", "CH", "NO", "CN"):
@@ -255,6 +256,25 @@ class Failures(unittest.TestCase):
         r = feeds.latest_decision("GB", lambda url: _read("US.xml"))     # a feed, but not a BoE one
         self.assertIsNone(r["announced"])
         self.assertIn("no decision item among 15 items", r["error"])
+
+    def test_january_skips_this_years_missing_listing(self):
+        """2027-01-01: the BoJ and the RBA had no 2027 page yet, and that 404 hid the December decision."""
+        def fetch(url):
+            if "2027" in url:
+                raise urllib.error.HTTPError(url, 404, "Not Found", {}, None)
+            return fake_fetch(url)
+        for code in ("XM", "AU", "JP"):
+            r = feeds.latest_decision(code, fetch, date(2027, 1, 1))
+            self.assertEqual((r["announced"], r["error"]), (EXPECTED[code][0], None), code)
+
+    def test_a_dead_feed_falls_back_to_the_listing(self):
+        def fetch(url):
+            if url == feeds.FEEDS["JP"]["url"]:
+                raise urllib.error.HTTPError(url, 404, "Not Found", {}, None)
+            return fake_fetch(url)
+        r = feeds.latest_decision("JP", fetch, TODAY)
+        self.assertEqual(r["announced"], EXPECTED["JP"][0])
+        self.assertIn("could not be read", r["note"])
 
     def test_garbage_is_an_error(self):
         r = feeds.latest_decision("CA", lambda url: "<html>not a feed</html>")

@@ -26,9 +26,9 @@ approved reading the banks' own feeds).
                              falls back to the Monetary Policy  Market Operations" (a rate change)
                              Releases listing (per year); the statement is a PDF, read by the
                              small extractor below
-  IN  RBI                 pressreleases_rss.xml             "Resolution of the Monetary Policy Committee"
-                          -> 10 items, all one day; falls back to the Monetary Policy Statements
-                             listing fast_sources already reads (fixtures/rbi_listing_*.html)
+  IN  RBI                 NO FEED (its RSS addresses are 404s since the new website of 2027-01-01).
+                          The Monetary Policy Statements listing   "Resolution of the Monetary Policy Committee"
+                             page, which rbi.py also reads (fixtures/rbi_listing_p*.html)
   CH  SNB                 public/rss/en/mopo                "Monetary policy assessment of 24 September 2026"
   NO  Norges Bank         en/rss-feeds/Press-releases---Norges-Bank/   "Policy rate raised to 4.50%"
   CN  PBoC                NO FEED. The English LPR announcements listing page; the monthly
@@ -152,19 +152,16 @@ FEEDS: dict[str, dict] = {
         "start": re.compile(r"[A-Z][a-z]+ \d{1,2}, \d{4}\s+Bank of Japan\s"),   # past the page number
     },
     "IN": {
-        "url": "https://www.rbi.org.in/pressreleases_rss.xml",
-        "label": "Reserve Bank of India press releases (RSS) + Monetary Policy Statements listing",
-        "kind": "rss",
+        # No feed: the RBI's new website (2027-01-01) answers 404 for every RSS address its own
+        # /rss page still lists. The first page of this listing holds the last two meetings.
+        "url": RBI_LISTING,
+        "label": "Reserve Bank of India — Monetary Policy Statements (listing page, no feed)",
+        "kind": "listing",
         "title": re.compile(r"Resolution of the Monetary Policy Committee"),
-        "listing": RBI_LISTING,
-        # one date header, then the MPC resolution inside that same date block (the tempered
-        # lookahead refuses to run across the next date header)
-        "rows": re.compile(r'(?s)<td class="tableheader"><b>(?P<date>[A-Z][a-z]{2} \d{2}, \d{4})</b>'
-                           r'(?:(?!<td class="tableheader"><b>[A-Z][a-z]{2} \d{2}, \d{4}).)*?'
-                           r'(?P<title>Resolution of the Monetary Policy Committee[^<]*)<BR>\s*<DIR>\s*'
-                           r'<li><a href="(?P<url>[^"]+)"', re.I),
-        # the release sits in #doublescroll; the year/month archive tree follows it
-        "container": re.compile(r'(?s)<div id="doublescroll">.*?(?=<div class="grid_1 archives)'),
+        "rows": re.compile(r'(?s)<time\b[^>]*class="card__date"[^>]*datetime="(?P<date>\d{4}-\d{2}-\d{2})[^"]*"'
+                           r'(?:(?!<time\b).)*?<a\b[^>]*class="card__link"[^>]*href="(?P<url>[^"]+)"[^>]*>'
+                           r'(?P<title>(?:(?!</a>).)*?)(?:<!---->)?<span[^>]*class="sr-only"'),
+        "container": re.compile(r'(?s)<article\b[^>]*class="admin-content-area.*?</article>'),
         "start": re.compile(r"Monetary Policy Decisions|The Monetary Policy Committee \(MPC\) held"),
     },
     "CH": {
@@ -280,6 +277,7 @@ def parse_listing(code: str, page: str, base_url: str) -> list[dict]:
     out = []
     for m in rows.finditer(page) if rows else []:
         title = re.sub(r"\s*\[PDF[^\]]*\]\s*$", "", _clean(m.group("title")))   # BoJ "[PDF 204KB]"
+        title = re.sub(r"\(\s+([^()]*?)\s+\)", r"(\1)", title)          # the RBI's "( MPC )", split by tags
         out.append({
             "title": title,
             "url": urllib.parse.urljoin(base_url, html.unescape(m.group("url"))),
@@ -591,19 +589,32 @@ def latest_decision(code: str, fetch=None, today: date | None = None) -> dict:
     seen, note, source_url, hit = 0, None, cfg["url"], None
     try:
         if cfg["kind"] == "rss":
-            items = parse_feed(fetch(cfg["url"]))
+            feed_err = list_err = None
+            try:
+                items = parse_feed(fetch(cfg["url"]))
+            except Exception as e:                       # the listing is the other way in
+                if not cfg.get("listing"):
+                    raise
+                items, feed_err = [], e
             seen += len(items)
             hit = _pick(code, items)
             if hit is None and cfg.get("listing"):
                 for lurl in listing_urls(code, today):
-                    rows = parse_listing(code, fetch(lurl), lurl)
+                    try:
+                        rows = parse_listing(code, fetch(lurl), lurl)
+                    except Exception as e:               # in January this year's page may not exist yet
+                        list_err = list_err or e
+                        continue
                     seen += len(rows)
                     hit = _pick(code, rows)
                     if hit:
                         source_url = lurl
-                        note = (f"the feed's {len(items)} items held no decision; "
-                                f"read the bank's listing page instead")
+                        why = (f"the feed could not be read ({type(feed_err).__name__}: {str(feed_err)[:80]})"
+                               if feed_err else f"the feed's {len(items)} items held no decision")
+                        note = f"{why}; read the bank's listing page instead"
                         break
+            if hit is None and (feed_err or list_err):
+                raise feed_err or list_err
         else:
             rows = parse_listing(code, fetch(cfg["url"]), cfg["url"])
             seen += len(rows)

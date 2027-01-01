@@ -8,9 +8,9 @@ gateway, and its "EBR API" is issued on application to one fixed IP address. Nei
 tried here, and nothing here works around a bot wall. What answers a plain user agent is
 `www.rbi.org.in` itself, and that is all this module reads:
 
-    the home page              "Policy Repo Rate : 5.50%" in the Current Rates box — today's value
-    the Monetary Policy        `scripts/Annualpolicy.aspx`, one fiscal year a page — which press
-    Statements listing         releases are MPC resolutions, and on what date
+    the home page              "Policy Repo Rate 6.00%" in the Current Rates box — today's value
+    the Monetary Policy        `functions/monetary-policy/monetary-policy-statements?page=N`, newest
+    Statements listing         first — which press releases are MPC resolutions, and on what date
     the MPC resolutions        the rate each meeting decided and the size of the move
 
 and the two are the cross-check on each other: the home page must agree with the latest
@@ -32,9 +32,13 @@ where macrolib is installed. `tests/test_rbi.py` here and `test_rbi_copy.py` the
 moment the two differ. Edit THIS file, then copy it over — never edit the copy. That is also why
 this module is standard library only, with no import from the rest of macrolib.
 
+THE RBI OPENED A NEW WEBSITE ON 2027-01-01. The old `scripts/*.aspx` pages now answer a script with
+"Request Rejected" and every RSS feed is a 404; the new pages above answer a plain user agent and
+carry the same facts in new markup, so the reader follows them (pages walked by GET, no form state).
+
 Every parse is guarded: a missing sentence, an unreadable date or a rate outside 0-20 raises
 ValueError, which callers treat as "the RBI's pages could not be read this run".
-`fetch` and `post` are injectable, so the tests run on saved copies of the pages.
+`fetch` is injectable, so the tests run on saved copies of the pages.
 
   python -m macrolib.rbi            # read the live pages, print the step series since 120 days ago
 """
@@ -52,9 +56,9 @@ UA = {"User-Agent": "jfmacro-lab/1.0"}
 TIMEOUT = 45
 
 RBI_HOME = "https://www.rbi.org.in/"
-RBI_LISTING = "https://www.rbi.org.in/scripts/Annualpolicy.aspx"
+RBI_LISTING = "https://www.rbi.org.in/functions/monetary-policy/monetary-policy-statements"
 RBI_RATE_RANGE = (0.0, 20.0)   # a repo rate outside this is a parse gone wrong, not a policy
-RBI_MAX_YEARS_BACK = 3         # fiscal-year listings to walk back for an anchor at/before `start`
+RBI_MAX_PAGES = 20             # listing pages (two or three months each) to walk back to `start`
 _RBI_UP = ("increase", "raise", "hike")
 _RBI_DOWN = ("reduce", "cut", "lower")
 
@@ -63,13 +67,6 @@ def _get(url: str) -> str:
     return urllib.request.urlopen(
         urllib.request.Request(url, headers=UA), timeout=TIMEOUT
     ).read().decode("utf-8", "replace")
-
-
-def _post(url: str, fields: dict) -> str:
-    data = urllib.parse.urlencode(fields).encode()
-    req = urllib.request.Request(url, data=data, headers={
-        **UA, "Content-Type": "application/x-www-form-urlencoded", "Referer": url})
-    return urllib.request.urlopen(req, timeout=TIMEOUT).read().decode("utf-8", "replace")
 
 
 def _clean(pairs) -> list[tuple[str, float]]:
@@ -100,49 +97,35 @@ def _rbi_rate(v) -> float:
 
 
 def _rbi_date(s: str) -> str:
-    return datetime.strptime(s.strip(), "%b %d, %Y").date().isoformat()
+    """'December 4, 2026', or the older 'Dec 04, 2026'."""
+    for fmt in ("%B %d, %Y", "%b %d, %Y"):
+        try:
+            return datetime.strptime(s.strip(), fmt).date().isoformat()
+        except ValueError:
+            continue
+    raise ValueError(f"RBI date not read: {s!r}")
 
 
 def parse_rbi_home(html_: str) -> float:
-    """Today's policy repo rate from the home page's Current Rates box ('Policy Repo Rate : 5.50%')."""
-    m = re.search(r"Policy Repo Rate\s*:\s*(\d+(?:\.\d+)?)\s*%", _text(html_))
+    """Today's policy repo rate from the home page's Current Rates box ('Policy Repo Rate 6.00%')."""
+    m = re.search(r"Policy Repo Rate\s*:?\s*(\d+(?:\.\d+)?)\s*%", _text(html_))
     if not m:
         raise ValueError("RBI home page: no 'Policy Repo Rate : X%' text")
     return _rbi_rate(m.group(1))
 
 
+#: One card of the listing: its date, its link and its title (the title wraps "(MPC)" in spans).
+RBI_CARD = re.compile(r'(?s)<time\b[^>]*class="card__date"[^>]*datetime="(?P<date>\d{4}-\d{2}-\d{2})[^"]*"'
+                      r'(?:(?!<time\b).)*?<a\b[^>]*class="card__link"[^>]*href="(?P<url>[^"]+)"[^>]*>'
+                      r'(?P<title>.*?)</a>')
+
+
 def parse_rbi_listing(html_: str) -> list[tuple[str, str]]:
-    """(iso date, press-release URL) of every 'Resolution of the Monetary Policy Committee' on a
-    Monetary Policy Statements listing (one fiscal year), newest first."""
-    out = []
-    parts = re.split(r'<td class="tableheader"><b>([A-Z][a-z]{2} \d{2}, \d{4})</b></td>', html_)
-    for i in range(1, len(parts), 2):
-        m = re.search(r'Resolution of the Monetary Policy Committee[^<]*<BR>\s*<DIR>\s*<li>'
-                      r'<a href="([^"]+)"', parts[i + 1], re.I)
-        if m:
-            out.append((_rbi_date(parts[i]), html.unescape(m.group(1))))
-    return out
-
-
-def parse_rbi_listing_form(html_: str) -> tuple[dict, int]:
-    """The listing's hidden form fields plus its invisible submit button, and the fiscal-year id
-    at the top of its year tree (2027 = 2026-27). Earlier years come back from a plain POST of
-    these fields with `hdnYear` set — what the page's own GetYear() does."""
-    fields = {}
-    for m in re.finditer(r'<input[^>]+type="hidden"[^>]*>', html_):
-        t = m.group(0)
-        n, v = re.search(r'name="([^"]+)"', t), re.search(r'value="([^"]*)"', t)
-        if n:
-            fields[n.group(1)] = html.unescape(v.group(1)) if v else ""
-    b = re.search(r'<input[^>]+id="btn"[^>]*>', html_)
-    if b:
-        n, v = re.search(r'name="([^"]+)"', b.group(0)), re.search(r'value="([^"]*)"', b.group(0))
-        if n:
-            fields[n.group(1)] = v.group(1) if v else ""
-    y = re.search(r'class="year_tree"[^>]*\bid="(\d{4})"', html_)
-    if not y or "__VIEWSTATE" not in fields:
-        raise ValueError("RBI listing: no year tree or no form state")
-    return fields, int(y.group(1))
+    """(iso date, press-release URL) of every 'Resolution of the Monetary Policy Committee' on one
+    page of the Monetary Policy Statements listing, newest first."""
+    return [(m["date"], urllib.parse.urljoin(RBI_HOME, html.unescape(m["url"])))
+            for m in RBI_CARD.finditer(html_)
+            if _text(m["title"]).strip().startswith("Resolution of the Monetary Policy Committee")]
 
 
 def parse_rbi_resolution(html_: str) -> tuple[str, float, float | None]:
@@ -150,7 +133,7 @@ def parse_rbi_resolution(html_: str) -> tuple[str, float, float | None]:
     press release. The RBI's moves take effect the day they are announced, which is how BIS
     dates them too. The rate it replaced is None when the text names a move but not its size."""
     t = _text(html_)
-    d = re.search(r"Date\s*:\s*([A-Z][a-z]{2} \d{2}, \d{4})", t)
+    d = re.search(r"Date\s*:\s*([A-Z][a-z]{2,8} \d{1,2}, \d{4})", t)
     if not d:
         raise ValueError("RBI resolution: no 'Date :' line")
     m = re.search(r"policy repo rate\b.{0,200}?\b(?:to|at)\s+(\d+(?:\.\d+)?)\s*per\s*cent", t, re.I)
@@ -167,31 +150,26 @@ def parse_rbi_resolution(html_: str) -> tuple[str, float, float | None]:
     return _rbi_date(d.group(1)), rate, (rate if not direction else None)
 
 
-def rbi_in(start: str, fetch=None, post=None, today: str | None = None) -> list[tuple[str, float]]:
+def rbi_in(start: str, fetch=None, today: str | None = None) -> list[tuple[str, float]]:
     """Policy repo rate as the step series of MPC decisions back to `start`, closed with today's
     reading from the home page — the same basis as BIS's D.IN (decision day = effective day).
 
     Reads: the home page (today's value), the Monetary Policy Statements listing (which press
-    releases are MPC resolutions, and when), walking back a fiscal year at a time until a decision
+    releases are MPC resolutions, and when), walking back a page at a time until a decision
     dated on or before `start` is in hand, and those resolutions (rate decided, size of the move).
     The home page must agree with the latest resolution or the whole series is refused — the two
     pages are the cross-check on each other. One anchor point is added the day before the oldest
     decision, at the rate that decision says it replaced, so BIS's last date can be matched even
     when it falls between meetings. The LAST point is the latest date the pages vouch for (today,
-    or the latest decision if that is today): nothing after it is known. `fetch` and `post` are
+    or the latest decision if that is today): nothing after it is known. `fetch` is
     injectable for tests, and so is `today` (ISO; the real date when omitted).
     """
-    fetch, post = fetch or _get, post or _post
+    fetch = fetch or _get
     now = parse_rbi_home(fetch(RBI_HOME))
-    listing = fetch(RBI_LISTING)
-    items = parse_rbi_listing(listing)
-    fields, fy = parse_rbi_listing_form(listing)
-    back = 0
-    while (not items or items[-1][0] > start) and back < RBI_MAX_YEARS_BACK:
-        back += 1
-        earlier = post(RBI_LISTING, {**fields, "hdnYear": str(fy - back)})
-        items += parse_rbi_listing(earlier)
-        fields = parse_rbi_listing_form(earlier)[0]
+    items, page = parse_rbi_listing(fetch(RBI_LISTING)), 1
+    while (not items or items[-1][0] > start) and page < RBI_MAX_PAGES:
+        page += 1
+        items += parse_rbi_listing(fetch(f"{RBI_LISTING}?page={page}"))
     decisions = []
     for _, url in items:               # newest first; stop once anchored at/before start
         d, rate, prev = parse_rbi_resolution(fetch(url))

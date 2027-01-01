@@ -312,12 +312,10 @@ except ImportError:                   # the GitHub Action: the copy beside this 
 RBI_HOME = _rbi.RBI_HOME
 RBI_LISTING = _rbi.RBI_LISTING
 RBI_RATE_RANGE = _rbi.RBI_RATE_RANGE
-RBI_MAX_YEARS_BACK = _rbi.RBI_MAX_YEARS_BACK
 parse_rbi_home = _rbi.parse_rbi_home
 parse_rbi_listing = _rbi.parse_rbi_listing
-parse_rbi_listing_form = _rbi.parse_rbi_listing_form
 parse_rbi_resolution = _rbi.parse_rbi_resolution
-rbi_in = _rbi.rbi_in                  # (start, fetch=None, post=None, today=None) -> [(iso, rate)]
+rbi_in = _rbi.rbi_in                  # (start, fetch=None, today=None) -> [(iso, rate)]
 
 
 # ----------------------------------------------------------------------- Brazil

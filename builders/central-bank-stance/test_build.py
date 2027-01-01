@@ -22,8 +22,7 @@ import fast_sources as fs  # noqa: E402
 TODAY = date(2026, 10, 21)
 FIX = Path(__file__).resolve().parent / "fixtures"
 HOME = (FIX / "rbi_home.html").read_text()
-LISTING = (FIX / "rbi_listing_fy2026-27.html").read_text()
-LISTING_PREV = (FIX / "rbi_listing_fy2025-26.html").read_text()
+LISTING = {str(n): (FIX / f"rbi_listing_p{n}.html").read_text() for n in range(1, 6)}
 RES = {d: (FIX / f"rbi_resolution_{d}.html").read_text()
        for d in ("2026-10-07", "2026-08-05", "2026-06-05", "2026-04-08", "2026-02-06", "2025-12-05")}
 FOMC_PAGE = (FIX / "fomc_openmarket.htm").read_text()
@@ -35,17 +34,12 @@ def fake_fetch(url: str) -> str:
     """The RBI's pages as saved on 2026-10-21 — no network."""
     if url == fs.RBI_HOME:
         return HOME
-    if url == fs.RBI_LISTING:
-        return LISTING
+    if url.startswith(fs.RBI_LISTING):
+        return LISTING[url.partition("?page=")[2] or "1"]
     for prid, d in PRID.items():
-        if url.endswith("prid=" + prid):
+        if url.endswith("-" + prid):
             return RES[d]
     raise KeyError(url)
-
-
-def fake_post(url: str, fields: dict) -> str:
-    assert url == fs.RBI_LISTING and fields.get("hdnYear") == "2026" and "__VIEWSTATE" in fields
-    return LISTING_PREV
 
 
 class RBIParses(unittest.TestCase):
@@ -59,16 +53,10 @@ class RBIParses(unittest.TestCase):
             fs.parse_rbi_home(HOME.replace("Policy Repo Rate", "Something Else"))
 
     def test_listing_resolutions_newest_first(self):
-        items = fs.parse_rbi_listing(LISTING)
-        self.assertEqual([d for d, _ in items], ["2026-10-07", "2026-08-05", "2026-06-05", "2026-04-08"])
-        self.assertTrue(items[0][1].endswith("prid=63742"))
-        self.assertEqual([d for d, _ in fs.parse_rbi_listing(LISTING_PREV)][:2], ["2026-02-06", "2025-12-05"])
-
-    def test_listing_form_fields_for_the_previous_year_postback(self):
-        fields, fy = fs.parse_rbi_listing_form(LISTING)
-        self.assertEqual(fy, 2027)
-        for k in ("__VIEWSTATE", "__EVENTVALIDATION", "hdnYear", "UsrFontCntr$btn"):
-            self.assertIn(k, fields)
+        items = [x for n in "12345" for x in fs.parse_rbi_listing(LISTING[n])]
+        self.assertEqual([d for d, _ in items][:6], ["2026-10-07", "2026-08-05", "2026-06-05", "2026-04-08",
+                                                     "2026-02-06", "2025-12-05"])
+        self.assertTrue(items[0][1].endswith("-63742"))
 
     def test_resolution_hike_hold_and_cut(self):
         self.assertEqual(fs.parse_rbi_resolution(RES["2026-10-07"]), ("2026-10-07", 5.50, 5.25))
@@ -82,13 +70,13 @@ class RBIParses(unittest.TestCase):
             fs.parse_rbi_resolution(RES["2026-10-07"].replace("5.50 per cent", "55.0 per cent"))
 
     def test_series_back_to_bis_last_date(self):
-        s = fs.rbi_in("2026-07-23", fetch=fake_fetch, post=fake_post)
+        s = fs.rbi_in("2026-07-23", fetch=fake_fetch)
         today = date.today().isoformat()
         self.assertEqual(s, [("2026-06-04", 5.25), ("2026-06-05", 5.25), ("2026-08-05", 5.25),
                              ("2026-10-07", 5.50), (today, 5.50)])
 
     def test_series_walks_back_a_fiscal_year_when_start_is_earlier(self):
-        s = fs.rbi_in("2026-01-01", fetch=fake_fetch, post=fake_post)
+        s = fs.rbi_in("2026-01-01", fetch=fake_fetch)
         self.assertEqual(s[:3], [("2025-12-04", 5.50), ("2025-12-05", 5.25), ("2026-02-06", 5.25)])
         self.assertEqual(s[-2], ("2026-10-07", 5.50))
 
@@ -96,7 +84,7 @@ class RBIParses(unittest.TestCase):
         def fetch(url):
             return HOME.replace("5.50%", "5.75%") if url == fs.RBI_HOME else fake_fetch(url)
         with self.assertRaises(ValueError):
-            fs.rbi_in("2026-07-23", fetch=fetch, post=fake_post)
+            fs.rbi_in("2026-07-23", fetch=fetch)
 
 
 class IndiaFallbackOrder(unittest.TestCase):
@@ -111,7 +99,7 @@ class IndiaFallbackOrder(unittest.TestCase):
         fs.FAST["IN"] = ("Reserve Bank of India — Policy Repo Rate (rbi.org.in home page + MPC resolutions)", fs.rbi_in)
 
     def test_feed_serves_and_the_hand_entry_is_then_ignored(self):
-        self.with_feed(lambda start: fs.rbi_in(start, fetch=fake_fetch, post=fake_post))
+        self.with_feed(lambda start: fs.rbi_in(start, fetch=fake_fetch))
         with redirect_stderr(io.StringIO()):
             s, fast = build.apply_fast("IN", list(self.BIS))
         self.assertEqual(fast["label"], "RBI (test)")
@@ -138,7 +126,7 @@ class IndiaFallbackOrder(unittest.TestCase):
     def test_out_of_range_feed_value_falls_back(self):
         def fetch(url):
             return HOME.replace("5.50%", "25.00%") if url == fs.RBI_HOME else fake_fetch(url)
-        self.with_feed(lambda start: fs.rbi_in(start, fetch=fetch, post=fake_post))
+        self.with_feed(lambda start: fs.rbi_in(start, fetch=fetch))
         with redirect_stderr(io.StringIO()):
             s, fast = build.apply_fast("IN", list(self.BIS))
         self.assertIsNone(fast)
