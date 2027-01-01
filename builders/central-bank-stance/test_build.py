@@ -705,5 +705,19 @@ class BisServiceDown(unittest.TestCase):
             self.run_with(False)
 
 
+class YearToDate(unittest.TestCase):
+    """The year-to-date change belongs to the year of the reading, not of the run (2027-01-01)."""
+    BOC = [("2025-10-30", 2.25), ("2026-09-10", 2.5), ("2026-12-10", 2.75), ("2026-12-30", 2.75)]
+
+    def test_a_december_reading_keeps_that_years_change(self):
+        self.assertEqual(build.ytd_change(self.BOC), 50)
+
+    def test_the_count_resets_with_the_first_reading_of_the_new_year(self):
+        self.assertEqual(build.ytd_change(self.BOC + [("2027-01-04", 2.75)]), 0)
+
+    def test_no_reading_before_the_year_is_no_number(self):
+        self.assertIsNone(build.ytd_change([("2026-12-16", 1.5)]))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

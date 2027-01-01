@@ -662,6 +662,14 @@ def months_between(iso_a: str, iso_b: str) -> float:
     return abs((b - a).days) / 30.44
 
 
+def ytd_change(series):
+    """Basis points since the start of the year the newest READING is dated in, not today's year:
+    on 2027-01-01 rows still dated December 30 all read "YTD 0 bp" beside a year's worth of moves."""
+    as_of, rate = series[-1]
+    base = value_on_or_before(series, f"{as_of[:4]}-01-01")
+    return round((rate - base) * 100) if base is not None else None
+
+
 def value_on_or_before(series, iso: str):
     out = None
     for d, v in series:
@@ -857,9 +865,7 @@ def main() -> None:
                              "was": str(spec["phase_override"]), "reason": ov_reason}
                             if ov_reason else None)
 
-        jan1 = f"{today[:4]}-01-01"
-        base = value_on_or_before(series, jan1)
-        ytd_bps = round((rate - base) * 100) if base is not None else None
+        ytd_bps = ytd_change(series)
 
         if spec.get("next_move"):
             edited = str(spec.get("next_move_edited", "") or "")
