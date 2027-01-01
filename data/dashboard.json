@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generated_at": "2027-01-01T10:10:47+00:00",
-    "run_date": "2027-01-01",
-    "builder_commit": "bfcbb0e68",
+    "generated_at": "2026-12-31T23:09:31+00:00",
+    "run_date": "2026-12-31",
+    "builder_commit": "d4ffd8f8c",
     "schema_version": "2.0",
     "source": "The statistical agencies (BEA, BLS, Census, Treasury) and FRED, with Atlanta Fed GDPNow, the New York Fed Staff Nowcast and CME ZQ futures",
     "gdp_quarter": {
@@ -13,7 +13,7 @@
       "in_progress_label": "Q4 2026",
       "in_progress_advance_date": "2027-01-28",
       "source": "store",
-      "as_of": "2027-01-01T05:11:58-05:00"
+      "as_of": "2026-12-31T18:10:15-05:00"
     }
   },
   "sections": {
@@ -79,7 +79,7 @@
           "label": "Fed funds target",
           "value": 4.125,
           "display": "4.00\u20134.25%",
-          "period": "2027-01-01",
+          "period": "2026-12-31",
           "change": null,
           "change_display": null,
           "provenance": "hard"
@@ -102,7 +102,9 @@
           "period": "2026-12-31",
           "change": -48.0,
           "change_display": "-48 bp YTD",
-          "provenance": "hard"
+          "provenance": "hard",
+          "basis": "official close",
+          "source": "U.S. Department of the Treasury"
         },
         {
           "label": "S&P 500",
@@ -115,11 +117,11 @@
         },
         {
           "label": "Brent",
-          "value": 90.26,
+          "value": 90.260002,
           "display": "$90",
           "period": "2026-12-31",
-          "change": 48.6,
-          "change_display": "+48.6% YTD",
+          "change": 48.3,
+          "change_display": "+48.3% YTD",
           "provenance": "hard"
         },
         {
@@ -141,12 +143,12 @@
         "items": [
           {
             "source": "Econvitals Composite",
-            "value": 1.5,
+            "value": 1.2,
             "quarter": "Q4 2026",
-            "as_of": "2027-01-01",
+            "as_of": "2026-12-31",
             "provenance": "hard",
             "band": 0.9,
-            "legs": 3,
+            "legs": 4,
             "composite": true
           },
           {
@@ -173,10 +175,10 @@
         ],
         "composite": {
           "quarter": "Q4 2026",
-          "value": 1.5138,
-          "shown": 1.5,
+          "value": 1.2101,
+          "shown": 1.2,
           "band": 0.9,
-          "days_to_release": 27,
+          "days_to_release": 28,
           "advance_release": "2027-01-28",
           "advance_release_status": "scheduled",
           "legs": [
@@ -205,10 +207,36 @@
               "raw": 2.95,
               "adjustment": 0.0,
               "as_of": "2027-01-01",
-              "weight": 0.45
+              "weight": 0.225
+            },
+            {
+              "key": "street",
+              "source": "Street median",
+              "value": 1.6,
+              "raw": 1.6,
+              "adjustment": 0.0,
+              "as_of": "2026-12-31",
+              "weight": 0.225,
+              "n": 3
             }
           ],
-          "street_firms": null,
+          "street_firms": [
+            {
+              "house": "Pantheon Macro",
+              "value": 1.5,
+              "as_of": "2026-12-21"
+            },
+            {
+              "house": "Moody's Analytics",
+              "value": 1.6,
+              "as_of": "2026-12-31"
+            },
+            {
+              "house": "Goldman Sachs",
+              "value": 1.9,
+              "as_of": "2026-12-28"
+            }
+          ],
           "house": {
             "value": 0.3446,
             "as_of": "2026-12-31",
@@ -218,7 +246,7 @@
           "moved": "GDPNow \u22120.7 to 0.8 on 2026-12-23, mostly consumer spending after GDP (Q3 3rd estimate), Personal income and outlays, Advance Census manufacturing (M3-1), New-home sales; NY Fed unchanged at 3.0 on 2027-01-01.",
           "target": "BEA advance estimate",
           "method": "Fixed weights by days to the advance estimate: Econvitals' own estimate 10%; of the rest, equal beyond 45 days, then GDPNow 0.5 at 15-45 days and 0.6 inside 15 days, the NY Fed model and the Street median sharing the remainder. Until a tracker updates after a release, it is moved by half of Econvitals' own estimate's change since its last update. Band = GDPNow's average miss at this horizon.",
-          "as_of": "2027-01-01"
+          "as_of": "2026-12-31"
         }
       },
       "charts": [
@@ -586,6 +614,114 @@
           "Latest quarter (ar.)",
           "4-quarter"
         ]
+      },
+      "tracker": {
+        "quarter": "Q4 2026",
+        "actual_through": "Q3 2026",
+        "show_until": "2027-01-28T08:30:00-05:00",
+        "note": "Q4 2026 is Econvitals' tracking estimate: GDP is the Econvitals Composite of all the trackers above; the components blend the two that publish a breakdown, GDPNow and Econvitals' estimate, at their composite weights. BEA publishes its advance estimate Jan 28.",
+        "table": {
+          "groups": [
+            {
+              "name": "Expenditure",
+              "rows": [
+                {
+                  "label": "GDP",
+                  "indent": 0,
+                  "latest_q": 1.2,
+                  "q4q4": 2.537391
+                },
+                {
+                  "label": "Consumption",
+                  "indent": 0,
+                  "latest_q": 1.8,
+                  "q4q4": 2.551295,
+                  "contrib_q": 1.2,
+                  "contrib_y": 1.714709
+                },
+                {
+                  "label": "Investment",
+                  "indent": 0
+                },
+                {
+                  "label": "Business fixed investment",
+                  "indent": 1,
+                  "latest_q": 12.7,
+                  "q4q4": 11.732469,
+                  "contrib_q": 1.8,
+                  "contrib_y": 1.64482
+                },
+                {
+                  "label": "Equipment",
+                  "indent": 2,
+                  "latest_q": 21.6,
+                  "q4q4": 18.089638
+                },
+                {
+                  "label": "Non-residential structures",
+                  "indent": 2,
+                  "latest_q": 5.0,
+                  "q4q4": 1.209765
+                },
+                {
+                  "label": "Intellectual property products",
+                  "indent": 2,
+                  "latest_q": 7.6,
+                  "q4q4": 10.92326
+                },
+                {
+                  "label": "Residential",
+                  "indent": 1,
+                  "latest_q": -9.9,
+                  "q4q4": -4.86346,
+                  "contrib_q": -0.4,
+                  "contrib_y": -0.179674
+                },
+                {
+                  "label": "Change in inventories",
+                  "indent": 1,
+                  "contrib_q": 0.2,
+                  "contrib_y": 0.407193
+                },
+                {
+                  "label": "Government",
+                  "indent": 0,
+                  "latest_q": 1.8,
+                  "q4q4": 2.99001,
+                  "contrib_q": 0.3,
+                  "contrib_y": 0.514598
+                },
+                {
+                  "label": "Net exports",
+                  "indent": 0,
+                  "contrib_q": -2.5,
+                  "contrib_y": -1.684794
+                }
+              ]
+            },
+            {
+              "name": "Other measures",
+              "rows": [
+                {
+                  "label": "Real final sales to private domestic purchasers",
+                  "indent": 0,
+                  "latest_q": 3.1,
+                  "q4q4": 3.746722
+                }
+              ]
+            }
+          ]
+        },
+        "charts": {
+          "real-gdp": "real-gdp-tracker",
+          "gdp-contributions-summary": "gdp-contributions-summary-tracker",
+          "real-final-sales-pdp": "real-final-sales-pdp-tracker",
+          "real-pce": "real-pce-tracker",
+          "real-nonres-fixed-investment": "real-nonres-fixed-investment-tracker",
+          "real-residential-investment": "real-residential-investment-tracker",
+          "real-government": "real-government-tracker",
+          "gdp-contrib-net-exports": "gdp-contrib-net-exports-tracker"
+        }
       }
     },
     "labor": {
@@ -2468,7 +2604,7 @@
         {
           "title": "10-year decomposition",
           "sub": "Percent",
-          "start": "2027",
+          "start": "2026",
           "type": "stack",
           "points": [
             {
@@ -6987,7 +7123,7 @@
         {
           "title": "Corporate credit spread",
           "sub": "Percentage points",
-          "start": "2027",
+          "start": "2026",
           "source": "Federal Reserve Board.",
           "points": [
             {
@@ -7197,7 +7333,7 @@
                 "as_of": "2026-12-31",
                 "chg_1d": 0.0,
                 "chg_1w": 0.0,
-                "chg_ytd": 0.24,
+                "chg_ytd": 0.79,
                 "is_yield": true,
                 "provenance": "hard",
                 "basis": "official close",
@@ -7209,7 +7345,7 @@
                 "as_of": "2026-12-31",
                 "chg_1d": 0.15,
                 "chg_1w": 0.13,
-                "chg_ytd": 0.14,
+                "chg_ytd": 1.51,
                 "is_yield": true,
                 "provenance": "hard",
                 "basis": "official close",
@@ -7221,14 +7357,14 @@
                 "as_of": "2026-12-31",
                 "chg_1d": 0.17,
                 "chg_1w": 0.18,
-                "chg_ytd": -0.02,
+                "chg_ytd": 1.31,
                 "is_yield": true,
                 "provenance": "hard",
                 "basis": "official close",
                 "source": "U.S. Department of the Treasury",
                 "ytd_base": {
-                  "date": null,
-                  "value": 5.06
+                  "date": "2025-12-31",
+                  "value": 3.73
                 }
               },
               {
@@ -7237,14 +7373,14 @@
                 "as_of": "2026-12-31",
                 "chg_1d": 0.15,
                 "chg_1w": 0.17,
-                "chg_ytd": -0.1,
+                "chg_ytd": 1.03,
                 "is_yield": true,
                 "provenance": "hard",
                 "basis": "official close",
                 "source": "U.S. Department of the Treasury",
                 "ytd_base": {
-                  "date": null,
-                  "value": 5.31
+                  "date": "2025-12-31",
+                  "value": 4.18
                 }
               },
               {
@@ -7253,14 +7389,14 @@
                 "as_of": "2026-12-31",
                 "chg_1d": 0.12,
                 "chg_1w": 0.16,
-                "chg_ytd": -0.07,
+                "chg_ytd": 0.75,
                 "is_yield": true,
                 "provenance": "hard",
                 "basis": "official close",
                 "source": "U.S. Department of the Treasury",
                 "ytd_base": {
-                  "date": null,
-                  "value": 5.66
+                  "date": "2025-12-31",
+                  "value": 4.84
                 }
               },
               {
@@ -7269,7 +7405,7 @@
                 "as_of": "2026-12-31",
                 "chg_1d": 0.0,
                 "chg_1w": 4.0,
-                "chg_ytd": -24.0,
+                "chg_ytd": -48.0,
                 "unit": "bp",
                 "is_yield": false,
                 "provenance": "hard",
@@ -7371,7 +7507,7 @@
             "rows": [
               {
                 "label": "Dollar (DXY)",
-                "value": 107.44,
+                "value": 107.45,
                 "as_of": "2026-12-31",
                 "chg_1d": 0.5,
                 "chg_1w": 1.3,
@@ -7382,42 +7518,42 @@
               },
               {
                 "label": "EUR/USD",
-                "value": 1.0552,
+                "value": 1.054,
                 "as_of": "2026-12-31",
-                "chg_1d": -0.5,
-                "chg_1w": -1.4,
-                "chg_ytd": -10.2,
+                "chg_1d": -0.6,
+                "chg_1w": -1.5,
+                "chg_ytd": -10.3,
                 "is_yield": false,
                 "provenance": "hard",
                 "pct_change": true
               },
               {
                 "label": "GBP/USD",
-                "value": 1.2667,
+                "value": 1.2673,
                 "as_of": "2026-12-31",
-                "chg_1d": -0.3,
+                "chg_1d": -0.2,
                 "chg_1w": -1.0,
-                "chg_ytd": -5.9,
+                "chg_ytd": -5.8,
                 "is_yield": false,
                 "provenance": "hard",
                 "pct_change": true
               },
               {
                 "label": "USD/JPY",
-                "value": 162.6,
-                "as_of": "2027-01-01",
-                "chg_1d": -0.1,
+                "value": 162.8,
+                "as_of": "2026-12-31",
+                "chg_1d": 0.2,
                 "chg_1w": 0.5,
-                "chg_ytd": -0.1,
+                "chg_ytd": 3.8,
                 "is_yield": false,
                 "provenance": "hard",
                 "pct_change": true
               },
               {
                 "label": "USD/CHF",
-                "value": 0.8743,
+                "value": 0.874,
                 "as_of": "2026-12-31",
-                "chg_1d": 0.8,
+                "chg_1d": 0.7,
                 "chg_1w": 1.4,
                 "chg_ytd": 10.2,
                 "is_yield": false,
@@ -7427,21 +7563,21 @@
               {
                 "label": "USD/CAD",
                 "value": 1.4464,
-                "as_of": "2027-01-01",
-                "chg_1d": 0.0,
-                "chg_1w": 0.9,
-                "chg_ytd": 0.0,
+                "as_of": "2026-12-31",
+                "chg_1d": 0.3,
+                "chg_1w": 0.8,
+                "chg_ytd": 5.4,
                 "is_yield": false,
                 "provenance": "hard",
                 "pct_change": true
               },
               {
                 "label": "USD/CNY",
-                "value": 6.67,
-                "as_of": "2027-01-01",
-                "chg_1d": 0.2,
-                "chg_1w": -0.1,
-                "chg_ytd": 0.2,
+                "value": 6.65,
+                "as_of": "2026-12-31",
+                "chg_1d": 0.0,
+                "chg_1w": -0.2,
+                "chg_ytd": -4.8,
                 "is_yield": false,
                 "provenance": "hard",
                 "pct_change": true
@@ -7524,11 +7660,11 @@
             "rows": [
               {
                 "label": "S&P 500",
-                "value": 7266.0,
+                "value": 7267.0,
                 "as_of": "2026-12-31",
-                "chg_1d": -66.0,
-                "chg_1w": -165.0,
-                "chg_ytd": 420.0,
+                "chg_1d": -64.0,
+                "chg_1w": -164.0,
+                "chg_ytd": 422.0,
                 "is_yield": false,
                 "provenance": "hard"
               }
@@ -7546,11 +7682,1467 @@
         "upper": 4.25,
         "midpoint": 4.125,
         "display": "4.00\u20134.25%",
-        "as_of": "2027-01-01"
+        "as_of": "2026-12-31"
       },
       "actual_path": [
         {
-          "date": "2027-01-01",
+          "date": "2026-01-01",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-01-02",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-01-03",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-01-04",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-01-05",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-01-06",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-01-07",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-01-08",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-01-09",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-01-10",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-01-11",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-01-12",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-01-13",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-01-14",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-01-15",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-01-16",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-01-17",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-01-18",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-01-19",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-01-20",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-01-21",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-01-22",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-01-23",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-01-24",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-01-25",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-01-26",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-01-27",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-01-28",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-01-29",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-01-30",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-01-31",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-02-01",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-02-02",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-02-03",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-02-04",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-02-05",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-02-06",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-02-07",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-02-08",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-02-09",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-02-10",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-02-11",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-02-12",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-02-13",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-02-14",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-02-15",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-02-16",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-02-17",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-02-18",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-02-19",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-02-20",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-02-21",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-02-22",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-02-23",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-02-24",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-02-25",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-02-26",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-02-27",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-02-28",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-03-01",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-03-02",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-03-03",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-03-04",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-03-05",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-03-06",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-03-07",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-03-08",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-03-09",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-03-10",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-03-11",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-03-12",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-03-13",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-03-14",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-03-15",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-03-16",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-03-17",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-03-18",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-03-19",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-03-20",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-03-21",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-03-22",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-03-23",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-03-24",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-03-25",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-03-26",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-03-27",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-03-28",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-03-29",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-03-30",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-03-31",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-04-01",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-04-02",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-04-03",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-04-04",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-04-05",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-04-06",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-04-07",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-04-08",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-04-09",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-04-10",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-04-11",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-04-12",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-04-13",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-04-14",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-04-15",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-04-16",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-04-17",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-04-18",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-04-19",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-04-20",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-04-21",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-04-22",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-04-23",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-04-24",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-04-25",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-04-26",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-04-27",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-04-28",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-04-29",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-04-30",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-05-01",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-05-02",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-05-03",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-05-04",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-05-05",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-05-06",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-05-07",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-05-08",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-05-09",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-05-10",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-05-11",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-05-12",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-05-13",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-05-14",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-05-15",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-05-16",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-05-17",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-05-18",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-05-19",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-05-20",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-05-21",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-05-22",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-05-23",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-05-24",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-05-25",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-05-26",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-05-27",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-05-28",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-05-29",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-05-30",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-05-31",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-06-01",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-06-02",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-06-03",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-06-04",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-06-05",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-06-06",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-06-07",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-06-08",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-06-09",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-06-10",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-06-11",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-06-12",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-06-13",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-06-14",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-06-15",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-06-16",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-06-17",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-06-18",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-06-19",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-06-20",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-06-21",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-06-22",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-06-23",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-06-24",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-06-25",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-06-26",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-06-27",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-06-28",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-06-29",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-06-30",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-07-01",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-07-02",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-07-03",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-07-04",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-07-05",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-07-06",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-07-07",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-07-08",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-07-09",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-07-10",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-07-11",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-07-12",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-07-13",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-07-14",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-07-15",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-07-16",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-07-17",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-07-18",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-07-19",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-07-20",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-07-21",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-07-22",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-07-23",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-07-24",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-07-25",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-07-26",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-07-27",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-07-28",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-07-29",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-07-30",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-07-31",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-08-01",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-08-02",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-08-03",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-08-04",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-08-05",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-08-06",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-08-07",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-08-08",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-08-09",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-08-10",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-08-11",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-08-12",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-08-13",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-08-14",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-08-15",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-08-16",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-08-17",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-08-18",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-08-19",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-08-20",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-08-21",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-08-22",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-08-23",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-08-24",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-08-25",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-08-26",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-08-27",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-08-28",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-08-29",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-08-30",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-08-31",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-09-01",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-09-02",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-09-03",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-09-04",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-09-05",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-09-06",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-09-07",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-09-08",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-09-09",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-09-10",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-09-11",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-09-12",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-09-13",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-09-14",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-09-15",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-09-16",
+          "midpoint": 3.625
+        },
+        {
+          "date": "2026-09-17",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-09-18",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-09-19",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-09-20",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-09-21",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-09-22",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-09-23",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-09-24",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-09-25",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-09-26",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-09-27",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-09-28",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-09-29",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-09-30",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-10-01",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-10-02",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-10-03",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-10-04",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-10-05",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-10-06",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-10-07",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-10-08",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-10-09",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-10-10",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-10-11",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-10-12",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-10-13",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-10-14",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-10-15",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-10-16",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-10-17",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-10-18",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-10-19",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-10-20",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-10-21",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-10-22",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-10-23",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-10-24",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-10-25",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-10-26",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-10-27",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-10-28",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-10-29",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-10-30",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-10-31",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-11-01",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-11-02",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-11-03",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-11-04",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-11-05",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-11-06",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-11-07",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-11-08",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-11-09",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-11-10",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-11-11",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-11-12",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-11-13",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-11-14",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-11-15",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-11-16",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-11-17",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-11-18",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-11-19",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-11-20",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-11-21",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-11-22",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-11-23",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-11-24",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-11-25",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-11-26",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-11-27",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-11-28",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-11-29",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-11-30",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-12-01",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-12-02",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-12-03",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-12-04",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-12-05",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-12-06",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-12-07",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-12-08",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-12-09",
+          "midpoint": 3.875
+        },
+        {
+          "date": "2026-12-10",
+          "midpoint": 4.125
+        },
+        {
+          "date": "2026-12-11",
+          "midpoint": 4.125
+        },
+        {
+          "date": "2026-12-12",
+          "midpoint": 4.125
+        },
+        {
+          "date": "2026-12-13",
+          "midpoint": 4.125
+        },
+        {
+          "date": "2026-12-14",
+          "midpoint": 4.125
+        },
+        {
+          "date": "2026-12-15",
+          "midpoint": 4.125
+        },
+        {
+          "date": "2026-12-16",
+          "midpoint": 4.125
+        },
+        {
+          "date": "2026-12-17",
+          "midpoint": 4.125
+        },
+        {
+          "date": "2026-12-18",
+          "midpoint": 4.125
+        },
+        {
+          "date": "2026-12-19",
+          "midpoint": 4.125
+        },
+        {
+          "date": "2026-12-20",
+          "midpoint": 4.125
+        },
+        {
+          "date": "2026-12-21",
+          "midpoint": 4.125
+        },
+        {
+          "date": "2026-12-22",
+          "midpoint": 4.125
+        },
+        {
+          "date": "2026-12-23",
+          "midpoint": 4.125
+        },
+        {
+          "date": "2026-12-24",
+          "midpoint": 4.125
+        },
+        {
+          "date": "2026-12-25",
+          "midpoint": 4.125
+        },
+        {
+          "date": "2026-12-26",
+          "midpoint": 4.125
+        },
+        {
+          "date": "2026-12-27",
+          "midpoint": 4.125
+        },
+        {
+          "date": "2026-12-28",
+          "midpoint": 4.125
+        },
+        {
+          "date": "2026-12-29",
+          "midpoint": 4.125
+        },
+        {
+          "date": "2026-12-30",
+          "midpoint": 4.125
+        },
+        {
+          "date": "2026-12-31",
           "midpoint": 4.125
         }
       ],
@@ -7558,11 +9150,11 @@
         "available": true,
         "source": "CME FedWatch End-of-Day API",
         "method": "CME FedWatch EOD \u2014 binary-tree probabilities (authoritative source)",
-        "reporting_date": "2026-12-31",
+        "reporting_date": "2026-12-30",
         "path_year": 2027,
-        "path_rolled": false,
+        "path_rolled": true,
         "anchor_midpoint": 4.125,
-        "anchor_source": "FRED DFEDTARU/DFEDTARL (as of 2027-01-01)",
+        "anchor_source": "FRED DFEDTARU/DFEDTARL (as of 2026-12-31)",
         "current_range_bp": [
           400,
           425
@@ -7610,103 +9202,103 @@
           {
             "label": "September",
             "date": "2027-09-15",
-            "implied_rate": 4.875,
-            "net_moves": 3.0,
-            "expected_rate": 4.8581,
-            "modal_rate": 4.875,
+            "implied_rate": 4.625,
+            "net_moves": 2.0,
+            "expected_rate": 4.7481,
+            "modal_rate": 4.625,
             "modal_range_bp": [
-              475,
-              500
+              450,
+              475
             ],
-            "net_moves_expected": 2.93,
+            "net_moves_expected": 2.49,
             "distribution": [
-              {
-                "outcome": "3 hikes",
-                "moves": 3,
-                "prob": 0.4038
-              },
               {
                 "outcome": "2 hikes",
                 "moves": 2,
-                "prob": 0.2607
+                "prob": 0.3656
+              },
+              {
+                "outcome": "3 hikes",
+                "moves": 3,
+                "prob": 0.3542
               },
               {
                 "outcome": "4 hikes",
                 "moves": 4,
-                "prob": 0.2337
+                "prob": 0.1274
               },
               {
                 "outcome": "1 hike",
                 "moves": 1,
-                "prob": 0.0565
-              },
-              {
-                "outcome": "5 hikes",
-                "moves": 5,
-                "prob": 0.0401
+                "prob": 0.1267
               },
               {
                 "outcome": "Hold",
                 "moves": 0,
-                "prob": 0.0038
+                "prob": 0.0133
+              },
+              {
+                "outcome": "5 hikes",
+                "moves": 5,
+                "prob": 0.0125
               }
             ]
           },
           {
             "label": "Year-end",
             "date": "2027-11-17",
-            "implied_rate": 4.875,
-            "net_moves": 3.0,
-            "expected_rate": 4.8235,
-            "modal_rate": 4.875,
+            "implied_rate": 4.625,
+            "net_moves": 2.0,
+            "expected_rate": 4.6905,
+            "modal_rate": 4.625,
             "modal_range_bp": [
-              475,
-              500
+              450,
+              475
             ],
-            "net_moves_expected": 2.79,
+            "net_moves_expected": 2.26,
             "distribution": [
-              {
-                "outcome": "3 hikes",
-                "moves": 3,
-                "prob": 0.3803
-              },
               {
                 "outcome": "2 hikes",
                 "moves": 2,
-                "prob": 0.2805
+                "prob": 0.363
               },
               {
-                "outcome": "4 hikes",
-                "moves": 4,
-                "prob": 0.2069
+                "outcome": "3 hikes",
+                "moves": 3,
+                "prob": 0.3019
               },
               {
                 "outcome": "1 hike",
                 "moves": 1,
-                "prob": 0.0848
+                "prob": 0.1819
               },
               {
-                "outcome": "5 hikes",
-                "moves": 5,
-                "prob": 0.0347
+                "outcome": "4 hikes",
+                "moves": 4,
+                "prob": 0.1009
               },
               {
                 "outcome": "Hold",
                 "moves": 0,
-                "prob": 0.0111
+                "prob": 0.0394
+              },
+              {
+                "outcome": "5 hikes",
+                "moves": 5,
+                "prob": 0.0096
               }
             ]
           }
         ],
-        "year_end_implied": 4.875,
-        "moves_priced_year_end": 3.0,
-        "year_end_expected": 4.8235,
-        "year_end_modal": 4.875,
-        "year_end_sigma": 0.2552,
-        "moves_priced_year_end_expected": 2.79,
+        "year_end_implied": 4.625,
+        "moves_priced_year_end": 2.0,
+        "year_end_expected": 4.6905,
+        "year_end_modal": 4.625,
+        "year_end_sigma": 0.2613,
+        "moves_priced_year_end_expected": 2.26,
         "now_curve": [
           {
-            "date": "2027-01-01",
+            "date": "2026-12-31",
             "rate": 4.125
           },
           {
@@ -7723,15 +9315,15 @@
           },
           {
             "date": "2027-06-09",
-            "rate": 4.875
+            "rate": 4.625
           },
           {
             "date": "2027-07-28",
-            "rate": 4.875
+            "rate": 4.625
           },
           {
             "date": "2027-09-15",
-            "rate": 4.875
+            "rate": 4.625
           },
           {
             "date": "2027-10-27",
@@ -7739,12 +9331,12 @@
           },
           {
             "date": "2027-11-17",
-            "rate": 4.875
+            "rate": 4.625
           }
         ],
         "now_curve_modal": [
           {
-            "date": "2027-01-01",
+            "date": "2026-12-31",
             "rate": 4.125
           },
           {
@@ -7761,15 +9353,15 @@
           },
           {
             "date": "2027-06-09",
-            "rate": 4.875
+            "rate": 4.625
           },
           {
             "date": "2027-07-28",
-            "rate": 4.875
+            "rate": 4.625
           },
           {
             "date": "2027-09-15",
-            "rate": 4.875
+            "rate": 4.625
           },
           {
             "date": "2027-10-27",
@@ -7777,12 +9369,12 @@
           },
           {
             "date": "2027-11-17",
-            "rate": 4.875
+            "rate": 4.625
           }
         ],
         "now_curve_expected": [
           {
-            "date": "2027-01-01",
+            "date": "2026-12-31",
             "rate": 4.125
           },
           {
@@ -7791,23 +9383,23 @@
           },
           {
             "date": "2027-03-17",
-            "rate": 4.5553
+            "rate": 4.5267
           },
           {
             "date": "2027-04-28",
-            "rate": 4.6731
+            "rate": 4.6231
           },
           {
             "date": "2027-06-09",
-            "rate": 4.8039
+            "rate": 4.7199
           },
           {
             "date": "2027-07-28",
-            "rate": 4.8481
+            "rate": 4.7531
           },
           {
             "date": "2027-09-15",
-            "rate": 4.8581
+            "rate": 4.7481
           },
           {
             "date": "2027-10-27",
@@ -7815,89 +9407,14 @@
           },
           {
             "date": "2027-11-17",
-            "rate": 4.8235
+            "rate": 4.6905
           }
         ],
-        "repricing_since_2025": {
-          "reporting_date": "2026-12-31",
-          "end2025_year_end": 4.875,
-          "moves_added": 0.0,
-          "year_end_expected": 4.8235,
-          "year_end_modal": 4.875,
-          "moves_added_expected": 0.0,
-          "curve": [
-            {
-              "date": "2027-01-01",
-              "rate": 4.375
-            },
-            {
-              "date": "2027-01-27",
-              "rate": 4.375
-            },
-            {
-              "date": "2027-03-17",
-              "rate": 4.625
-            },
-            {
-              "date": "2027-04-28",
-              "rate": 4.625
-            },
-            {
-              "date": "2027-06-09",
-              "rate": 4.875
-            },
-            {
-              "date": "2027-07-28",
-              "rate": 4.875
-            },
-            {
-              "date": "2027-09-15",
-              "rate": 4.875
-            },
-            {
-              "date": "2027-11-17",
-              "rate": 4.875
-            }
-          ],
-          "curve_expected": [
-            {
-              "date": "2027-01-01",
-              "rate": 4.3431
-            },
-            {
-              "date": "2027-01-27",
-              "rate": 4.3431
-            },
-            {
-              "date": "2027-03-17",
-              "rate": 4.5553
-            },
-            {
-              "date": "2027-04-28",
-              "rate": 4.6731
-            },
-            {
-              "date": "2027-06-09",
-              "rate": 4.8039
-            },
-            {
-              "date": "2027-07-28",
-              "rate": 4.8481
-            },
-            {
-              "date": "2027-09-15",
-              "rate": 4.8581
-            },
-            {
-              "date": "2027-11-17",
-              "rate": 4.8235
-            }
-          ]
-        },
+        "repricing_since_2025": null,
         "meetings": [
           {
             "date": "2027-01-27",
-            "reporting_date": "2026-12-31",
+            "reporting_date": "2026-12-30",
             "modal_range_bp": [
               425,
               450
@@ -7933,326 +9450,326 @@
           },
           {
             "date": "2027-03-17",
-            "reporting_date": "2026-12-31",
+            "reporting_date": "2026-12-30",
             "modal_range_bp": [
               450,
               475
             ],
             "modal_rate": 4.625,
-            "expected_rate": 4.5553,
-            "sigma": 0.1224,
-            "net_moves_expected": 1.72,
+            "expected_rate": 4.5267,
+            "sigma": 0.1384,
+            "net_moves_expected": 1.61,
             "distribution": [
               {
                 "outcome": "2 hikes",
                 "moves": 2,
-                "prob": 0.7405
+                "prob": 0.6407
               },
               {
                 "outcome": "1 hike",
                 "moves": 1,
-                "prob": 0.2402
+                "prob": 0.3254
               },
               {
                 "outcome": "Hold",
                 "moves": 0,
-                "prob": 0.0193
+                "prob": 0.0339
               }
             ],
             "ranges": [
               {
                 "lo": 400,
                 "hi": 425,
-                "prob": 0.01929
+                "prob": 0.03385
               },
               {
                 "lo": 425,
                 "hi": 450,
-                "prob": 0.24025
+                "prob": 0.32541
               },
               {
                 "lo": 450,
                 "hi": 475,
-                "prob": 0.74046
+                "prob": 0.64073
               }
             ]
           },
           {
             "date": "2027-04-28",
-            "reporting_date": "2026-12-31",
+            "reporting_date": "2026-12-30",
             "modal_range_bp": [
               450,
               475
             ],
             "modal_rate": 4.625,
-            "expected_rate": 4.6731,
-            "sigma": 0.1748,
-            "net_moves_expected": 2.19,
+            "expected_rate": 4.6231,
+            "sigma": 0.1843,
+            "net_moves_expected": 1.99,
             "distribution": [
               {
                 "outcome": "2 hikes",
                 "moves": 2,
-                "prob": 0.5046
+                "prob": 0.5191
               },
               {
                 "outcome": "3 hikes",
                 "moves": 3,
-                "prob": 0.3491
+                "prob": 0.2471
               },
               {
                 "outcome": "1 hike",
                 "moves": 1,
-                "prob": 0.1361
+                "prob": 0.213
               },
               {
                 "outcome": "Hold",
                 "moves": 0,
-                "prob": 0.0102
+                "prob": 0.0208
               }
             ],
             "ranges": [
               {
                 "lo": 400,
                 "hi": 425,
-                "prob": 0.0102
+                "prob": 0.0208
               },
               {
                 "lo": 425,
                 "hi": 450,
-                "prob": 0.13608
+                "prob": 0.21296
               },
               {
                 "lo": 450,
                 "hi": 475,
-                "prob": 0.50465
+                "prob": 0.51911
               },
               {
                 "lo": 475,
                 "hi": 500,
-                "prob": 0.34907
+                "prob": 0.24714
               }
             ]
           },
           {
             "date": "2027-06-09",
-            "reporting_date": "2026-12-31",
+            "reporting_date": "2026-12-30",
             "modal_range_bp": [
-              475,
-              500
+              450,
+              475
             ],
-            "modal_rate": 4.875,
-            "expected_rate": 4.8039,
-            "sigma": 0.2148,
-            "net_moves_expected": 2.72,
+            "modal_rate": 4.625,
+            "expected_rate": 4.7199,
+            "sigma": 0.2209,
+            "net_moves_expected": 2.38,
             "distribution": [
-              {
-                "outcome": "3 hikes",
-                "moves": 3,
-                "prob": 0.4304
-              },
               {
                 "outcome": "2 hikes",
                 "moves": 2,
-                "prob": 0.3119
+                "prob": 0.4006
               },
               {
-                "outcome": "4 hikes",
-                "moves": 4,
-                "prob": 0.1825
+                "outcome": "3 hikes",
+                "moves": 3,
+                "prob": 0.3524
               },
               {
                 "outcome": "1 hike",
                 "moves": 1,
-                "prob": 0.0703
+                "prob": 0.1386
+              },
+              {
+                "outcome": "4 hikes",
+                "moves": 4,
+                "prob": 0.0957
               },
               {
                 "outcome": "Hold",
                 "moves": 0,
-                "prob": 0.0049
+                "prob": 0.0127
               }
             ],
             "ranges": [
               {
                 "lo": 400,
                 "hi": 425,
-                "prob": 0.00487
+                "prob": 0.01274
               },
               {
                 "lo": 425,
                 "hi": 450,
-                "prob": 0.07026
+                "prob": 0.13856
               },
               {
                 "lo": 450,
                 "hi": 475,
-                "prob": 0.31194
+                "prob": 0.40058
               },
               {
                 "lo": 475,
                 "hi": 500,
-                "prob": 0.43041
+                "prob": 0.35243
               },
               {
                 "lo": 500,
                 "hi": 525,
-                "prob": 0.18252
+                "prob": 0.09568
               }
             ]
           },
           {
             "date": "2027-07-28",
-            "reporting_date": "2026-12-31",
+            "reporting_date": "2026-12-30",
             "modal_range_bp": [
-              475,
-              500
+              450,
+              475
             ],
-            "modal_rate": 4.875,
-            "expected_rate": 4.8481,
-            "sigma": 0.2351,
-            "net_moves_expected": 2.89,
+            "modal_rate": 4.625,
+            "expected_rate": 4.7531,
+            "sigma": 0.2366,
+            "net_moves_expected": 2.51,
             "distribution": [
-              {
-                "outcome": "3 hikes",
-                "moves": 3,
-                "prob": 0.4094
-              },
               {
                 "outcome": "2 hikes",
                 "moves": 2,
-                "prob": 0.2691
+                "prob": 0.3658
+              },
+              {
+                "outcome": "3 hikes",
+                "moves": 3,
+                "prob": 0.3588
               },
               {
                 "outcome": "4 hikes",
                 "moves": 4,
-                "prob": 0.2264
+                "prob": 0.1298
               },
               {
                 "outcome": "1 hike",
                 "moves": 1,
-                "prob": 0.0587
+                "prob": 0.1218
               },
               {
                 "outcome": "5 hikes",
                 "moves": 5,
-                "prob": 0.0323
+                "prob": 0.0127
               },
               {
                 "outcome": "Hold",
                 "moves": 0,
-                "prob": 0.004
+                "prob": 0.0111
               }
             ],
             "ranges": [
               {
                 "lo": 400,
                 "hi": 425,
-                "prob": 0.004
+                "prob": 0.01105
               },
               {
                 "lo": 425,
                 "hi": 450,
-                "prob": 0.05868
+                "prob": 0.12185
               },
               {
                 "lo": 450,
                 "hi": 475,
-                "prob": 0.26913
+                "prob": 0.36577
               },
               {
                 "lo": 475,
                 "hi": 500,
-                "prob": 0.40943
+                "prob": 0.35883
               },
               {
                 "lo": 500,
                 "hi": 525,
-                "prob": 0.22643
+                "prob": 0.12979
               },
               {
                 "lo": 525,
                 "hi": 550,
-                "prob": 0.03233
+                "prob": 0.01271
               }
             ]
           },
           {
             "date": "2027-09-15",
-            "reporting_date": "2026-12-31",
+            "reporting_date": "2026-12-30",
             "modal_range_bp": [
-              475,
-              500
+              450,
+              475
             ],
-            "modal_rate": 4.875,
-            "expected_rate": 4.8581,
-            "sigma": 0.2401,
-            "net_moves_expected": 2.93,
+            "modal_rate": 4.625,
+            "expected_rate": 4.7481,
+            "sigma": 0.2392,
+            "net_moves_expected": 2.49,
             "distribution": [
-              {
-                "outcome": "3 hikes",
-                "moves": 3,
-                "prob": 0.4038
-              },
               {
                 "outcome": "2 hikes",
                 "moves": 2,
-                "prob": 0.2607
+                "prob": 0.3656
+              },
+              {
+                "outcome": "3 hikes",
+                "moves": 3,
+                "prob": 0.3542
               },
               {
                 "outcome": "4 hikes",
                 "moves": 4,
-                "prob": 0.2337
+                "prob": 0.1274
               },
               {
                 "outcome": "1 hike",
                 "moves": 1,
-                "prob": 0.0565
-              },
-              {
-                "outcome": "5 hikes",
-                "moves": 5,
-                "prob": 0.0401
+                "prob": 0.1267
               },
               {
                 "outcome": "Hold",
                 "moves": 0,
-                "prob": 0.0038
+                "prob": 0.0133
+              },
+              {
+                "outcome": "5 hikes",
+                "moves": 5,
+                "prob": 0.0125
               }
             ],
             "ranges": [
               {
+                "lo": 375,
+                "hi": 400,
+                "prob": 0.00022
+              },
+              {
                 "lo": 400,
                 "hi": 425,
-                "prob": 0.00384
+                "prob": 0.01327
               },
               {
                 "lo": 425,
                 "hi": 450,
-                "prob": 0.05649
+                "prob": 0.12673
               },
               {
                 "lo": 450,
                 "hi": 475,
-                "prob": 0.26071
+                "prob": 0.36563
               },
               {
                 "lo": 475,
                 "hi": 500,
-                "prob": 0.40382
+                "prob": 0.35425
               },
               {
                 "lo": 500,
                 "hi": 525,
-                "prob": 0.23375
+                "prob": 0.12745
               },
               {
                 "lo": 525,
                 "hi": 550,
-                "prob": 0.04009
-              },
-              {
-                "lo": 550,
-                "hi": 575,
-                "prob": 0.00129
+                "prob": 0.01246
               }
             ]
           },
@@ -8349,87 +9866,87 @@
           },
           {
             "date": "2027-11-17",
-            "reporting_date": "2026-12-31",
+            "reporting_date": "2026-12-30",
             "modal_range_bp": [
-              475,
-              500
+              450,
+              475
             ],
-            "modal_rate": 4.875,
-            "expected_rate": 4.8235,
-            "sigma": 0.2552,
-            "net_moves_expected": 2.79,
+            "modal_rate": 4.625,
+            "expected_rate": 4.6905,
+            "sigma": 0.2613,
+            "net_moves_expected": 2.26,
             "distribution": [
-              {
-                "outcome": "3 hikes",
-                "moves": 3,
-                "prob": 0.3803
-              },
               {
                 "outcome": "2 hikes",
                 "moves": 2,
-                "prob": 0.2805
+                "prob": 0.363
               },
               {
-                "outcome": "4 hikes",
-                "moves": 4,
-                "prob": 0.2069
+                "outcome": "3 hikes",
+                "moves": 3,
+                "prob": 0.3019
               },
               {
                 "outcome": "1 hike",
                 "moves": 1,
-                "prob": 0.0848
+                "prob": 0.1819
               },
               {
-                "outcome": "5 hikes",
-                "moves": 5,
-                "prob": 0.0347
+                "outcome": "4 hikes",
+                "moves": 4,
+                "prob": 0.1009
               },
               {
                 "outcome": "Hold",
                 "moves": 0,
-                "prob": 0.0111
+                "prob": 0.0394
+              },
+              {
+                "outcome": "5 hikes",
+                "moves": 5,
+                "prob": 0.0096
               }
             ],
             "ranges": [
               {
+                "lo": 350,
+                "hi": 375,
+                "prob": 5e-05
+              },
+              {
                 "lo": 375,
                 "hi": 400,
-                "prob": 0.00053
+                "prob": 0.00323
               },
               {
                 "lo": 400,
                 "hi": 425,
-                "prob": 0.01113
+                "prob": 0.03945
               },
               {
                 "lo": 425,
                 "hi": 450,
-                "prob": 0.08477
+                "prob": 0.18186
               },
               {
                 "lo": 450,
                 "hi": 475,
-                "prob": 0.28053
+                "prob": 0.36301
               },
               {
                 "lo": 475,
                 "hi": 500,
-                "prob": 0.38027
+                "prob": 0.30191
               },
               {
                 "lo": 500,
                 "hi": 525,
-                "prob": 0.20694
+                "prob": 0.10091
               },
               {
                 "lo": 525,
                 "hi": 550,
-                "prob": 0.03472
-              },
-              {
-                "lo": 550,
-                "hi": 575,
-                "prob": 0.00111
+                "prob": 0.00958
               }
             ]
           }
@@ -8442,7 +9959,7 @@
         "label": "Chance of a rate hike at the Jan 27 meeting",
         "futures": {
           "source": "CME FedWatch (fed funds futures)",
-          "as_of": "2026-12-31",
+          "as_of": "2026-12-30",
           "value": 0.8726,
           "p_hike": 0.8726,
           "p_cut": 0,
@@ -9377,7 +10894,7 @@
               "cpi": "2026-11-01",
               "core": "2026-11-01",
               "ten": "2026-12-31",
-              "pol": "2027-01-01"
+              "pol": "2026-12-31"
             },
             "pol_display": "4.00\u20134.25",
             "pol_range": {
@@ -9443,7 +10960,7 @@
               "cpi": "2026-11-01",
               "core": "2026-11-01",
               "ten": "2026-11-01",
-              "pol": "2027-01-01"
+              "pol": "2026-12-31"
             }
           },
           {
@@ -9463,7 +10980,7 @@
               "cpi": "2026-11-01",
               "core": "2026-11-01",
               "ten": "2026-11-01",
-              "pol": "2027-01-01"
+              "pol": "2026-12-31"
             }
           },
           {
@@ -9483,7 +11000,7 @@
               "cpi": "2026-11-01",
               "core": "2026-11-01",
               "ten": "2026-10-01",
-              "pol": "2027-01-01"
+              "pol": "2026-12-31"
             }
           },
           {
@@ -9523,7 +11040,7 @@
               "cpi": "2026-11-01",
               "core": "2026-11-01",
               "ten": "2026-11-01",
-              "pol": "2027-01-01"
+              "pol": "2026-12-31"
             }
           },
           {
@@ -9575,7 +11092,7 @@
               "cpi": "2026-11-01",
               "core": "2026-11-01",
               "ten": "2026-12-30",
-              "pol": "2027-01-01"
+              "pol": "2026-12-31"
             }
           }
         ],
