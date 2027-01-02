@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generated_at": "2027-01-02T03:48:18+00:00",
-    "run_date": "2027-01-01",
-    "builder_commit": "73797577e",
+    "generated_at": "2027-01-02T11:45:54+00:00",
+    "run_date": "2027-01-02",
+    "builder_commit": "fa52c8f8c",
     "schema_version": "2.0",
     "source": "The statistical agencies (BEA, BLS, Census, Treasury) and FRED, with Atlanta Fed GDPNow, the New York Fed Staff Nowcast and CME ZQ futures",
     "gdp_quarter": {
@@ -13,7 +13,7 @@
       "in_progress_label": "Q4 2026",
       "in_progress_advance_date": "2027-01-28",
       "source": "store",
-      "as_of": "2027-01-01T22:49:57-05:00"
+      "as_of": "2027-01-02T06:46:49-05:00"
     }
   },
   "sections": {
@@ -79,7 +79,7 @@
           "label": "Fed funds target",
           "value": 4.125,
           "display": "4.00\u20134.25%",
-          "period": "2027-01-01",
+          "period": "2027-01-02",
           "change": null,
           "change_display": null,
           "provenance": "hard"
@@ -145,7 +145,7 @@
             "source": "Econvitals Composite",
             "value": 1.5,
             "quarter": "Q4 2026",
-            "as_of": "2027-01-01",
+            "as_of": "2027-01-02",
             "provenance": "hard",
             "band": 0.9,
             "legs": 3,
@@ -178,7 +178,7 @@
           "value": 1.5138,
           "shown": 1.5,
           "band": 0.9,
-          "days_to_release": 27,
+          "days_to_release": 26,
           "advance_release": "2027-01-28",
           "advance_release_status": "scheduled",
           "legs": [
@@ -220,7 +220,7 @@
           "moved": "GDPNow \u22120.7 to 0.8 on 2026-12-23, mostly consumer spending after GDP (Q3 3rd estimate), Personal income and outlays, Advance Census manufacturing (M3-1), New-home sales; NY Fed unchanged at 3.0 on 2027-01-01.",
           "target": "BEA advance estimate",
           "method": "Fixed weights by days to the advance estimate: Econvitals' own estimate 10%; of the rest, equal beyond 45 days, then GDPNow 0.5 at 15-45 days and 0.6 inside 15 days, the NY Fed model and the Street median sharing the remainder. Until a tracker updates after a release, it is moved by half of Econvitals' own estimate's change since its last update. Band = GDPNow's average miss at this horizon.",
-          "as_of": "2027-01-01"
+          "as_of": "2027-01-02"
         }
       },
       "charts": [
@@ -7492,44 +7492,44 @@
               },
               {
                 "label": "EUR/USD",
-                "value": 1.0544,
+                "value": 1.0574,
                 "as_of": "2027-01-01",
-                "chg_1d": 0.0,
-                "chg_1w": -1.5,
-                "chg_ytd": 0.0,
+                "chg_1d": 0.3,
+                "chg_1w": -1.2,
+                "chg_ytd": 0.3,
                 "is_yield": false,
                 "provenance": "hard",
                 "pct_change": true
               },
               {
                 "label": "GBP/USD",
-                "value": 1.2667,
-                "as_of": "2026-12-31",
-                "chg_1d": -0.3,
-                "chg_1w": -1.0,
-                "chg_ytd": -5.9,
+                "value": 1.2897,
+                "as_of": "2027-01-01",
+                "chg_1d": 1.8,
+                "chg_1w": 0.9,
+                "chg_ytd": 1.8,
                 "is_yield": false,
                 "provenance": "hard",
                 "pct_change": true
               },
               {
                 "label": "USD/JPY",
-                "value": 162.6,
+                "value": 162.7,
                 "as_of": "2027-01-01",
-                "chg_1d": -0.1,
+                "chg_1d": -0.0,
                 "chg_1w": 0.5,
-                "chg_ytd": -0.1,
+                "chg_ytd": -0.0,
                 "is_yield": false,
                 "provenance": "hard",
                 "pct_change": true
               },
               {
                 "label": "USD/CHF",
-                "value": 0.8743,
+                "value": 0.875,
                 "as_of": "2027-01-01",
-                "chg_1d": 0.0,
-                "chg_1w": 1.5,
-                "chg_ytd": 0.0,
+                "chg_1d": 0.1,
+                "chg_1w": 1.6,
+                "chg_ytd": 0.1,
                 "is_yield": false,
                 "provenance": "hard",
                 "pct_change": true
@@ -7656,11 +7656,15 @@
         "upper": 4.25,
         "midpoint": 4.125,
         "display": "4.00\u20134.25%",
-        "as_of": "2027-01-01"
+        "as_of": "2027-01-02"
       },
       "actual_path": [
         {
           "date": "2027-01-01",
+          "midpoint": 4.125
+        },
+        {
+          "date": "2027-01-02",
           "midpoint": 4.125
         }
       ],
@@ -7672,7 +7676,7 @@
         "path_year": 2027,
         "path_rolled": false,
         "anchor_midpoint": 4.125,
-        "anchor_source": "FRED DFEDTARU/DFEDTARL (as of 2027-01-01)",
+        "anchor_source": "FRED DFEDTARU/DFEDTARL (as of 2027-01-02)",
         "current_range_bp": [
           400,
           425
@@ -7816,7 +7820,7 @@
         "moves_priced_year_end_expected": 2.79,
         "now_curve": [
           {
-            "date": "2027-01-01",
+            "date": "2027-01-02",
             "rate": 4.125
           },
           {
@@ -7854,7 +7858,7 @@
         ],
         "now_curve_modal": [
           {
-            "date": "2027-01-01",
+            "date": "2027-01-02",
             "rate": 4.125
           },
           {
@@ -7892,7 +7896,7 @@
         ],
         "now_curve_expected": [
           {
-            "date": "2027-01-01",
+            "date": "2027-01-02",
             "rate": 4.125
           },
           {
@@ -7937,7 +7941,7 @@
           "moves_added_expected": 0.0,
           "curve": [
             {
-              "date": "2027-01-01",
+              "date": "2027-01-02",
               "rate": 4.375
             },
             {
@@ -7971,7 +7975,7 @@
           ],
           "curve_expected": [
             {
-              "date": "2027-01-01",
+              "date": "2027-01-02",
               "rate": 4.3431
             },
             {
@@ -9487,7 +9491,7 @@
               "cpi": "2026-11-01",
               "core": "2026-11-01",
               "ten": "2026-12-31",
-              "pol": "2027-01-01"
+              "pol": "2027-01-02"
             },
             "pol_display": "4.00\u20134.25",
             "pol_range": {
